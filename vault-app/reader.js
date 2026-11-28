@@ -30,7 +30,7 @@ function applySize(){
   if(body) body.style.setProperty('--reader-fs', SIZES[sizeIdx]+'px');
 }
 
-function renderChrome(r, blocks, rawUrl){
+function renderChrome(r, blocks){
   var host = document.getElementById('reader-wrap');
   var cls = (window.B59 && window.B59.classOf) ? window.B59.classOf(r) : null;
   var bodyHtml = blocks.map(function(b){
@@ -54,7 +54,6 @@ function renderChrome(r, blocks, rawUrl){
           (r.provenance?'<dt>Provenance</dt><dd>'+esc(r.provenance)+'</dd>':'')+
         '</dl>'+
         '<div class="reader-tools">'+
-          '<a href="'+encodeURI(rawUrl)+'" target="_blank" rel="noopener">Open original ↗</a>'+
           '<button type="button" id="reader-cite">Cite</button>'+
           '<button type="button" id="reader-link">Copy permalink</button>'+
         '</div>'+
@@ -96,11 +95,11 @@ function open(id){
     .then(function(html){
       var doc = new DOMParser().parseFromString(html, 'text/html');
       var blocks = extractBody(doc);
-      renderChrome(r, blocks, url);
+      renderChrome(r, blocks);
     })
     .catch(function(){
       host.innerHTML = '<div class="reader-top"><a class="reader-back" href="#/record/'+r.id+'">← back to record</a></div>'+
-        '<p class="reader-err">Could not load this document inline. <a href="'+encodeURI(url)+'" target="_blank" rel="noopener">Open original ↗</a></p>';
+        '<p class="reader-err">Could not load this document inline. <a href="'+encodeURI(url)+'" target="_blank" rel="noopener">Open file ↗</a></p>';
     });
 }
 
