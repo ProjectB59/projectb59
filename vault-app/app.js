@@ -336,7 +336,7 @@ function openRecord(id){
     '<div class="d-tags">'+(r.tags||[]).map(function(t){ return '<span>'+esc(t)+'</span>'; }).join('')+'</div>'+
     '<div class="d-actions">'+
       (readable?'<a class="btn-lime" href="#/read/'+r.id+'">Read in the archive</a>':'')+
-      (r.local?r.local.map(function(p,i){ return '<a class="'+(readable?'btn-ghost':'btn-lime')+'" href="'+encodeURI(p)+'" target="_blank" rel="noopener">'+(readable?'Open original':'Read document')+(r.local.length>1?' '+(i+1):'')+' ↗</a>'; }).join(''):'')+
+      (!readable && r.local?r.local.map(function(p,i){ return '<a class="btn-lime" href="'+encodeURI(p)+'" target="_blank" rel="noopener">Read document'+(r.local.length>1?' '+(i+1):'')+' ↗</a>'; }).join(''):'')+
       (r.local?'<a class="btn-ghost" href="'+gh+'" target="_blank" rel="noopener">Source on GitHub ↗</a>':'')+
       '<button type="button" id="d-cite-btn">Cite</button>'+
       '<button type="button" id="d-link-btn">Copy link</button>'+
