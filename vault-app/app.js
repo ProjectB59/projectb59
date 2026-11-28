@@ -316,6 +316,7 @@ function openRecord(id){
   var entryFile = (r.files||[]).filter(function(f){ return f.entry; })[0] || (r.files||[])[0];
   var raw = (r.files||[]).filter(function(f){ return !f.entry; })[0] || (r.files||[])[0];
   var readable = !!(entryFile && /\.(html?|mht)$/i.test(entryFile.path));
+  var source = externalSource(r);
   ov.innerHTML = '<div class="detail" role="dialog" aria-label="'+esc(r.title)+'">'+
     '<button class="d-close" aria-label="Close">×</button>'+
     '<div class="d-call">'+r.id+' · '+esc((TYPES[r.type]||{}).label||r.type)+
@@ -336,6 +337,7 @@ function openRecord(id){
     '<div class="d-tags">'+(r.tags||[]).map(function(t){ return '<span>'+esc(t)+'</span>'; }).join('')+'</div>'+
     '<div class="d-actions">'+
       (readable?'<a class="btn-lime" href="#/read/'+r.id+'">Read in the archive</a>':'')+
+      (source?'<a class="btn-ghost" href="'+esc(source.url)+'" target="_blank" rel="noopener">Source on '+esc(source.host)+' ↗</a>':'')+
       (!readable && r.local?r.local.map(function(p,i){ return '<a class="btn-lime" href="'+encodeURI(p)+'" target="_blank" rel="noopener">Read document'+(r.local.length>1?' '+(i+1):'')+' ↗</a>'; }).join(''):'')+
       (r.local?'<a class="btn-ghost" href="'+gh+'" target="_blank" rel="noopener">Source on GitHub ↗</a>':'')+
       '<button type="button" id="d-cite-btn">Cite</button>'+
@@ -370,6 +372,22 @@ function openRecord(id){
     var url = location.origin + location.pathname + '#/record/' + r.id;
     (navigator.clipboard&&navigator.clipboard.writeText ? navigator.clipboard.writeText(url) : Promise.reject()).then(function(){ linkBtn.textContent='Copied'; setTimeout(function(){ linkBtn.textContent='Copy link'; },1400); }).catch(function(){});
   });
+}
+// First http(s) URL in the provenance note, skipping this site. Trailing
+// sentence punctuation is not part of the URL.
+function externalSource(r){
+  var text = r.provenance || '';
+  var re = /https?:\/\/[^\s<>"']+/gi;
+  var m;
+  while ((m = re.exec(text))) {
+    var url = m[0];
+    while (url && '.,);'.indexOf(url.charAt(url.length-1)) >= 0) url = url.slice(0, -1);
+    var host = (url.match(/^https?:\/\/([^\/:?#]+)/i) || [])[1] || '';
+    host = host.replace(/^www\./i, '');
+    if (!host || /(^|\.)projectb59\.com$/i.test(host)) continue;
+    return { url: url, host: host };
+  }
+  return null;
 }
 function closeRecord(){ document.getElementById('detail-overlay').classList.remove('open'); }
 document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeRecord(); });
