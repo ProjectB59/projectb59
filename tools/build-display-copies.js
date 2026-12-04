@@ -98,6 +98,18 @@ function displayName(filePath) {
   return filePath.replace(/\.html?$/i, '-display.html');
 }
 
+function githubReadmeDisplay(html, commit) {
+  const root = 'https://github.com/tombusby/cypherpunk-research';
+  const blob = root + '/blob/' + commit + '/';
+  const raw = 'https://raw.githubusercontent.com/tombusby/cypherpunk-research/' + commit + '/';
+  let out = html.replace('href="../../"', 'href="https://projectb59.com/"');
+  out = out.replace(/(href|src)="([^"]+\.(?:png|jpe?g|gif|svg|webp))"/gi, function (_, attr, href) {
+    if (/^(https?:|\/)/i.test(href)) return attr + '="' + href + '"';
+    return attr + '="' + raw + href.replace(/^\.\//, '') + '"';
+  });
+  return withBase(out, blob);
+}
+
 function withBase(html, base) {
   const tag = '<base href="' + base.replace(/"/g, '%22') + '">';
   const head = html.match(/<head[^>]*>/i);
@@ -124,8 +136,17 @@ records.forEach(function (record) {
     if (!fs.existsSync(abs)) return;
     const html = fs.readFileSync(abs, 'utf8');
     if (!hasMiss(rel, html)) return;
-    const base = chooseBase(record, html, file.path);
-    plan.push({ id: record.id, rel: rel, file: file.path, base: base, entry: !!file.entry });
+    let base = chooseBase(record, html, file.path);
+    let githubCommit = null;
+    if (!base && /cypherpunk-research-readme\.html$/i.test(file.path)) {
+      const named = [record.citation, record.provenance].join('\n');
+      const commit = (named.match(/\b[0-9a-f]{40}\b/) || [])[0];
+      if (commit && /cypherpunk-research/i.test(named)) {
+        githubCommit = commit;
+        base = 'https://github.com/tombusby/cypherpunk-research/blob/' + commit + '/';
+      }
+    }
+    plan.push({ id: record.id, rel: rel, file: file.path, base: base, entry: !!file.entry, githubCommit: githubCommit });
   });
 });
 
@@ -150,11 +171,12 @@ plan.forEach(function (row) {
   if (!row.base) return;
   const abs = path.join(lib.ROOT, row.rel);
   const html = fs.readFileSync(abs, 'utf8');
-  const display = withBase(html, row.base);
+  const display = row.githubCommit ? githubReadmeDisplay(html, row.githubCommit) : withBase(html, row.base);
   const outRel = path.posix.join(path.posix.dirname(row.rel), displayName(row.file));
   const outAbs = path.join(lib.ROOT, outRel);
   if (fs.existsSync(outAbs)) return;
   fs.writeFileSync(outAbs, display);
+  if (row.githubCommit) return;
   const headEnd = display.indexOf('</head>');
   const archivedHead = html.indexOf('</head>');
   if (headEnd >= 0 && archivedHead >= 0 && display.slice(headEnd) !== html.slice(archivedHead)) {
