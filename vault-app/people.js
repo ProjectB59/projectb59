@@ -156,7 +156,7 @@ function openPerson(slug){
   var recRows = recs.slice(0,12).map(function(r){
     return '<article class="rec" data-id="'+r.id+'"><div class="call">'+r.id+'<span class="era">'+esc((r.date||'').slice(0,4))+'</span></div>'+
       '<div><div class="title">'+esc(r.title)+'</div>'+
-      '<div class="meta">'+(r.local?'<span class="off-badge">● hosted copy</span>':(r.external_url?'<span class="pend-badge">↗ linked</span>':'<span class="pend-badge">○ source pending</span>'))+'</div></div></article>';
+      '<div class="meta">'+(r.own_work?'<span class="off-badge">● Project B59 page</span>':(r.local?'<span class="off-badge">● hosted copy</span>':(r.external_url?'<span class="pend-badge">↗ linked</span>':'<span class="pend-badge">○ source pending</span>')))+'</div></div></article>';
   }).join('') || '<p style="color:var(--paper-dim);font-family:var(--mono);font-size:13px">No records matched by author string yet. If this looks wrong, the alias list in people.js may need a name variant added.</p>';
   var ext = (p.ext||[]).map(function(e){ return '<a href="https://'+e[1]+'" target="_blank" rel="noopener">'+esc(e[0])+' <span class="dom">'+esc(e[1])+' ↗</span></a>'; }).join('');
   host.innerHTML =

@@ -263,7 +263,7 @@ function renderResults(){
       '<div class="meta">'+
         '<span><b>'+esc(r.author||'Unknown')+'</b></span>'+
         (r.accession_sha256?'<span>hash <b>'+esc(r.accession_sha256.slice(0,4))+'…'+esc(r.accession_sha256.slice(-4))+'</b></span>':'')+
-        (r.local?'<span class="off-badge">● hosted copy</span>':(r.external_url?'<span class="pend-badge">↗ external source</span>':'<span class="pend-badge">○ source pending</span>'))+
+        (r.own_work?'<span class="off-badge">● Project B59 page</span>':(r.local?'<span class="off-badge">● hosted copy</span>':(r.external_url?'<span class="pend-badge">↗ external source</span>':'<span class="pend-badge">○ source pending</span>')))+
       '</div></div></article>';
   }).join('') || '<div class="empty">Nothing matches. Clear a filter or try the Archivist.</div>';
   el.querySelectorAll('.rec').forEach(function(a){
@@ -332,6 +332,7 @@ function openRecord(id){
     '</div>'+
     '<h2 class="d-title">'+esc(r.title)+'</h2>'+
     '<div class="d-byline">'+esc(r.author||'Unknown')+' · '+esc(r.date||'')+'</div>'+
+    (r.date_note?'<p class="d-desc">'+esc(r.date_note)+'</p>':'')+
     (r.excerpt?'<blockquote class="d-quote">'+esc(r.excerpt)+'</blockquote>':'')+
     '<p class="d-desc">'+esc(r.description||'')+'</p>'+
     '<dl class="d-meta">'+
