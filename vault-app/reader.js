@@ -30,7 +30,7 @@ function applySize(){
   if(body) body.style.setProperty('--reader-fs', SIZES[sizeIdx]+'px');
 }
 
-function renderChrome(r, blocks){
+function renderChrome(r, blocks, entry){
   var host = document.getElementById('reader-wrap');
   var cls = (window.B59 && window.B59.classOf) ? window.B59.classOf(r) : null;
   var bodyHtml = blocks.map(function(b){
@@ -50,7 +50,9 @@ function renderChrome(r, blocks){
         '<h4>This document</h4>'+
         '<dl>'+
           '<dt>Record</dt><dd>'+r.id+(cls?' · class '+cls:'')+'</dd>'+
-          (r.hash?'<dt>SHA-256</dt><dd>'+esc(r.hash.slice(0,12))+'…</dd>':'')+
+          (r.accession_sha256?'<dt>Accession SHA-256</dt><dd>'+esc(r.accession_sha256.slice(0,12))+'…</dd>':'')+
+          (entry&&entry.sha256?'<dt>Current file SHA-256</dt><dd>'+esc(entry.sha256.slice(0,12))+'…</dd>':'')+
+          '<dt>What these mean</dt><dd>The accession hash is the checksum recorded when the file entered the archive, the current hash is the checksum of the file this page serves now, and the change log lists every difference between those two.</dd>'+
           (r.provenance?'<dt>Provenance</dt><dd>'+esc(r.provenance)+'</dd>':'')+
         '</dl>'+
         '<div class="reader-tools">'+
@@ -95,7 +97,7 @@ function open(id){
     .then(function(html){
       var doc = new DOMParser().parseFromString(html, 'text/html');
       var blocks = extractBody(doc);
-      renderChrome(r, blocks);
+      renderChrome(r, blocks, entry);
     })
     .catch(function(){
       host.innerHTML = '<div class="reader-top"><a class="reader-back" href="#/record/'+r.id+'">← back to record</a></div>'+

@@ -221,7 +221,7 @@ function matchesQuery(r, pq){
       var paras = FT[r.id];
       if(!paras || !paras.some(function(p){ return p.toLowerCase().indexOf(pq.free.toLowerCase())>=0; })) return false;
     } else {
-      var hay = (r.id+' '+r.title+' '+(r.author||'')+' '+(r.description||'')+' '+(r.tags||[]).join(' ')+' '+(r.hash||'')).toLowerCase();
+      var hay = (r.id+' '+r.title+' '+(r.author||'')+' '+(r.description||'')+' '+(r.tags||[]).join(' ')+' '+(r.accession_sha256||'')+' '+(r.source_sha256||'')+' '+((r.files||[]).map(function(f){ return f.sha256||''; }).join(' '))).toLowerCase();
       if(hay.indexOf(pq.free.toLowerCase())<0) return false;
     }
   }
@@ -262,7 +262,7 @@ function renderResults(){
       '<p class="desc">'+esc((r.description||'').slice(0,220))+((r.description||'').length>220?'…':'')+'</p>'+
       '<div class="meta">'+
         '<span><b>'+esc(r.author||'Unknown')+'</b></span>'+
-        (r.hash?'<span>hash <b>'+esc(r.hash.slice(0,4))+'…'+esc(r.hash.slice(-4))+'</b></span>':'')+
+        (r.accession_sha256?'<span>hash <b>'+esc(r.accession_sha256.slice(0,4))+'…'+esc(r.accession_sha256.slice(-4))+'</b></span>':'')+
         (r.local?'<span class="off-badge">● hosted copy</span>':(r.external_url?'<span class="pend-badge">↗ external source</span>':'<span class="pend-badge">○ source pending</span>'))+
       '</div></div></article>';
   }).join('') || '<div class="empty">Nothing matches. Clear a filter or try the Archivist.</div>';
@@ -289,7 +289,9 @@ function plainCitation(r){
   if(r.citation) return r.citation;
   var bits = [r.author||'Unknown']; if(r.date) bits.push('('+r.date.slice(0,4)+')');
   bits.push('"'+r.title+'."'); bits.push(r.id+'.'); bits.push('Project B59 Archive.');
-  if(r.hash) bits.push('SHA-256 '+r.hash.slice(0,8)+'…'+r.hash.slice(-8)+'.');
+  if(r.accession_sha256) bits.push('Accession SHA-256 '+r.accession_sha256.slice(0,8)+'…'+r.accession_sha256.slice(-8)+'.');
+  var served = (r.files||[])[0];
+  if(served && served.sha256 && served.sha256!==r.accession_sha256) bits.push('Served file SHA-256 '+served.sha256.slice(0,8)+'…'+served.sha256.slice(-8)+'.');
   return bits.join(' ');
 }
 function seeAlso(r){
@@ -309,8 +311,14 @@ function openRecord(id){
   var ov = document.getElementById('detail-overlay');
   var gh = 'https://github.com/ProjectB59/projectb59/tree/main/' + (r.content_path || ('content/'+r.id));
   var files = (r.files||[]).map(function(f){
-    return '<li>'+esc(f.path)+' <span class="n">'+(f.size>1048576?(f.size/1048576).toFixed(1)+' MB':Math.round(f.size/1024)+' KB')+'</span></li>';
+    var size = f.size>1048576?(f.size/1048576).toFixed(1)+' MB':Math.round((f.size||0)/1024)+' KB';
+    return '<li>'+esc(f.path)+' <span class="n">'+size+'</span>'+(f.sha256?'<div class="d-hash">'+esc(f.sha256)+'</div>':'')+'</li>';
   }).join('');
+  var changeRows = r.changes||[];
+  var changeHtml = '<dt>Change log</dt><dd>'+(changeRows.length?changeRows.map(function(c){
+    return esc((c.date||'')+' '+String(c.commit||'').slice(0,7)+': '+(c.what||'')+'; '+(c.why||''));
+  }).join('<br>'):'None. The served file matches the accession hash.')+'</dd>';
+  var integrityNote = '<p class="d-integrity-note">The accession hash is the checksum recorded when the file entered the archive, the current hash is the checksum of the file this page serves now, and the change log lists every difference between those two.</p>';
   var cls = classOf(r), clsName = classNameOf(r);
   var related = seeAlso(r);
   var entryFile = (r.files||[]).filter(function(f){ return f.entry; })[0] || (r.files||[])[0];
@@ -330,10 +338,13 @@ function openRecord(id){
       (r.citation?'<dt>Citation</dt><dd>'+esc(r.citation)+'</dd>':'')+
       (r.provenance?'<dt>Provenance</dt><dd>'+esc(r.provenance)+'</dd>':'')+
       '<dt>Rights status</dt><dd>'+esc(rightsLabel(r))+' · <a href="rights.html?record='+encodeURIComponent(r.id)+'" style="color:var(--cyan)">rights / takedown</a></dd>'+
-      (r.hash?'<dt>SHA-256</dt><dd class="d-hash">'+esc(r.hash)+'</dd>':'')+
+      (r.accession_sha256?'<dt>Accession SHA-256</dt><dd class="d-hash">'+esc(r.accession_sha256)+(r.accession_commit?'<div>Recorded at <a href="https://github.com/ProjectB59/projectb59/commit/'+esc(r.accession_commit)+'" target="_blank" rel="noopener" style="color:var(--cyan)">'+esc(r.accession_commit.slice(0,7))+'</a></div>':'<div>This recorded value matches no committed file. The change log says why.</div>')+'</dd>':'')+
+      (r.source_sha256?'<dt>Source SHA-256</dt><dd class="d-hash">'+esc(r.source_sha256)+(r.source_commit?'<div>PDF bytes at <a href="https://github.com/ProjectB59/projectb59/commit/'+esc(r.source_commit)+'" target="_blank" rel="noopener" style="color:var(--cyan)">'+esc(r.source_commit.slice(0,7))+'</a></div>':'')+'</dd>':'')+
       (r.external_url?'<dt>Source</dt><dd><a href="'+esc(r.external_url)+'" target="_blank" rel="noopener" style="color:var(--cyan)">'+esc(r.external_url)+' ↗</a></dd>':'')+
-      (files?'<dt>Files</dt><dd><ul class="d-files">'+files+'</ul></dd>':'')+
+      (files?'<dt>Current files</dt><dd><ul class="d-files">'+files+'</ul></dd>':'')+
+      changeHtml+
     '</dl>'+
+    integrityNote+
     '<div class="d-tags">'+(r.tags||[]).map(function(t){ return '<span>'+esc(t)+'</span>'; }).join('')+'</div>'+
     '<div class="d-actions">'+
       (readable?'<a class="btn-lime" href="#/read/'+r.id+'">Read in the archive</a>':'')+
@@ -349,10 +360,10 @@ function openRecord(id){
       '<div class="ch"><b id="d-cite-copy">Copy citation</b></div>'+
       '<p id="d-cite-text">'+esc(plainCitation(r))+'</p>'+
     '</div>'+
-    (raw&&r.hash?'<details class="d-verify"><summary>Verify this file yourself</summary><div class="body">'+
+    (raw&&raw.sha256?'<details class="d-verify"><summary>Verify this file yourself</summary><div class="body">'+
       'Download <span class="mono">'+esc(raw.path||raw)+'</span>, then run:'+
       '<code>sha256sum '+esc(raw.path||raw)+'</code>'+
-      'A result equal to the SHA-256 above means the file is byte-for-byte what the archive holds.'+
+      'A result equal to the current file hash '+esc(raw.sha256)+' means the download matches the file this page serves now.'+
     '</div></details>':'')+
     (related.length?'<div class="d-seealso"><span class="lbl">See also</span>'+
       related.map(function(x){ return '<a href="#/record/'+x.id+'"><b>'+x.id+'</b>: '+esc(x.title)+'</a>'; }).join('')+
