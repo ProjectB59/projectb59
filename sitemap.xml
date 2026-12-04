@@ -55,6 +55,12 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-000/bitcoin-org-bitcoin-paper-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-001.001/1995-extropian-blueprint.pdf</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -130,13 +136,19 @@
     <loc>https://projectb59.com/content/B59-002.003/cypherpunk-research-readme.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-002.003/cypherpunk-research-2018.zip</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-002.003/cypherpunk-research-readme-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-003.001/research-reader.html</loc>
@@ -229,8 +241,20 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-101.007/introducing-public-keys-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-101.008/pgp-math-library.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-101.008/pgp-math-library-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -243,6 +267,12 @@
   <url>
     <loc>https://projectb59.com/content/B59-101.009/publishing-a-new-idea-source.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-101.009/publishing-a-new-idea-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -295,14 +325,32 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-105.001/timed-release-crypto-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-105.002/truly-stealthy-pgp.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-105.002/truly-stealthy-pgp-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-105.003/pgp-web-of-trust-misconceptions.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-105.003/pgp-web-of-trust-misconceptions-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -337,6 +385,30 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-105.004/crypto-kong-digicash-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-105.004/crypto-kong-how-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-105.004/crypto-kong-identity-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-105.004/crypto-kong-index-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-106.001/cryptopp-library.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -364,6 +436,12 @@
     <loc>https://projectb59.com/content/B59-106.002/the-ssl-challenge.html</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-106.002/the-ssl-challenge-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
@@ -376,11 +454,23 @@
     <loc>https://projectb59.com/content/B59-106.004/abuse-of-statistics-in-cryptography.html</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-106.004/abuse-of-statistics-in-cryptography-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-106.005/introduction-algorithmic-info-theory.html</loc>
     <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-106.005/introduction-algorithmic-info-theory-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -406,11 +496,23 @@
     <loc>https://projectb59.com/content/B59-201.002/down-with-observers.html</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-201.002/down-with-observers-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-201.003/chaums-cash-system-detecting-double-spending.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-201.003/chaums-cash-system-detecting-double-spending-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -418,13 +520,19 @@
     <loc>https://projectb59.com/content/B59-201.004/chaum-patents.html</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-201.004/chaum-patents.mht</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-201.004/chaum-patents-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-202.001/netcash-first-reaction.html</loc>
@@ -435,6 +543,12 @@
   <url>
     <loc>https://projectb59.com/content/B59-202.002/the-beauty-of-ecash.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-202.002/the-beauty-of-ecash-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -451,6 +565,12 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-203.001/security-without-identification-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-203.002/thoughts-on-digital-cash.html</loc>
     <lastmod>2026-11-30</lastmod>
     <changefreq>monthly</changefreq>
@@ -463,8 +583,20 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-203.002/thoughts-on-digital-cash-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-203.003/digital-cash-and-privacy.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-203.003/digital-cash-and-privacy-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -472,13 +604,19 @@
     <loc>https://projectb59.com/content/B59-203.004/is-a-person-credentials.html</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-203.004/is-a-person-credentials.mht</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-203.004/is-a-person-credentials-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-203.005/james-donald-essays.html</loc>
@@ -505,6 +643,18 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-203.005/jamesd-cypherpunk-program-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-203.005/jim-com-security-index-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-204.001/b-money.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -520,17 +670,35 @@
     <loc>https://projectb59.com/content/B59-204.002/a-measure-of-sacrifice.html</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-204.002/a-measure-of-sacrifice-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-204.003/bit-gold.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-204.003/bit-gold-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-204.004/bit-gold-markets.html</loc>
     <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-204.004/bit-gold-markets-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -543,6 +711,12 @@
   <url>
     <loc>https://projectb59.com/content/B59-204.005/weidai-com-2021-snapshot.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-204.005/weidai-com-2021-snapshot-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -573,6 +747,12 @@
   <url>
     <loc>https://projectb59.com/content/B59-205.003/micropayments-mental-transaction-costs.html</loc>
     <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-205.003/micropayments-mental-transaction-costs-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -709,6 +889,12 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-301.003/eff-des-cracker-faq-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-302.001/crypto-anarchist-manifesto.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -721,6 +907,12 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-302.001/crypto-anarchy-manifesto-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-302.002/origin-of-the-word-cypherpunk.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -729,6 +921,12 @@
   <url>
     <loc>https://projectb59.com/content/B59-302.002/jude-milhon-wikipedia-source.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-302.002/jude-milhon-wikipedia-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -751,6 +949,12 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-302.004/cypherpunks-manifesto-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-302.005/libertaria-in-cyberspace.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -763,10 +967,16 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-302.005/libertaria-in-cyberspace-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-302.006/democracy-vs-libertarianism.html</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-302.006/democracy-vs-libertarianism.mht</loc>
@@ -775,16 +985,28 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-302.006/democracy-vs-libertarianism-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-302.007/politics-vs-technology.html</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-302.007/politics-vs-technology.mht</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-302.007/politics-vs-technology-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-302.008/the-cyphernomicon.html</loc>
@@ -807,6 +1029,12 @@
   <url>
     <loc>https://projectb59.com/content/B59-302.009/cyphernomicon-announcement-source.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-302.009/cyphernomicon-announcement-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -865,6 +1093,12 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-302.014/iq-org-selected-correspondence-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-303.001/untraceable-electronic-mail-return-addresses-digital-pseudonyms.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -895,10 +1129,16 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-303.003/nuts-and-acorns-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-303.004/why-remailers-i.html</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-303.004/why-remailers-i.mht</loc>
@@ -907,10 +1147,16 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-303.004/why-remailers-i-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-303.005/why-remailers-ii.html</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-303.005/why-remailers-ii.mht</loc>
@@ -919,16 +1165,28 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-303.005/why-remailers-ii-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-303.006/steganography-no-solution.html</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-303.006/steganography-no-solution.mht</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-303.006/steganography-no-solution-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-303.007/attacks-on-remailers.html</loc>
@@ -943,10 +1201,16 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-303.007/attacks-on-remailers-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-303.008/remailer-abuse-prevention.html</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-303.008/remailer-abuse-prevention.mht</loc>
@@ -955,16 +1219,28 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-303.008/remailer-abuse-prevention-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-303.009/for-pay-remailers.html</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-303.009/for-pay-remailers.mht</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-303.009/for-pay-remailers-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-303.010/mixmaster-and-remailers.html</loc>
@@ -975,6 +1251,12 @@
   <url>
     <loc>https://projectb59.com/content/B59-303.010/mixmaster-and-remailers-source.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-303.010/mixmaster-and-remailers-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -991,6 +1273,12 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-303.011/mixmaster-client-release-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-303.012/proff-premail-web-server.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -999,6 +1287,12 @@
   <url>
     <loc>https://projectb59.com/content/B59-303.012/proff-premail-web-server-source.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-303.012/proff-premail-web-server-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -1015,6 +1309,12 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-303.013/anonymizer-launch-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-303.014/proff-marutukku-cfs.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -1023,6 +1323,12 @@
   <url>
     <loc>https://projectb59.com/content/B59-303.014/proff-marutukku-cfs-source.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-303.014/proff-marutukku-cfs-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -1099,6 +1405,12 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-303.020/mixmaster-and-remailer-attacks-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-303.021/mixminion-type-iii-remailer.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -1135,6 +1447,12 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-304.001/why-i-wrote-pgp-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-304.002/pgp-users-guide-volume-i.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -1159,6 +1477,12 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-304.003/zimmermann-senate-testimony-1996-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-304.004/pgp-marks-10th-anniversary.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -1171,16 +1495,28 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-304.004/pgp-marks-10th-anniversary-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-304.005/hal-finney-home-page.html</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-304.005/hal-finney-home-page.mht</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-304.005/hal-finney-home-page-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-305.001/freedom-of-speech-in-software.html</loc>
@@ -1225,6 +1561,18 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-305.002/bernstein-v-united-states-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-305.002/opinion-9th-circuit-1999-05-06-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-306.001/crime-and-puzzlement.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -1233,6 +1581,12 @@
   <url>
     <loc>https://projectb59.com/content/B59-306.001/crime-and-puzzlement-source.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-306.001/crime-and-puzzlement-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -1249,6 +1603,12 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-306.002/across-the-electronic-frontier-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-306.003/not-terribly-brief-history-of-eff.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -1257,6 +1617,12 @@
   <url>
     <loc>https://projectb59.com/content/B59-306.003/not-terribly-brief-history-of-eff-source.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-306.003/not-terribly-brief-history-of-eff-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -1291,6 +1657,12 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-306.005/selling-wine-without-bottles-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-306.006/net-interprets-censorship-as-damage.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -1299,6 +1671,12 @@
   <url>
     <loc>https://projectb59.com/content/B59-306.006/toad-com-gnu-2021-source.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-306.006/toad-com-gnu-2021-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -1327,6 +1705,12 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-306.008/a-declaration-of-the-independence-of-cyberspace-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-400.001/bitcoin-p2p-ecash-paper.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -1341,6 +1725,12 @@
   <url>
     <loc>https://projectb59.com/content/B59-400.001/nakamotoinstitute-the-complete-satoshi-email-1.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-400.001/nakamotoinstitute-the-complete-satoshi-email-1-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -1417,6 +1807,12 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-400.004/nakamotoinstitute-the-complete-satoshi-email-16-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-400.005/wei-dai-satoshi-emails.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -1443,6 +1839,12 @@
   <url>
     <loc>https://projectb59.com/content/B59-400.006/nakamotoinstitute-p2pfoundation-post-1.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-400.006/nakamotoinstitute-p2pfoundation-post-1-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -1543,8 +1945,20 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-402.005/hashcash-org-2005-snapshot-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-404.001/bitcoin-what-took-ye-so-long.html</loc>
     <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-404.001/bitcoin-what-took-ye-so-long-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1552,11 +1966,23 @@
     <loc>https://projectb59.com/content/B59-404.002/money-blockchains-social-scalability.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-404.002/money-blockchains-social-scalability-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-404.003/jan3-welcomes-nick-szabo-chief-scientist.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-404.003/jan3-welcomes-nick-szabo-chief-scientist-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1564,11 +1990,23 @@
     <loc>https://projectb59.com/content/B59-501.001/smart-contracts.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-501.001/smart-contracts-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-501.002/smart-contracts-1994-original.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-501.002/smart-contracts-1994-original-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1576,11 +2014,23 @@
     <loc>https://projectb59.com/content/B59-501.003/credit-with-privity.html</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-501.003/credit-with-privity-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-501.004/smart-contracts-glossary.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-501.004/smart-contracts-glossary-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1588,11 +2038,23 @@
     <loc>https://projectb59.com/content/B59-501.005/smart-contracts-building-blocks-digital-markets.html</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-501.005/smart-contracts-building-blocks-digital-markets-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-501.006/the-idea-of-smart-contracts.html</loc>
     <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-501.006/the-idea-of-smart-contracts-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1600,11 +2062,23 @@
     <loc>https://projectb59.com/content/B59-501.007/formalizing-securing-relationships.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-501.007/formalizing-securing-relationships-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-501.008/video-contracts.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-501.008/video-contracts-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1612,11 +2086,23 @@
     <loc>https://projectb59.com/content/B59-501.009/multinational-small-business.html</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-501.009/multinational-small-business-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-501.010/the-playdough-protocols.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-501.010/the-playdough-protocols-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1624,11 +2110,23 @@
     <loc>https://projectb59.com/content/B59-501.011/contracts-with-bearer.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-501.011/contracts-with-bearer-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-502.001/formal-language-analyzing-contracts.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-502.001/formal-language-analyzing-contracts-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1648,17 +2146,35 @@
     <loc>https://projectb59.com/content/B59-503.001/proplets.html</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-503.001/proplets-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-503.002/secure-property-titles.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-503.002/secure-property-titles-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-503.003/scarce-objects.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-503.003/scarce-objects-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1672,11 +2188,23 @@
     <loc>https://projectb59.com/content/B59-504.001/delegation-agreement-based-certification-policy.html</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-504.001/delegation-agreement-based-certification-policy-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-504.002/hermeneutics.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-504.002/hermeneutics-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1690,17 +2218,35 @@
     <loc>https://projectb59.com/content/B59-504.004/patterns-of-integrity-separation-of-duties.html</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-504.004/patterns-of-integrity-separation-of-duties-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-504.005/trusted-services-group-controls.html</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-504.005/trusted-services-group-controls-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-504.006/the-god-protocols.html</loc>
     <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-504.006/the-god-protocols-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1717,8 +2263,20 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-504.007/financial-cryptography-in-7-layers-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-504.008/trusted-third-parties.html</loc>
     <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-504.008/trusted-third-parties-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1726,11 +2284,23 @@
     <loc>https://projectb59.com/content/B59-504.009/confidential-auditing.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-504.009/confidential-auditing-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-504.010/advances-distributed-security.html</loc>
     <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-504.010/advances-distributed-security-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1738,11 +2308,23 @@
     <loc>https://projectb59.com/content/B59-504.011/coalition-design-secure-protocols.html</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-504.011/coalition-design-secure-protocols-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-504.012/distributing-authorities-verifying-claims.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-504.012/distributing-authorities-verifying-claims-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1750,17 +2332,35 @@
     <loc>https://projectb59.com/content/B59-504.013/recovering-privity.html</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-504.013/recovering-privity-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-504.014/no-universal-security-architecture.html</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-504.014/no-universal-security-architecture-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-504.015/rights-remedies-security-models.html</loc>
     <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-504.015/rights-remedies-security-models-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1785,6 +2385,12 @@
   <url>
     <loc>https://projectb59.com/content/B59-504.018/the-fabric-of-desires.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-504.018/the-fabric-of-desires-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1815,6 +2421,12 @@
   <url>
     <loc>https://projectb59.com/content/B59-505.003/zookos-triangle-names-source.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-505.003/zookos-triangle-names-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -1852,11 +2464,23 @@
     <loc>https://projectb59.com/content/B59-506.001/resources-history-commercial-law-governance.html</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-506.001/resources-history-commercial-law-governance-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-506.002/brehon-law.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-506.002/brehon-law-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1873,6 +2497,12 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-601.001/use-of-knowledge-in-society-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-601.002/pretence-of-knowledge.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -1885,14 +2515,32 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-601.002/pretence-of-knowledge-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-601.003/measuring-value.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-601.003/measuring-value-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-601.004/shelling-out.html</loc>
     <lastmod>2026-11-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-601.004/shelling-out-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -1945,6 +2593,12 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-603.003/technology-revolution-and-monetary-evolution-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-603.004/synthetic-commodity-money.pdf</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -1987,8 +2641,20 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-604.003/blacknet-the-truth-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-604.004/privacy-marketing.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-604.004/privacy-marketing-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
@@ -2017,6 +2683,12 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-701.001/transhumanism-toward-a-futurist-philosophy-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-701.002/extropian-principles-2.6.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -2025,6 +2697,12 @@
   <url>
     <loc>https://projectb59.com/content/B59-701.002/extropian-principles-2.6-source.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-701.002/extropian-principles-2.6-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -2041,16 +2719,28 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-701.003/principles-of-extropy-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-703.001/dying-outside.html</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-703.001/dying-outside.mht</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-703.001/dying-outside-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-703.002/bitcoins-earliest-adopter-cryonics.html</loc>
@@ -2091,6 +2781,12 @@
   <url>
     <loc>https://projectb59.com/content/B59-801.002/as-we-may-think-source.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-801.002/as-we-may-think-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -2299,6 +2995,12 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-805.001/ethical-issues-in-advanced-ai-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-805.002/ai-positive-negative-factor.html</loc>
     <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
@@ -2365,6 +3067,12 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-901.002/early-mud-history-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-901.003/mudding-social-phenomena.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -2385,6 +3093,12 @@
   <url>
     <loc>https://projectb59.com/content/B59-901.004/social-dimensions-of-habitats-citizenry-source.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-901.004/social-dimensions-of-habitats-citizenry-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -2413,6 +3127,12 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-901.006/players-who-suit-muds-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-901.007/laws-of-online-world-design.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -2421,6 +3141,12 @@
   <url>
     <loc>https://projectb59.com/content/B59-901.007/laws-of-online-world-design-source.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-901.007/laws-of-online-world-design-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -2443,6 +3169,12 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-902.001/a-rape-in-cyberspace-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-902.002/virtual-worlds-cyberian-frontier.pdf</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
@@ -2457,6 +3189,12 @@
   <url>
     <loc>https://projectb59.com/content/B59-902.003/the-unreal-estate-boom-source.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-902.003/the-unreal-estate-boom-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -2491,6 +3229,12 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-903.003/formal-abstract-design-tools-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-903.004/research-reader.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -2505,6 +3249,12 @@
   <url>
     <loc>https://projectb59.com/content/B59-904.001/spacewar-fanatic-life-source.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-904.001/spacewar-fanatic-life-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>
@@ -2575,6 +3325,12 @@
     <priority>0.4</priority>
   </url>
   <url>
+    <loc>https://projectb59.com/content/B59-904.007/somewhere-nearby-is-colossal-cave-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
     <loc>https://projectb59.com/content/B59-904.008/satoshi-uesaka-game-arts-and-the-thexder-line.html</loc>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
@@ -2583,6 +3339,12 @@
   <url>
     <loc>https://projectb59.com/content/B59-904.008/mobygames-satoshi-uesaka-source.html</loc>
     <lastmod>2026-09-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-904.008/mobygames-satoshi-uesaka-source-display.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
   </url>

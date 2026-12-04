@@ -241,6 +241,16 @@ function describeByteChange(rel, beforeCommit, afterCommit) {
   const after = blobBytes(afterCommit, rel);
   const name = rel.split('/').pop();
   if (!beforeCommit) {
+    if (/-display\.html$/i.test(name)) {
+      const why = name === 'cypherpunk-research-readme-display.html'
+        ? 'Relative links in the README point at files in tombusby/cypherpunk-research at commit be387755363b0d8c5bd38aabec8385f449a262ef. The display copy sends those links there. The archived file was not edited.'
+        : 'Relative links in the archived page did not resolve on this site. The display copy points them at the original site. The archived file was not edited.';
+      return {
+        banner: false,
+        what: 'added a display copy ' + name,
+        why: why
+      };
+    }
     return {
       banner: false,
       what: 'added ' + name,

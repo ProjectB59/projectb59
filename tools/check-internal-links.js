@@ -16,7 +16,7 @@ function existsRel(rel) {
 }
 
 function localTarget(fromRel, href) {
-  if (!href || /^(https?:|mailto:|javascript:|data:|#)/i.test(href)) return null;
+  if (!href || /^(https?:|ftp:|mailto:|javascript:|data:|#)/i.test(href)) return null;
   if (href.startsWith('//')) return null;
   const clean = href.split('#')[0].split('?')[0];
   if (!clean) return null;
@@ -25,6 +25,11 @@ function localTarget(fromRel, href) {
 }
 
 function scan(rel, html, internal, snapshots, recordFiles, mirror) {
+  if (/<base href="https?:/i.test(html)) return;
+  if (!/-display\.html$/i.test(rel)) {
+    const sibling = rel.replace(/\.html?$/i, '-display.html');
+    if (fs.existsSync(path.join(ROOT, sibling))) return;
+  }
   const re = /\s(?:href|src)=["']([^"']+)["']/gi;
   let m;
   while ((m = re.exec(html))) {
