@@ -34,7 +34,7 @@ function hasMiss(rel, html) {
 }
 
 function junk(url) {
-  return /projectb59\.com|localhost|twitter\.com|x\.com|web-static\.archive\.org|schema\.org|w3\.org|creativecommons\.org|github\.com|googleapis|gstatic|fonts\.google|bootstrapcdn|cloudflare|jsdelivr|unpkg|cdnjs/i.test(url);
+  return /projectb59\.com|localhost|twitter\.com|x\.com|web-static\.archive\.org|schema\.org|creativecommons\.org|googleapis|gstatic|fonts\.google|bootstrapcdn|cloudflare|jsdelivr|unpkg|cdnjs/i.test(url);
 }
 
 function urlsIn(text) {
@@ -61,11 +61,22 @@ function sensible(url) {
   return true;
 }
 
-function chooseBase(record, html) {
+function chooseBase(record, html, filePath) {
   const recordText = [record.provenance, record.citation, record.external_url].join('\n');
   const wayback = recordText.match(/https?:\/\/web\.archive\.org\/web\/\d+\/https?:\/\/szabo\.best\.vwh\.net\/[^)\s]+/i);
   if (wayback && /szabo\.best\.vwh\.net/i.test(html + '\n' + recordText) && !/nakamotoinstitute\.org/i.test(html)) {
     return wayback[0].replace(/[.,;]+$/, '');
+  }
+  if (/mailing-list-archive\.cryptoanarchy\.wiki/i.test(recordText)) {
+    return 'https://mailing-list-archive.cryptoanarchy.wiki/';
+  }
+  if (/Wikipedia article "Jude Milhon"/i.test(recordText)) {
+    return 'https://en.wikipedia.org/wiki/Jude_Milhon';
+  }
+  const w3 = recordText.match(/www\.w3\.org\/[^\s),]+/i);
+  if (w3) return 'https://' + w3[0].replace(/[.,;]+$/, '');
+  if (/nakamotoinstitute-/.test(filePath || '') && /\/_next\//.test(html)) {
+    return 'https://satoshi.nakamotoinstitute.org/';
   }
   const recordUrls = urlsIn(recordText).filter(sensible);
   const pageHosts = {};
@@ -113,7 +124,7 @@ records.forEach(function (record) {
     if (!fs.existsSync(abs)) return;
     const html = fs.readFileSync(abs, 'utf8');
     if (!hasMiss(rel, html)) return;
-    const base = chooseBase(record, html);
+    const base = chooseBase(record, html, file.path);
     plan.push({ id: record.id, rel: rel, file: file.path, base: base, entry: !!file.entry });
   });
 });
@@ -142,6 +153,7 @@ plan.forEach(function (row) {
   const display = withBase(html, row.base);
   const outRel = path.posix.join(path.posix.dirname(row.rel), displayName(row.file));
   const outAbs = path.join(lib.ROOT, outRel);
+  if (fs.existsSync(outAbs)) return;
   fs.writeFileSync(outAbs, display);
   const headEnd = display.indexOf('</head>');
   const archivedHead = html.indexOf('</head>');
