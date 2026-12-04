@@ -44,10 +44,11 @@ records.forEach(function (record, index) {
     fail(record.id + ' is not on ' + lib.mainRecordsRev());
     return;
   }
-  if (base.hash !== record.accession_sha256) fail(record.id + ' accession hash is not the recorded hash');
+  const recorded = base.accession_sha256 || base.hash;
+  if (recorded !== record.accession_sha256) fail(record.id + ' accession hash is not the recorded hash');
 
   const served = new Set((record.files || []).map(function (f) { return f.sha256; }));
-  if (!served.has(base.hash)) {
+  if (!served.has(recorded)) {
     if (record.accession_path) {
       const blob = lib.blobBytes(record.accession_commit, record.accession_path);
       const ok = lib.sha256(blob) === record.accession_sha256;
