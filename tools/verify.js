@@ -1,7 +1,14 @@
 #!/usr/bin/env node
 'use strict';
 // Recompute every accession hash, served-file hash, and size. Exit 1 on mismatch.
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+const { spawnSync } = require('child_process');
 const lib = require('./integrity-lib');
+
+// One-line switch. Set this to 'fail' after next week's takedown.
+const FULL_COPY_WITHOUT_RIGHTS = 'warn';
 
 const failures = [];
 function fail(msg) { failures.push(msg); }
@@ -111,6 +118,58 @@ console.log('catalog sizes that were stale and now match the served file: ' + si
 sizeCases.forEach(function (row) {
   console.log(row.id + '\t' + row.path + '\t' + row.was + ' -> ' + row.now + '\t' + (row.delta > 0 ? '+' : '') + row.delta);
 });
+
+const known = new Set();
+records.forEach(function (record) {
+  (record.files || []).forEach(function (file) { known.add(lib.fileRel(record, file.path)); });
+});
+const redirect = JSON.parse(fs.readFileSync(path.join(lib.ROOT, 'vault-app/id-redirect.json'), 'utf8'));
+function shaFile(rel) {
+  return crypto.createHash('sha256').update(fs.readFileSync(path.join(lib.ROOT, rel))).digest('hex');
+}
+function walk(dir) {
+  fs.readdirSync(dir).forEach(function (name) {
+    const abs = path.join(dir, name);
+    const rel = path.relative(lib.ROOT, abs).split(path.sep).join('/');
+    if (fs.statSync(abs).isDirectory()) {
+      if (rel === 'content/feed-media') return;
+      walk(abs);
+      return;
+    }
+    if (known.has(rel)) return;
+    const head = fs.readFileSync(abs).slice(0, 400).toString('utf8');
+    if (/http-equiv="refresh"|This record was reclassif/i.test(head)) return;
+    const oldId = rel.split('/')[1];
+    const target = redirect[oldId];
+    if (target) {
+      const canon = 'content/' + target + '/' + name;
+      if (fs.existsSync(path.join(lib.ROOT, canon)) && shaFile(rel) === shaFile(canon)) return;
+    }
+    fail('orphan file ' + rel);
+  });
+}
+walk(path.join(lib.ROOT, 'content'));
+
+const indexOut = path.join(lib.ROOT, 'vault-app/fulltext-index.json');
+const indexTmp = path.join(lib.ROOT, '.fulltext-index-check.json');
+const built = spawnSync(process.execPath, ['tools/build-fulltext-index.js'], {
+  cwd: lib.ROOT,
+  env: Object.assign({}, process.env, { INDEX_OUT: indexTmp }),
+  encoding: 'utf8'
+});
+if (built.status !== 0) fail('could not rebuild the search index');
+else if (!fs.readFileSync(indexOut).equals(fs.readFileSync(indexTmp))) fail('search index drift');
+if (fs.existsSync(indexTmp)) fs.unlinkSync(indexTmp);
+
+const rightsAllow = { 'public-domain': 1, 'licensed': 1, 'permission': 1 };
+const rightsWarnings = [];
+records.forEach(function (record) {
+  if (record.page_kind !== 'full text' || record.own_work) return;
+  if (rightsAllow[record.rights_status]) return;
+  rightsWarnings.push(record.id + ' serves a full copy without a rights status that allows it');
+});
+if (FULL_COPY_WITHOUT_RIGHTS === 'fail') rightsWarnings.forEach(fail);
+else if (rightsWarnings.length) console.log('rights warning (' + rightsWarnings.length + ', not blocking): ' + FULL_COPY_WITHOUT_RIGHTS);
 
 if (failures.length) {
   console.error('\n' + failures.length + ' mismatch' + (failures.length === 1 ? '' : 'es') + ':');

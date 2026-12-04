@@ -60,7 +60,7 @@ records.forEach(function(r){
   stats.indexed++;
 });
 
-var outPath = path.join(ROOT, 'vault-app/fulltext-index.json');
+var outPath = process.env.INDEX_OUT || path.join(ROOT, 'vault-app/fulltext-index.json');
 fs.writeFileSync(outPath, JSON.stringify(index));
 var kb = (fs.statSync(outPath).size/1024).toFixed(1);
 console.log('Indexed', stats.indexed, 'records ('+kb+' KB). Skipped', stats.skippedNoHtml, 'no-html/empty,', stats.skippedMissing, 'missing file.');
