@@ -1,3 +1,5 @@
 node_modules/
 .DS_Store
 vault_data/
+.fulltext-index-check.json
+external-link-report.txt

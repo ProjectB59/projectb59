@@ -1,0 +1,23 @@
+name: integrity
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  integrity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check hashes, sizes, orphans, and the search index
+        run: node tools/verify.js
+      - name: Check internal links and the sitemap
+        run: node tools/check-internal-links.js
+      - name: Rebuild the sitemap and fail if it drifted
+        run: node tools/build-sitemap.js && git diff --exit-code sitemap.xml
