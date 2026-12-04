@@ -25,6 +25,11 @@ function localTarget(fromRel, href) {
 }
 
 function scan(rel, html, internal, snapshots, recordFiles, mirror) {
+  if (/<base href="https?:/i.test(html)) return;
+  if (!/-display\.html$/i.test(rel)) {
+    const sibling = rel.replace(/\.html?$/i, '-display.html');
+    if (fs.existsSync(path.join(ROOT, sibling))) return;
+  }
   const re = /\s(?:href|src)=["']([^"']+)["']/gi;
   let m;
   while ((m = re.exec(html))) {

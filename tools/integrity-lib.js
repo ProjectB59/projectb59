@@ -241,6 +241,13 @@ function describeByteChange(rel, beforeCommit, afterCommit) {
   const after = blobBytes(afterCommit, rel);
   const name = rel.split('/').pop();
   if (!beforeCommit) {
+    if (/-display\.html$/i.test(name)) {
+      return {
+        banner: false,
+        what: 'added a display copy ' + name,
+        why: 'Relative links in the archived page did not resolve on this site. The display copy points them at the original site. The archived file was not edited.'
+      };
+    }
     return {
       banner: false,
       what: 'added ' + name,
