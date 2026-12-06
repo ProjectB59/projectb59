@@ -1,50 +1,58 @@
-// Project B59: inline reader, renders an archived HTML document in-site
-// (reading column + provenance sidebar) instead of opening the raw file in
-// a new tab. Fetches the record's own primary file at read time and strips
-// its chrome client-side. No separate reader dataset to keep in sync.
+// Project B59: inline reader. The #/read/<id> route shows the record's
+// original page in an iframe (the saved grab, or the plain-text original
+// when the reader page is a redirect). It does not restyle the document.
 (function(){
 'use strict';
 var esc = function(s){ return String(s==null?'':s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
-var SIZES = [16, 18, 21, 24];
-var sizeIdx = 1;
 
-function extractBody(doc){
-  doc.querySelectorAll('script,style,nav,header,footer,iframe,noscript,form').forEach(function(n){ n.remove(); });
-  var blocks = doc.querySelectorAll('p,li,blockquote,h1,h2,h3,h4,h5,h6,pre');
-  var out = [];
-  blocks.forEach(function(b){
-    var t = b.textContent.replace(/[ \t]+/g,' ').replace(/\n{2,}/g,'\n').trim();
-    if(t.length<15) return;
-    var tag = /^h[1-6]$/i.test(b.tagName) ? b.tagName.toLowerCase() : (b.tagName.toLowerCase()==='pre'?'pre':'p');
-    out.push({tag:tag, text:t});
-  });
-  if(!out.length){
-    var t = (doc.body?doc.body.textContent:'').replace(/[ \t]+/g,' ').trim();
-    if(t) out.push({tag:'p', text:t});
+function ensureCss(){
+  if(document.getElementById('b59-reader-frame-css')) return;
+  var style = document.createElement('style');
+  style.id = 'b59-reader-frame-css';
+  style.textContent = [
+    '.reader-frame-col{min-width:0}',
+    '.reader-frame-col h1{font-size:32px;font-weight:500;line-height:1.2;margin-bottom:8px}',
+    '.reader-frame{display:block;width:100%;min-height:70vh;height:70vh;border:1px solid var(--hair);background:#fff}',
+    '.reader-file{font-family:var(--mono);font-size:12px;margin-top:12px;color:var(--paper-dim)}',
+    '.reader-file a{color:var(--lime)}'
+  ].join('');
+  document.head.appendChild(style);
+}
+
+function readerFile(r){
+  var files = r.files || [];
+  var page = r.original_page;
+  if(page && page.kind === 'redirect' && page.original){
+    var txt = files.filter(function(f){ return f.path === page.original; })[0];
+    if(txt && /\.txt$/i.test(txt.path)) return txt;
   }
-  return out;
+  return files.filter(function(f){ return f.entry; })[0] || files[0];
 }
 
-function applySize(){
-  var body = document.getElementById('reader-body');
-  if(body) body.style.setProperty('--reader-fs', SIZES[sizeIdx]+'px');
+function fitFrame(frame){
+  try {
+    var doc = frame.contentDocument;
+    if(!doc) return;
+    var h = Math.max(
+      doc.body ? doc.body.scrollHeight : 0,
+      doc.documentElement ? doc.documentElement.scrollHeight : 0
+    );
+    if(h > 200) frame.style.height = h + 'px';
+  } catch (e) {}
 }
 
-function renderChrome(r, blocks, entry){
+function renderChrome(r, url, entry){
+  ensureCss();
   var host = document.getElementById('reader-wrap');
   var cls = (window.B59 && window.B59.classOf) ? window.B59.classOf(r) : null;
-  var bodyHtml = blocks.map(function(b){
-    if(b.tag==='pre') return '<pre>'+esc(b.text)+'</pre>';
-    if(/^h[1-6]$/.test(b.tag)) return '<'+b.tag+'>'+esc(b.text)+'</'+b.tag+'>';
-    return '<p>'+esc(b.text)+'</p>';
-  }).join('');
   host.innerHTML =
     '<div class="reader-top"><a class="reader-back" href="#/record/'+r.id+'">← back to record</a></div>'+
     '<div class="reader-grid">'+
-      '<div class="reader-col">'+
+      '<div class="reader-frame-col">'+
         '<h1>'+esc(r.title)+'</h1>'+
         '<div class="reader-byline">'+esc(r.author||'Unknown')+' · '+esc(r.date||'')+' · '+r.id+'</div>'+
-        '<div class="reader-body" id="reader-body">'+bodyHtml+'</div>'+
+        '<iframe class="reader-frame" id="reader-frame" title="'+esc(r.title)+'" src="'+encodeURI(url)+'"></iframe>'+
+        '<p class="reader-file">Original file: <a href="'+encodeURI(url)+'" target="_blank" rel="noopener">'+esc(entry.path)+'</a></p>'+
       '</div>'+
       '<aside class="reader-side">'+
         '<h4>This document</h4>'+
@@ -59,15 +67,10 @@ function renderChrome(r, blocks, entry){
           '<button type="button" id="reader-cite">Cite</button>'+
           '<button type="button" id="reader-link">Copy permalink</button>'+
         '</div>'+
-        '<div class="reader-size"><span class="mono" style="font-size:11px;color:#5a6172">Text size</span>'+
-          '<button type="button" id="reader-sm">A−</button><button type="button" id="reader-lg">A+</button>'+
-        '</div>'+
       '</aside>'+
     '</div>';
-  applySize();
-  var smBtn = document.getElementById('reader-sm'), lgBtn = document.getElementById('reader-lg');
-  if(smBtn) smBtn.addEventListener('click', function(){ sizeIdx = Math.max(0, sizeIdx-1); applySize(); });
-  if(lgBtn) lgBtn.addEventListener('click', function(){ sizeIdx = Math.min(SIZES.length-1, sizeIdx+1); applySize(); });
+  var frame = document.getElementById('reader-frame');
+  if(frame) frame.addEventListener('load', function(){ fitFrame(frame); });
   var citeBtn = document.getElementById('reader-cite');
   if(citeBtn) citeBtn.addEventListener('click', function(){
     var bits = [r.author||'Unknown']; if(r.date) bits.push('('+r.date.slice(0,4)+')');
@@ -77,8 +80,8 @@ function renderChrome(r, blocks, entry){
   });
   var linkBtn = document.getElementById('reader-link');
   if(linkBtn) linkBtn.addEventListener('click', function(){
-    var url = location.origin + location.pathname + '#/read/' + r.id;
-    (navigator.clipboard&&navigator.clipboard.writeText ? navigator.clipboard.writeText(url) : Promise.reject()).then(function(){ linkBtn.textContent='Copied'; setTimeout(function(){ linkBtn.textContent='Copy permalink'; },1400); }).catch(function(){});
+    var link = location.origin + location.pathname + '#/read/' + r.id;
+    (navigator.clipboard&&navigator.clipboard.writeText ? navigator.clipboard.writeText(link) : Promise.reject()).then(function(){ linkBtn.textContent='Copied'; setTimeout(function(){ linkBtn.textContent='Copy permalink'; },1400); }).catch(function(){});
   });
 }
 
@@ -87,18 +90,14 @@ function open(id){
   var r = R.filter(function(x){ return x.id===id; })[0];
   var host = document.getElementById('reader-wrap');
   if(!r){ host.innerHTML = '<p class="reader-err">Record not found.</p>'; return; }
-  var entry = (r.files||[]).filter(function(f){ return f.entry; })[0] || (r.files||[])[0];
-  if(!entry || !/\.(html?|mht)$/i.test(entry.path)){
+  var entry = readerFile(r);
+  if(!entry || !/\.(html?|mht|txt)$/i.test(entry.path)){
     location.hash = '#/record/' + r.id; return;
   }
   var url = (r.content_path || ('content/'+r.id)) + '/' + entry.path;
   host.innerHTML = '<div class="reader-loading">Loading '+esc(r.title)+'…</div>';
-  fetch(url).then(function(res){ if(!res.ok) throw new Error('fetch failed'); return res.text(); })
-    .then(function(html){
-      var doc = new DOMParser().parseFromString(html, 'text/html');
-      var blocks = extractBody(doc);
-      renderChrome(r, blocks, entry);
-    })
+  fetch(url).then(function(res){ if(!res.ok) throw new Error('fetch failed'); return res; })
+    .then(function(){ renderChrome(r, url, entry); })
     .catch(function(){
       host.innerHTML = '<div class="reader-top"><a class="reader-back" href="#/record/'+r.id+'">← back to record</a></div>'+
         '<p class="reader-err">Could not load this document inline. <a href="'+encodeURI(url)+'" target="_blank" rel="noopener">Open file ↗</a></p>';

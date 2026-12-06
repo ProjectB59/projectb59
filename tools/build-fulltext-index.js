@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Project B59 — builds vault-app/fulltext-index.json: record id -> array of
-// body paragraphs, extracted from each record's primary HTML entry file.
+// body paragraphs, extracted from each record's primary HTML or plain-text
+// entry file. A record whose reader page redirects to an original .txt file
+// is indexed from that text, so the redirect does not drop it from search.
 // Static build step, run manually when content changes; the client never
 // parses HTML, it only ever fetches this JSON. PDF/video/image entry files
 // have no extractable body text and are skipped (metadata search still
@@ -28,8 +30,16 @@ function htmlToParagraphs(html){
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<[^>]+>/g, ' ');
   s = decodeEntities(s);
-  var paras = s.split(/\n+/).map(function(p){ return p.replace(/\s+/g,' ').trim(); })
+  return capParagraphs(s.split(/\n+/).map(function(p){ return p.replace(/\s+/g,' ').trim(); })
+    .filter(function(p){ return p.length >= 40 && p.split(' ').length >= 7; }));
+}
+function textToParagraphs(text){
+  var paras = String(text).replace(/\r\n/g, '\n').split(/\n\s*\n+/)
+    .map(function(p){ return p.replace(/\s+/g, ' ').trim(); })
     .filter(function(p){ return p.length >= 40 && p.split(' ').length >= 7; });
+  return capParagraphs(paras);
+}
+function capParagraphs(paras){
   // drop consecutive dupes (repeated boilerplate) and cap total body size —
   // this is a search index, not a mirror; keep it to a few hundred KB total.
   var out = [], prev = null, chars = 0, CAP = 2600;
@@ -40,6 +50,17 @@ function htmlToParagraphs(html){
   }
   return out;
 }
+function chooseEntry(r){
+  var files = r.files || [];
+  var entries = files.filter(function(f){ return f.entry; });
+  var entry = entries[0] || files[0];
+  var page = r.original_page;
+  if(page && page.kind === 'redirect' && page.original){
+    var txt = files.filter(function(f){ return f.path === page.original; })[0];
+    if(txt && /\.txt$/i.test(txt.path)) return txt;
+  }
+  return entry;
+}
 
 var src = fs.readFileSync(path.join(ROOT, 'vault-app/records.js'), 'utf8')
   .replace(/^window\.B59_RECORDS\s*=\s*/, '').replace(/;\s*$/, '');
@@ -48,13 +69,12 @@ var records = JSON.parse(src);
 var index = {};
 var stats = { indexed:0, skippedNoHtml:0, skippedMissing:0 };
 records.forEach(function(r){
-  var files = r.files || [];
-  var entry = files.filter(function(f){ return f.entry; })[0] || files[0];
-  if(!entry || !/\.(html?|mht)$/i.test(entry.path)){ stats.skippedNoHtml++; return; }
+  var entry = chooseEntry(r);
+  if(!entry || !/\.(html?|mht|txt)$/i.test(entry.path)){ stats.skippedNoHtml++; return; }
   var fp = path.join(ROOT, r.content_path || ('content/' + r.id), entry.path);
   if(!fs.existsSync(fp)){ stats.skippedMissing++; return; }
   var raw = fs.readFileSync(fp, 'utf8');
-  var paras = htmlToParagraphs(raw);
+  var paras = /\.txt$/i.test(entry.path) ? textToParagraphs(raw) : htmlToParagraphs(raw);
   if(!paras.length){ stats.skippedNoHtml++; return; }
   index[r.id] = paras;
   stats.indexed++;

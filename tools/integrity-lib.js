@@ -237,10 +237,35 @@ function clip(text, max) {
   return clean.slice(0, max - 1).trim() + '…';
 }
 
-function describeByteChange(rel, beforeCommit, afterCommit) {
+function restoredGrab(record, after) {
+  const page = record && record.original_page;
+  if (!page || page.served_sha256 !== sha256(after)) return null;
+  if (page.kind === 'redirect') {
+    return {
+      banner: false,
+      what: 'restored original grab',
+      why: page.note || 'The restyled reader page now redirects to the original plain-text document, which is stored byte for byte.'
+    };
+  }
+  const changes = (page.served_changes || []).filter(function (line) {
+    return line.indexOf('none:') !== 0;
+  });
+  let why = 'The restyled reader page was replaced with the saved original grab.';
+  if (!changes.length) why += ' The served bytes match that grab.';
+  else {
+    why += ' ' + changes.map(function (line) {
+      return line.charAt(0).toUpperCase() + line.slice(1);
+    }).join(' ');
+  }
+  return { banner: false, what: 'restored original grab', why: why };
+}
+
+function describeByteChange(rel, beforeCommit, afterCommit, record) {
   const after = blobBytes(afterCommit, rel);
   const name = rel.split('/').pop();
   if (!beforeCommit) {
+    const grab = restoredGrab(record, after);
+    if (grab) return grab;
     if (/-display\.html$/i.test(name)) {
       const why = name === 'cypherpunk-research-readme-display.html'
         ? 'Relative links in the README point at files in tombusby/cypherpunk-research at commit be387755363b0d8c5bd38aabec8385f449a262ef. The display copy sends those links there. The archived file was not edited.'
@@ -260,6 +285,8 @@ function describeByteChange(rel, beforeCommit, afterCommit) {
   const before = blobBytes(beforeCommit, rel);
   if (before.equals(after)) return null;
   if (isBannerOnly(before, after)) return { banner: true };
+  const grab = restoredGrab(record, after);
+  if (grab) return grab;
   const delta = lineDelta(before, after);
   const visible = function (line) {
     if (/[{}]/.test(line) && /:/.test(line)) return '';
@@ -315,7 +342,7 @@ function changesFor(record, accession) {
         bucket = { commit: change.commit, date: change.date, parts: [] };
         byCommit.set(change.commit, bucket);
       }
-      const described = describeByteChange(rel, change.before, change.after);
+      const described = describeByteChange(rel, change.before, change.after, record);
       if (described) bucket.parts.push(described);
     }
   }
@@ -325,7 +352,13 @@ function changesFor(record, accession) {
     if (bucket.parts.every(function (p) { return p.banner; })) {
       out.push(bannerEntry(bucket.commit, bucket.date));
     } else {
-      const specifics = bucket.parts.filter(function (p) { return !p.banner; });
+      const specifics = [];
+      bucket.parts.forEach(function (p) {
+        if (p.banner) return;
+        const prev = specifics[specifics.length - 1];
+        if (prev && p.what === 'restored original grab' && prev.what === p.what && prev.why === p.why) return;
+        specifics.push(p);
+      });
       out.push({
         date: bucket.date,
         commit: bucket.commit,
