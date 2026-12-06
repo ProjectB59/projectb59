@@ -307,49 +307,21 @@
 
   /* extropy */
   .ex-grid{display:grid;grid-template-columns:380px 1fr;gap:44px;padding:10px 0 90px}
-  .ex-tabs{display:flex;gap:6px;margin-bottom:16px}
-  .ex-tab{flex:1;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--paper-dim);border:1px solid var(--hair);background:var(--navy2);padding:9px 10px;cursor:pointer;transition:.18s}
-  .ex-tab:hover{color:var(--paper)}
-  .ex-tab.act{color:var(--lime-ink);background:var(--lime);border-color:var(--lime)}
   .ex-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;font-family:var(--mono);font-size:11px;color:#5a6172}
   .ex-toolbar #ex-month-search{flex:1;background:none;border:none;border-bottom:1.5px solid var(--hair-strong);color:var(--paper);font-family:var(--mono);font-size:12px;padding:8px 2px;outline:none}
   .ex-toolbar #ex-month-search:focus{border-bottom-color:var(--lime)}
-  #ex-pri{font-family:var(--mono);font-size:10px;color:var(--paper-dim);border:1px solid var(--hair);border-radius:100px;padding:5px 11px;cursor:pointer;letter-spacing:.06em;white-space:nowrap}
-  #ex-pri.on{color:var(--lime-ink);background:var(--lime);border-color:var(--lime)}
-  #ex-threads,#ex-months{max-height:66vh;overflow-y:auto}
-  .ex-thread{display:flex;gap:12px;padding:14px 4px;border:none;border-bottom:1px solid var(--hair);margin-bottom:0;cursor:pointer;transition:.18s;background:none}
-  .ex-thread:hover,.ex-thread.act{border-bottom-color:var(--lime)}
-  .ex-thread:hover .ex-subj,.ex-thread.act .ex-subj{color:var(--lime)}
-  .ex-star{color:var(--amber);font-size:13px}.ex-star.dim{color:#3a4152}
-  .ex-subj{font-size:16.5px;font-weight:500;line-height:1.25}
-  .ex-sub{font-family:var(--mono);font-size:11px;color:#5a6172;margin-top:5px}
+  #ex-months{max-height:66vh;overflow-y:auto}
   .ex-yeargrp{margin-bottom:14px}
   .ex-yeargrp h4{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--cyan);padding:6px 0;position:sticky;top:0;background:var(--navy);border-bottom:1px solid var(--hair)}
   .ex-monrow{display:flex;flex-wrap:wrap;gap:5px;padding:8px 0}
   .ex-mon{font-family:var(--mono);font-size:11px;color:var(--paper-dim);border:1px solid var(--hair);padding:5px 9px;cursor:pointer;transition:.15s;background:var(--navy2)}
   .ex-mon:hover,.ex-mon.act{color:#0a0e1a;background:var(--cyan);border-color:var(--cyan)}
-  #ex-note{font-family:var(--mono);font-size:11px;color:var(--amber);margin:16px 0 0;line-height:1.6}
   .ex-hint{font-family:var(--mono);font-size:13px;color:var(--paper-dim);padding:40px;border:1px dashed var(--hair);text-align:center;line-height:1.7}
-  .ex-hint a{color:var(--lime)}
   .ex-mt{font-size:26px;font-weight:500;margin-bottom:6px;line-height:1.15}
   .ex-mbyline{font-family:var(--mono);font-size:12px;color:var(--cyan);margin-bottom:20px}
-  .ex-summary{font-size:17px;color:var(--paper);line-height:1.6;padding:18px 22px;border-left:2px solid var(--amber);background:rgba(255,182,39,.05);margin-bottom:22px}
-  .ex-launch{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
-  .ex-launch a{font-family:var(--mono);font-size:12px;color:var(--paper);border:1px solid var(--hair);padding:10px 16px;transition:.18s}
-  .ex-launch a:hover{border-color:var(--lime);color:var(--lime)}
-  .ex-launch a.primary{color:var(--lime-ink);background:var(--lime);border-color:var(--lime)}
   .ex-views{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
   .ex-views a{font-family:var(--mono);font-size:11px;color:var(--cyan);border:1px solid var(--hair);padding:7px 12px}
   .ex-views a:hover{border-color:var(--cyan);background:rgba(44,212,242,.08)}
-  .ex-preview{margin-top:26px;border-top:1px solid var(--hair);padding-top:22px}
-  .ex-preview h5{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--paper-dim);margin-bottom:14px}
-  .ex-msg{border:none;border-top:1px solid var(--hair);background:none;margin-bottom:16px}
-  .ex-msg.pri{border-left:2px solid var(--amber)}
-  .ex-head{display:flex;justify-content:space-between;gap:16px;padding:12px 18px;border-bottom:1px solid var(--hair);font-family:var(--mono);font-size:12px}
-  .ex-head b{color:var(--lime);font-weight:600}
-  .ex-head span{color:#5a6172}
-  .ex-body{padding:18px;font-family:var(--mono);font-size:13px;line-height:1.7;color:var(--paper);white-space:pre-wrap;overflow-x:auto}
-  .ex-body .q{color:#5a6172}
 
   /* crypto wars */
   .cw-wrap{padding-bottom:90px}
@@ -856,23 +828,14 @@
     <div class="wrap section-head">
       <div class="kicker">Collection · Extropy-Chat Archive</div>
       <h1>The Extropian Vault</h1>
-      <p>The Extropy-Chat mailing list: where Hal Finney, Nick Szabo, Max More and Eliezer Yudkowsky argued digital cash, cryonics and the future into existence. Browse the full run of the boards by month; every entry opens the live source archive. Run the scraper to pull the whole thing offline.</p>
+      <p>Month links go to the public archive at lists.extropy.org.</p>
     </div>
     <div class="wrap ex-grid">
       <div class="ex-side">
-        <div class="ex-tabs">
-          <button class="ex-tab act" data-extab="landmarks" type="button">Landmark threads</button>
-          <button class="ex-tab" data-extab="months" type="button">All months</button>
-        </div>
-        <div id="ex-pane-landmarks">
-          <div class="ex-toolbar"><span id="ex-lm-count"></span><button id="ex-pri" type="button">★ priority only</button></div>
-          <div id="ex-threads"></div>
-        </div>
-        <div id="ex-pane-months" style="display:none">
+        <div id="ex-pane-months">
           <div class="ex-toolbar"><input id="ex-month-search" type="text" placeholder="jump to year… e.g. 2004" /><span id="ex-month-count"></span></div>
           <div id="ex-months"></div>
         </div>
-        <div id="ex-note"></div>
       </div>
       <div id="ex-messages"></div>
     </div>
@@ -1065,15 +1028,14 @@
 </aside>
 
 <script src="vault-app/records.js?v=5"></script>
-<script src="vault-app/extropy-threads.js?v=2"></script>
-<script src="vault-app/extropy-index.js?v=2"></script>
+<script src="vault-app/extropy-index.js?v=3"></script>
 <script src="vault-app/feed.js?v=2"></script>
 <script src="vault-app/timeline.js?v=2"></script>
-<script src="vault-app/boards.js?v=2"></script>
+<script src="vault-app/boards.js?v=3"></script>
 <script src="vault-app/people.js?v=3"></script>
 <script src="vault-app/reader.js?v=4"></script>
 <script src="vault-app/thread.js?v=2"></script>
-<script src="vault-app/app.js?v=7"></script>
+<script src="vault-app/app.js?v=8"></script>
 <script src="vault-app/m59irc.js?v=3"></script>
 <script src="vault-app/feed-view.js?v=2"></script>
 <script src="vault-app/archivist.js?v=2"></script>
