@@ -1,86 +1,113 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>B59-303.017 · Rubberhose (Marutukku) — Project Page</title>
-<style>
-  :root{--bg:#0A0E1A;--panel:#0E1426;--lime:#CBEE1B;--cyan:#2CD4F2;--amber:#FFB627;--paper:#EDEAE0;--dim:#9AA0AE;--hair:rgba(237,234,224,.14)}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--paper);font-family:"Newsreader",Georgia,serif;line-height:1.65;padding:5vh 20px 12vh}
-  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
-  main{max-width:720px;margin:0 auto}
-  .call{font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.1em;color:var(--cyan)}
-  h1{font-size:clamp(30px,5vw,46px);font-weight:500;line-height:1.08;letter-spacing:-.01em;margin:14px 0 6px}
-  .by{font-family:ui-monospace,monospace;font-size:13px;color:var(--dim);margin-bottom:26px}
-  .lede{font-size:19px;color:var(--paper);border-left:2px solid var(--amber);padding:14px 20px;background:rgba(255,182,39,.05);font-style:italic;margin-bottom:30px}
-  h2{font-size:13px;font-family:ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:34px 0 12px;font-weight:600}
-  p{color:#cfd3dc;margin-bottom:16px;font-size:16.5px}
-  .fn{font-family:ui-monospace,monospace;font-size:13px;color:var(--dim);background:var(--panel);border:1px solid var(--hair);padding:16px 18px;line-height:1.7;white-space:pre-wrap;overflow-x:auto}
-  a{color:var(--cyan)}
-  .note{font-family:ui-monospace,monospace;font-size:12.5px;color:var(--dim);background:rgba(44,212,242,.05);border:1px solid var(--hair);padding:12px 16px;line-height:1.6;margin:18px 0}
-  .cite{font-family:ui-monospace,monospace;font-size:12.5px;color:var(--dim);border-top:1px solid var(--hair);margin-top:40px;padding-top:18px;line-height:1.7}
-  .back{display:inline-block;margin-bottom:28px;font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.06em;color:var(--dim)}
-</style>
-</head>
-<body>
-<main>
-  <a class="back" href="../../#/record/B59-303.017">← back to the archive</a>
-  <div class="call">B59-303.017 · WEBSITE · DENIABLE ENCRYPTION</div>
-  <h1>Rubberhose (Marutukku) — Project Page</h1>
-  <div class="by">Julian Assange, Ralf-P. Weinmann, Suelette Dreyfus · 2000-10-18</div>
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML3.2//EN">
+<HTML>
+<HEAD>
+   <META HTTP-EQUIV="Content-Type" CONTENT="text/html; charset=iso-8859-1">
+   <META NAME="keywords" content="rubberhose, cryptography, stegfs, stenographic, linux, encrypted file system, encryption, deniable">
+   <TITLE>Rubberhose cryptographically deniable transparent disk encryption system</TITLE>
+</HEAD>
 
-  <div class="lede">Rubberhose transparently and deniably encrypts disk data, minimising the effectiveness of warrants, coercive interrogations and other compulsive mechanisms, such as U.K. RIP legislation.</div>
+<body background="images/beating_shadow.gif">
 
-  <p>Rubberhose is Assange's cryptographic engineering, as distinct from his writing. The threat it targets is the one the name states: not an attacker who breaks the cipher but one who beats the passphrase out of you. Its answer is deniability, a disk that can always yield "a" key without revealing whether it has yielded "the" key, so that no amount of coercion can establish that anything is still hidden.</p>
-  <p>The work fed directly into the essays. The problem of what compulsion can and cannot extract from a person is the same problem the conspiracy essays approach from the side of institutions.</p>
-
-  <h2>Full text</h2>
-  <div class="fn">Rubberhose cryptographically deniable transparent disk encryption system
-
-Rubberhose transparently and deniably encrypts disk data, minimising the effectiveness of warrants, coersive interrogations and other compulsive mechanims, such as U.K RIP legislation.
-Rubberhose differs from conventional disk encryption
-systems in that it has an advanced modular architecture, self-test suite, is more secure, portable, utilises information hiding
-(steganography / deniable cryptography), works with any file system and has source freely available.
-Currently supported ciphers are DES, 3DES, IDEA, RC5, RC6, Blowfish, Twofish
-and CAST.
-Written by Julian Assange, Ralf P. Weinmann and Suelette Dreyfus, Rubberhose is currently
-available for Linux 2.2. Userland daemons and tools are highly portable. NetBSD &amp; FreeBSD kernel modules are nearing completion.
-
+<h1><center><img src=original-files/rubberhose.jpg alt=Rubberhose></center></h1>
+<center>
+<table width="50%">
+<tr>
+<td>
+   Rubberhose transparently and deniably encrypts disk data, minimising the effectiveness of warrants, coersive interrogations and other compulsive mechanims, such as U.K RIP legislation.
+   Rubberhose differs from conventional disk encryption 
+   systems in that it has an advanced modular architecture, self-test suite, is more secure, portable, utilises information hiding
+   (steganography / deniable cryptography), works with any file system and has source freely available.
+   Currently supported ciphers are DES, 3DES, IDEA, RC5, RC6, Blowfish, Twofish 
+   and CAST.  <p>
+   Written by <a href=mailto:proff-projects-rubberhose@iq.org>Julian Assange</a>, Ralf P. Weinmann and Suelette Dreyfus, Rubberhose is currently 
+   available for Linux 2.2. Userland daemons and tools are highly portable. NetBSD & FreeBSD kernel modules are nearing completion. 
+</td>
+</tr>
+</table>
+<center>
+<table padding=0>
+<tr>
+<td aligh=left>
+<font color="#800808" size="+1">
+<b>
 Latest release:
-
+</b>
+</font>
+</td>
+<td>
+<font color="#800808" size="+1">
+<b>
 NONE
-
+</b>
+</font>
+</td>
+</tr>
+<tr>
+<td>
+<font color="#800808" size="+1">
+<b>
 Latest beta:
-
+</b>
+</font>
+</td>
+<td>
+<font color="#800808" size="+1">
+<b>
 NONE
-
+</b>
+</font>
+</td>
+</tr>
+<tr>
+<td>
+<font color="#800808" size="+1">
+<b>
 Latest alpha:
-
+</b>
+</font>
+</td>
+<td>
+<font color="#800808" size="+1">
+<b>
 Rubberhose 0.8.2
+</b>
+</font>
+</td>
+</tr>
+</table>
+</center>
+<font size="+2">
+<center>
+<table>
+<tr>
+<td>
+<ul>
+<li><a href=current/src/doc/maruguide/t1.html>Idiot Savants' Guide</a>, <a href=current/src/doc/maruguide.pdf>pdf</a>, <a href=current/src/doc/maruguide.ps>ps</a>, <a href=current/src/doc/maruguide.dvi>dvi</a>
+<li><a href=current/src/doc/hose/manpage.hose.html>Man Pages</a>, <a href=current/src/doc/hose.pdf>pdf</a>, <a href=current/src/doc/hose.pdf>ps</a>, <a href=current/src/doc/hose.pdf>dvi</a>,
+<li><a href=current/src_tour/>Source code world tour</a>
+<li><a href=current/src/AUTHORS>Authors</a>
+<li><a href=current/src/ACKNOWLEDGEMENTS>Acknowledgements</a>
+<li><a href=current/src/README>Installation Readme</a>
+<li><a href=current/src/doc/ARCHITECTURE>Architecture</a>
+<li><a href=dist/>Browse and download distributions</a>
+</ul>
+</td>
+<td>
+<ul>
+<li><a href=current/src/PATENTS>Patents</a>
+<li><a href=current/src/SECURITY>Security</a>
+<li><a href=current/src/MYTHOLOGY>Mythology</a>
+<li><a href=current/src/ENUMAELISH>Enumaelish</a>
+<li><a href=current/src/doc/beatings.txt>Coercion</a>
+<li><a href=current/src/ideas/keying>Novel keying methods</a>
+<li><a href=current/src/doc/HACKING>Hacking</a>
+<li><a href=current/src/doc/proff.style>Style guide</a>
+</ul>
+</td>
+</tr>
+</table>
+<center>
+</font>
+<center><font size="-1" color="#802828"><a href=mailto:rubberhose@rubberhose.org>Contact development team</a></font></center>
+</body></html>
 
-Idiot Savants' Guide, pdf, ps, dvi
-Man Pages, pdf, ps, dvi,
-Source code world tour
-Authors
-Acknowledgements
-Installation Readme
-Architecture
-Browse and download distributions
-
-Patents
-Security
-Mythology
-Enumaelish
-Coercion
-Novel keying methods
-Hacking
-Style guide
-
-Contact development team
-</div>
-
-  <div class="cite">SOURCE — rubberhose.org front page, c. 2000. Internet Archive snapshot 20001018231328.<br>Archived by Modulo 59 · Project B59 for permanent preservation. SHA-256 of the source snapshot is recorded in the archive entry for B59-303.017.</div>
-</main>
-</body>
-</html>

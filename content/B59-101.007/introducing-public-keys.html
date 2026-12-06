@@ -1,41 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>B59-101.007 · Introducing Public Keys</title>
-<style>
-  :root{--bg:#0A0E1A;--panel:#0E1426;--lime:#CBEE1B;--cyan:#2CD4F2;--amber:#FFB627;--paper:#EDEAE0;--dim:#9AA0AE;--hair:rgba(237,234,224,.14)}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--paper);font-family:"Newsreader",Georgia,serif;line-height:1.65;padding:5vh 20px 12vh}
-  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
-  main{max-width:720px;margin:0 auto}
-  .call{font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.1em;color:var(--cyan)}
-  h1{font-size:clamp(30px,5vw,46px);font-weight:500;line-height:1.08;letter-spacing:-.01em;margin:14px 0 6px}
-  .by{font-family:ui-monospace,monospace;font-size:13px;color:var(--dim);margin-bottom:26px}
-  .lede{font-size:19px;color:var(--paper);border-left:2px solid var(--amber);padding:14px 20px;background:rgba(255,182,39,.05);font-style:italic;margin-bottom:30px}
-  h2{font-size:13px;font-family:ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:34px 0 12px;font-weight:600}
-  p{color:#cfd3dc;margin-bottom:16px;font-size:16.5px}
-  .fn{font-family:ui-monospace,monospace;font-size:13px;color:var(--dim);background:var(--panel);border:1px solid var(--hair);padding:16px 18px;line-height:1.7;white-space:pre-wrap;overflow-x:auto}
-  a{color:var(--cyan)}
-  .note{font-family:ui-monospace,monospace;font-size:12.5px;color:var(--dim);background:rgba(44,212,242,.05);border:1px solid var(--hair);padding:12px 16px;line-height:1.6;margin:18px 0}
-  .cite{font-family:ui-monospace,monospace;font-size:12.5px;color:var(--dim);border-top:1px solid var(--hair);margin-top:40px;padding-top:18px;line-height:1.7}
-  .back{display:inline-block;margin-bottom:28px;font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.06em;color:var(--dim)}
-</style>
-</head>
-<body>
-<main>
-  <a class="back" href="../../#/record/B59-101.007">← back to the archive</a>
-  <div class="call">B59-101.007 · WRITING · KEY DISTRIBUTION</div>
-  <h1>Introducing Public Keys</h1>
-  <div class="by">Eric Hughes · 1992-10-04</div>
-
-  <div class="lede">Remember, no one has ever set up a non-hierarchical public key distribution system to the general public. This is research.</div>
-
-  <p>This is Hughes stating a problem that is still not fully solved: how strangers get each other's public keys with enough assurance to rely on them, without a central authority. His answer in 1992, bootstrap from physical contact, certify generously, treat the whole thing as research, is close to how PGP's web of trust actually worked in practice, and to why it never scaled to the general public.</p>
-
-  <h2>Full text</h2>
-  <div class="fn">From: Eric Hughes &lt;hughes@soda.berkeley.edu&gt;
+<!DOCTYPE html><html><head><base href="https://mailing-list-archive.cryptoanarchy.wiki/"><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="shortcut icon" href="/static/img/favicons/favicon.ico" /><link rel="apple-touch-icon" sizes="57x57" href="/static/img/favicons/apple-icon-57x57.png"><link rel="apple-touch-icon" sizes="60x60" href="/static/img/favicons/apple-icon-60x60.png"><link rel="apple-touch-icon" sizes="72x72" href="/static/img/favicons/apple-icon-72x72.png"><link rel="apple-touch-icon" sizes="76x76" href="/static/img/favicons/apple-icon-76x76.png"><link rel="apple-touch-icon" sizes="114x114" href="/static/img/favicons/apple-icon-114x114.png"><link rel="apple-touch-icon" sizes="120x120" href="/static/img/favicons/apple-icon-120x120.png"><link rel="apple-touch-icon" sizes="144x144" href="/static/img/favicons/apple-icon-144x144.png"><link rel="apple-touch-icon" sizes="152x152" href="/static/img/favicons/apple-icon-152x152.png"><link rel="apple-touch-icon" sizes="180x180" href="/static/img/favicons/apple-icon-180x180.png"><link rel="icon" type="image/png" sizes="192x192" href="/static/img/favicons/android-icon-192x192.png"><link rel="icon" type="image/png" sizes="32x32" href="/static/img/favicons/favicon-32x32.png"><link rel="icon" type="image/png" sizes="96x96" href="/static/img/favicons/favicon-96x96.png"><link rel="icon" type="image/png" sizes="16x16" href="/static/img/favicons/favicon-16x16.png"><link rel="manifest" href="/manifest.json"><meta name="msapplication-TileColor" content="#ffffff"><meta name="msapplication-TileImage" content="/ms-icon-144x144.png"><meta name="theme-color" content="#ffffff"><title>cryptoanarchy.wiki - Cypherpunks Mailing List Archive</title><meta name="author" content="cryptoanarchy.wiki" /><meta name="description" content="6531dc9cfb41ffe59293b1364cb394d8c4abfebd215a68c3a3445018114f5dc2" /><meta name="keywords" content="6531dc9cfb41ffe59293b1364cb394d8c4abfebd215a68c3a3445018114f5dc2, cryptoanarchy.wiki - Cypherpunks Mailing List Archive, " /><link rel="alternate" type="application/rss+xml" title="RSS" href="/feed.xml"><meta content="" property="fb:app_id"><meta content="cryptoanarchy.wiki - Cypherpunks Mailing List Archive" property="og:site_name"><meta content="6531dc9cfb41ffe59293b1364cb394d8c4abfebd215a68c3a3445018114f5dc2" property="og:title"><meta content="article" property="og:type"><meta content="Arise, you have nothing to lose but your barbed wire fences!" property="og:description"><meta content="http://localhost:4000/archive/1992/10/6531dc9cfb41ffe59293b1364cb394d8c4abfebd215a68c3a3445018114f5dc2/" property="og:url"><meta content="2018-06-27T00:58:45+02:00" property="article:published_time"><meta content="http://localhost:4000/about/" property="article:author"><meta content="http://localhost:4000/static/img/avatar.jpg" property="og:image"><meta name="twitter:card" content="summary"><meta name="twitter:site" content="@_cryptoanarchy"><meta name="twitter:creator" content="@_cryptoanarchy"><meta name="twitter:title" content="6531dc9cfb41ffe59293b1364cb394d8c4abfebd215a68c3a3445018114f5dc2"><meta name="twitter:url" content="http://localhost:4000/archive/1992/10/6531dc9cfb41ffe59293b1364cb394d8c4abfebd215a68c3a3445018114f5dc2/"><meta name="twitter:description" content="Arise, you have nothing to lose but your barbed wire fences!"><link href="https://maxcdn.bootstrapcdn.com/font-awesome/4.6.3/css/font-awesome.min.css" rel="stylesheet" integrity="sha384-T8Gy5hrqNKT+hzMclPo118YTQO6cYprQmhrYwIiQ/3axmI1hQomh7Ud2hPOy8SP1" crossorigin="anonymous"><link rel="stylesheet" href="/static/css/syntax.css"><link href="/static/css/bootstrap.min.css" rel="stylesheet"><link href="https://fonts.googleapis.com/css?family=Roboto+Condensed:400,300italic,300,400italic,700&amp;subset=latin,latin-ext" rel="stylesheet" type="text/css"><link rel="stylesheet" href="/static/css/super-search.css"><link rel="stylesheet" href="/static/css/thickbox.css"><link rel="stylesheet" href="/static/css/projects.css"><link rel="stylesheet" href="/static/css/main.css"><body><div class="container"><div class="col-sm-3"><div class="fixed-condition"> <a href="/"><img class="profile-avatar" src="https://projectb59.com/content/B59-101.007/original-files/avatar.jpg" height="75px" width="75px" /></a><h1 class="author-name"><a href="/">cryptoanarchy.wiki</a></h1><div class="profile-about"> Arise, you have nothing to lose but your barbed wire fences!</div><div class="social"><ul><li><a href="https://twitter.com/_cryptoanarchy" target="_blank"><i class="fa fa-twitter"></i></a><li><a href="https://www.facebook.com/cryptoanarchy.wiki" target="_blank"><i class="fa fa-facebook"></i></a><li><a href="https://github.com/cryptoanarchywiki" target="_blank"><i class="fa fa-github"></i></a></ul></div><hr /><ul class="sidebar-nav"> <strong>Navigation</strong><li><a href="https://cryptoanarchy.wiki">Return to cryptoanarchy.wiki</a><li><a href="/">Archive Home</a><li><a href="/archive/">Posts by Year</a><li><a href="/authors/by-posts/">Authors by Post Number</a><li><a href="/authors/notable/">Notable Authors</a></ul><hr><ul class="sidebar-nav"> <strong>Similar Resources</strong><li><a class="about" href="https://lopp.net/bitcoin.html" target="_blank">Lopp's Bitcoin Resources</a><li><a class="about" href="https://nakamotoinstitute.org/" target="_blank">Satoshi Nakamoto Institute</a><li><a class="about" href="https://www.activism.net/cypherpunk/" target="_blank">Activism.net: Cypherpunks</a></ul></div></div><div class="col-sm-8 col-offset-1 main-layout"><h1 id="1992-10-05---introducing-public-keys">1992-10-05 - introducing public keys</h1><h2 id="header-data">Header Data</h2><p>From: Eric Hughes &lt;hughes<span>@</span>soda.berkeley.edu&gt;<br /> To: cypherpunks@toad.com<br /> Message Hash: 6531dc9cfb41ffe59293b1364cb394d8c4abfebd215a68c3a3445018114f5dc2<br /> Message ID: &lt;9210050222.AA21567@soda.berkeley.edu&gt;<br /> Reply To: &lt;2554.2ACD2FF0@fidogate.FIDONET.ORG&gt;<br /> UTC Datetime: 1992-10-05 02:15:03 UTC<br /> Raw Date: Sun, 4 Oct 92 19:15:03 PDT<br /><h2 id="raw-message">Raw message</h2><div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>From: Eric Hughes &lt;hughes@soda.berkeley.edu&gt;
 Date: Sun, 4 Oct 92 19:15:03 PDT
 To: cypherpunks@toad.com
 Subject: introducing public keys
@@ -68,9 +31,9 @@ Remember, no one has ever set up a non-hierarchical public key
 distribution system to the general public.  This is research.
 
 Eric
-</div>
 
-  <div class="cite">SOURCE — Eric Hughes, message to cypherpunks@toad.com, 4 October 1992. Archived at mailing-list-archive.cryptoanarchy.wiki.<br>Archived by Modulo 59 · Project B59 for permanent preservation. SHA-256 of the source snapshot is recorded in the archive entry for B59-101.007.</div>
-</main>
-</body>
-</html>
+
+
+
+
+</code></pre></div></div><h2 id="thread">Thread</h2><ul><li><p>Return to <a href="/archive/1992/10">October 1992</a><li>Return to “<a href="/authors/eric_hughes_hughes_at_soda_berkeley_edu_">Eric Hughes &lt;hughes<span>@</span>soda.berkeley.edu&gt;</a>”<li><p>Return to “<a href="/authors/tom_jennings_at_f111_n125_z1_fidonet_org_tom_jennings_">Tom.Jennings<span>@</span>f111.n125.z1.FIDONET.ORG (Tom Jennings)</a>”<li>1992-10-03 (Fri, 2 Oct 92 22:26:14 PDT) - <a href="/archive/1992/10/a063aaf6de3e3da8f19b47cc36c6e1d58de782aeedbd38af44e2ea7839194a27">Re: Secure IRC</a> - <em>Tom.Jennings@f111.n125.z1.FIDONET.ORG (Tom Jennings)</em><ul><li>1992-10-05 (Sun, 4 Oct 92 19:15:03 PDT) - introducing public keys - <em>Eric Hughes &lt;hughes@soda.berkeley.edu&gt;</em><li>1992-10-05 (Sun, 4 Oct 92 19:17:52 PDT) - <a href="/archive/1992/10/603fca9ce668d8dbe8a45948b9a40576c4322d997903e58a90b3fa878a8bf011">Mail headers</a> - <em>Eric Hughes &lt;hughes@soda.berkeley.edu&gt;</em></ul></ul><footer> - <a href="https://github.com/cryptoanarchywiki/mailing-list-archive">https://github.com/cryptoanarchywiki/mailing-list-archive</a></footer></div></div><script src="//ajax.googleapis.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script> <script src="//code.jquery.com/jquery-migrate-1.2.1.min.js"></script> <script src="/static/js/bootstrap.min.js"></script> <script src="/static/js/super-search.js"></script> <script src="/static/js/thickbox-compressed.js"></script> <script src="/static/js/projects.js"></script>

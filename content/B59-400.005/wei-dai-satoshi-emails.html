@@ -1,250 +1,1335 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>B59-400.005 · Wei Dai ↔ Satoshi Nakamoto emails</title>
-<style>
-  :root{--bg:#0A0E1A;--panel:#0E1426;--lime:#CBEE1B;--cyan:#2CD4F2;--amber:#FFB627;--paper:#EDEAE0;--dim:#9AA0AE;--hair:rgba(237,234,224,.14)}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--paper);font-family:"Newsreader",Georgia,serif;line-height:1.65;padding:5vh 20px 12vh}
-  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
-  main{max-width:720px;margin:0 auto}
-  .call{font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.1em;color:var(--cyan)}
-  h1{font-size:clamp(30px,5vw,46px);font-weight:500;line-height:1.08;letter-spacing:-.01em;margin:14px 0 6px}
-  .by{font-family:ui-monospace,monospace;font-size:13px;color:var(--dim);margin-bottom:26px}
-  .lede{font-size:19px;color:var(--paper);border-left:2px solid var(--amber);padding:14px 20px;background:rgba(255,182,39,.05);font-style:italic;margin-bottom:30px}
-  h2{font-size:13px;font-family:ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:34px 0 12px;font-weight:600}
-  p{color:#cfd3dc;margin-bottom:16px;font-size:16.5px}
-  .fn{font-family:ui-monospace,monospace;font-size:13px;color:var(--dim);background:var(--panel);border:1px solid var(--hair);padding:16px 18px;line-height:1.7;white-space:pre-wrap}
-  ul{color:#cfd3dc;margin:0 0 16px 22px;font-size:16.5px}
-  li{margin-bottom:8px}
-  a{color:var(--cyan)}
-  .cite{font-family:ui-monospace,monospace;font-size:12.5px;color:var(--dim);border-top:1px solid var(--hair);margin-top:40px;padding-top:18px;line-height:1.7}
-  .back{display:inline-block;margin-bottom:28px;font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.06em;color:var(--dim)}
+<html lang="en-us">
+<head><base href="https://gwern.net/doc/bitcoin/2008-nakamoto">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- SSI: CSS+JS inline for speed -->
+  <!-- INLINED-HEAD-BEGIN -->
+  <style id="inlined-styles-colors">
+:root {
+    /*  General.
+     */
+    --GW-body-background-color: #fff;
+    --GW-body-text-color: #000;
+
+    /*  Selection.
+     */
+    --GW-text-selection-background-color: #333;
+    --GW-text-selection-color: #fff;
+
+	/*	Links.
+	 */
+    --GW-body-link-color: #333;
+    --GW-body-link-hover-color: #888;
+    --GW-body-link-visited-color: #666;
+    --GW-body-link-inverted-color: #eee;
+    --GW-body-link-inverted-hover-color: #ccc;
+    --GW-body-link-inverted-visited-color: #ddd;
+
+    /*  Blockquotes.
+     */
+    --GW-blockquote-border-color-level-one: #ccc;
+    --GW-blockquote-border-color-level-two: #c4c4c4;
+    --GW-blockquote-border-color-level-three: #b3b3b3;
+    --GW-blockquote-border-color-level-four: #a6a6a6;
+    --GW-blockquote-background-color-level-one: #f8f8f8;
+    --GW-blockquote-background-color-level-two: #e6e6e6;
+    --GW-blockquote-background-color-level-three: #d8d8d8;
+
+    /*  Abstracts.
+     */
+    --GW-abstract-border-color: #bbb;
+
+	/*	Block context highlighting.
+	 */
+	--GW-block-context-span-highlight-color: #ddd;
+
+    /*  Table of contents.
+     */
+    --GW-TOC-border-color: #ccc;
+    --GW-TOC-background-color: #f8f8f8;
+    --GW-TOC-collapse-button-text-color: #ccc;
+    --GW-TOC-collapse-button-text-hover-color: #fff;
+    --GW-TOC-collapse-button-color: rgba(248, 248, 248, 0.8);
+    --GW-TOC-collapse-button-hover-color: #ddd;
+    --GW-TOC-collapse-button-border-hover-color: #000;
+    --GW-TOC-link-hover-background-color: #ececec;
+    --GW-TOC-link-hover-color: #000;
+    --GW-TOC-link-hover-indicator-bar-color: #ccc;
+    --GW-TOC-number-color: #909090;
+    --GW-TOC-number-hover-color: #313131;
+
+    /*  Collapse blocks.
+        */
+	--GW-collapse-abstract-blockquote-hover-color: #eee;
+	--GW-collapse-disclosure-button-color: #eee;
+	--GW-collapse-disclosure-button-hover-color: #ddd;
+	--GW-collapse-in-blockquote-disclosure-button-color: #ddd;
+	--GW-collapse-in-blockquote-disclosure-button-hover-color: #ccc;
+	--GW-collapse-disclosure-button-text-color: #bbb;
+	--GW-collapse-disclosure-button-text-hover-color: #fff;
+	--GW-collapse-in-blockquote-disclosure-button-text-color: #999;
+	--GW-collapse-in-blockquote-disclosure-button-text-hover-color: #888;
+
+	/*	Inline collapses.
+	 */
+	--GW-collapse-inline-disclosure-button-text-color: #555;
+	--GW-collapse-inline-disclosure-button-text-hover-color: #999;
+
+	/*	Aux-links collapse blocks.
+	 */
+	--GW-aux-links-collapse-border-color: #c4c4c4;
+
+    /*  Headings.
+     */
+    --GW-H1-border-color: #888;
+    --GW-H2-border-color: #888;
+
+    /*  Comments.
+     */
+    --GW-comment-section-top-border-color: #999;
+
+    /*  Lists.
+     */
+    --GW-bulleted-list-marker-color: #808080;
+
+    /*  Figures.
+     */
+    --GW-figure-outline-color: #888;
+    --GW-figure-caption-outline-color: #888;
+
+	/*	Embeds.
+	 */
+	--GW-embed-border-color: #ddd;
+
+    /*  Epigraphs.
+     */
+    --GW-epigraph-quotation-mark-color: #808080;
+
+    /*  Footnotes.
+     */
+    --GW-footnote-border-color: #aaa;
+    --GW-footnote-highlighted-border-color: #aaa;
+    --GW-footnotes-section-top-rule-color: #ccc;
+    --GW-footnote-backlink-border-color: #000;
+    --GW-footnote-backlink-border-hover-color: #999;
+
+    /*  Footnote references.
+     */
+    --GW-highlighted-link-outline-color: #999;
+
+    /*  Sidenotes.
+     */
+    --GW-sidenote-highlight-box-shadow-color: #aaa;
+    --GW-sidenote-border-color: #aaa;
+    --GW-sidenote-scrollbar-thumb-color: #aaa;
+    --GW-sidenote-scrollbar-thumb-hover-color: #999;
+    --GW-sidenote-self-link-border-color: #aaa;
+
+	/*	Annotations.
+	 */
+	--GW-section-highlighted-border-color: #666;
+
+    /*  Tables.
+     */
+    --GW-table-border-color: #000;
+    --GW-table-caption-border-color: #000;
+    --GW-table-row-horizontal-border-color: #000;
+    --GW-table-scrollbar-thumb-color: #aaa;
+    --GW-table-scrollbar-thumb-hover-color: #999;
+    --GW-table-scrollbar-border-color: #000;
+    --GW-table-column-heading-hover-background-color: #e2f0f2;
+    --GW-table-sorted-column-heading-background-color: #8bd0ed;
+    --GW-table-sorted-column-heading-text-color: #fff;
+    --GW-table-sorted-column-heading-text-shadow-color: #000;
+    --GW-table-zebra-stripe-alternate-row-background-color: #f6f6f6;
+    --GW-table-row-hover-outline-color: #000;
+
+    /*  Code blocks.
+     */
+    --GW-code-element-border-color: #c8c8c8;
+    --GW-code-element-background-color: #fafafa;
+    --GW-pre-element-border-color: #c8c8c8;
+    --GW-pre-element-background-color: #fafafa;
+    --GW-pre-element-scrollbar-track-color: #fafafa;
+    --GW-pre-element-scrollbar-thumb-color: #ccc;
+    --GW-pre-element-scrollbar-thumb-hover-color: #999;
+    --GW-code-block-line-highlight-background-color: #ffd;
+    --GW-code-block-line-highlight-border-color: #ddd;
+    --GW-code-block-line-number-color: #aaa;
+    --GW-code-block-line-number-divider-color: #ccc;
+
+
+    /*  Syntax highlight theme.
+     */
+    --GW-syntax-highlight-color-normal: #1f1c1b;
+    --GW-syntax-highlight-color-attribute: #002561;
+    --GW-syntax-highlight-color-data-type: inherit;
+    --GW-syntax-highlight-color-variable: #666666;
+    --GW-syntax-highlight-color-other: inherit;
+    --GW-syntax-highlight-color-preprocessor: inherit;
+    --GW-syntax-highlight-color-extension: #777;
+    --GW-syntax-highlight-color-comment: #77947b;
+    --GW-syntax-highlight-color-control-flow: #003900;
+    --GW-syntax-highlight-color-keyword: #002561;
+    --GW-syntax-highlight-color-operator: #002561;
+    --GW-syntax-highlight-color-special-char: #607880;
+    --GW-syntax-highlight-color-built-in: #002561;
+    --GW-syntax-highlight-color-function: #002561;
+    --GW-syntax-highlight-color-constant: inherit;
+    --GW-syntax-highlight-color-base-n: inherit;
+    --GW-syntax-highlight-color-dec-val: inherit;
+    --GW-syntax-highlight-color-float: inherit;
+    --GW-syntax-highlight-color-information: inherit;
+    --GW-syntax-highlight-color-char: inherit;
+    --GW-syntax-highlight-color-string: inherit;
+    --GW-syntax-highlight-color-verbatim-string: inherit;
+    --GW-syntax-highlight-color-alert: #bf0303;
+    --GW-syntax-highlight-color-error: #ff0000;
+    --GW-syntax-highlight-color-import: #777777;
+    --GW-syntax-highlight-color-special-string: #666666;
+
+    /*  Math.
+     */
+    --GW-math-block-background-color: #f6f6f6;
+    --GW-math-block-background-color-flash: #fff;
+    --GW-math-block-scrollbar-border-color: #ccc;
+    --GW-math-block-scrollbar-thumb-color: #ccc;
+    --GW-math-block-scrollbar-thumb-hover-color: #999;
+
+    /*  Dropcaps.
+     */
+    --GW-dropcaps-goudy-color: #000;
+    --GW-dropcaps-yinit-color: #0d0d0d;
+    --GW-dropcaps-yinit-text-shadow-color: #777;
+    --GW-dropcaps-de-zs-color: #1b1b1b;
+    --GW-dropcaps-cheshire-color: #191919;
+    --GW-dropcaps-kanzlei-color: #191919;
+
+    /*  Admonitions.
+     */
+    --GW-admonition-note-left-border-color: #909090;
+    --GW-admonition-note-background-color: #d8d8d8;
+    --GW-admonition-tip-left-border-color: #d8d8d8;
+    --GW-admonition-tip-background-color: #f0f0f0;
+    --GW-admonition-warning-left-border-color: #5a5a5a;
+    --GW-admonition-warning-background-color: #9a9a9a;
+    --GW-admonition-warning-text-color: #fff;
+    --GW-admonition-error-left-border-color: #2d2d2d;
+    --GW-admonition-error-background-color: #5a5a5a;
+    --GW-admonition-error-text-color: #fff;
+    --GW-admonition-reversed-link-color: #ddd;
+    --GW-admonition-reversed-link-color-hover: #ccc;
+    --GW-admonition-reversed-link-underline-gradient-line-color: #ccc;
+    --GW-admonition-reversed-link-underline-gradient-line-color-hover: #bbb;
+
+	/*	Footer.
+	 */
+    --GW-bottom-ornament-line-color: #000;
+
+	/*	Pop-frames (popups or popovers).
+	 */
+    --GW-popframes-object-popframe-background-color: #fff;
+
+    --GW-extracts-options-dialog-backdrop-background-color: rgba(255, 255, 255, 0.95);
+    --GW-extracts-options-dialog-background-color: var(--GW-body-background-color);
+    --GW-extracts-options-dialog-border-color: #aaa;
+    --GW-extracts-options-dialog-box-shadow-color: #444;
+    --GW-extracts-options-dialog-horizontal-rule-color: #ccc;
+    --GW-extracts-options-dialog-button-background-color: var(--GW-body-background-color);
+    --GW-extracts-options-dialog-button-text-color: #000;
+    --GW-extracts-options-dialog-button-border-color: #000;
+    --GW-extracts-options-dialog-button-hover-box-shadow-color: #000;
+    --GW-extracts-options-dialog-option-button-explanation-text-color: #777;
+    --GW-extracts-options-dialog-option-button-hover-text-color: #777;
+    --GW-extracts-options-dialog-radio-button-border-color: #000;
+
+    /*  Popups.
+     */
+    --GW-popups-popup-background-color: var(--GW-body-background-color);
+
+    --GW-popups-popup-border-color: #ccc;
+    --GW-popups-popup-box-shadow-color: #ccc;
+    --GW-popups-popup-border-focused-color: #aaa;
+    --GW-popups-popup-box-shadow-focused-color: #aaa;
+
+    --GW-popups-popup-title-bar-background-color: #fff;
+    --GW-popups-popup-title-bar-button-color: #bbb;
+    --GW-popups-popup-title-bar-button-color-hover: #000;
+    --GW-popups-popup-title-bar-button-color-disabled: #eee;
+	--GW-popups-popup-title-color: #aaa;
+    --GW-popups-popup-title-link-hover-color: var(--GW-body-link-hover-color);
+    --GW-popups-popup-title-bar-button-focused-color: #777;
+    --GW-popups-popup-title-bar-button-focused-color-hover: #000;
+    --GW-popups-popup-title-bar-button-focused-color-disabled: #ddd;
+    --GW-popups-popup-title-bar-submenu-box-shadow-color: #ddd;
+	--GW-popups-popup-title-focused-color: #000;
+    --GW-popups-popup-title-link-hover-focused-color: var(--GW-body-link-hover-color);
+
+    --GW-popups-popup-scrollbar-thumb-color: #ddd;
+    --GW-popups-popup-scrollbar-thumb-hover-color: #bbb;
+    --GW-popups-popup-scrollbar-thumb-focused-color: #ccc;
+    --GW-popups-popup-scrollbar-thumb-hover-focused-color: #999;
+
+    /*  Popovers.
+     */
+    --GW-popovers-popover-background-color: var(--GW-body-background-color);
+
+    --GW-popovers-popover-border-color: #aaa;
+    --GW-popovers-popover-backdrop-color: rgba(0, 0, 0, 0.4);
+    --GW-popovers-popover-box-shadow-color: #aaa;
+
+    --GW-popovers-popover-title-bar-background-color: #fff;
+    --GW-popovers-popover-title-bar-button-color: #777;
+
+    --GW-popovers-popover-scrollbar-thumb-color: #ccc;
+    --GW-popovers-popover-scrollbar-thumb-hover-color: #999;
+
+    --GW-popovers-popover-stack-counter-text-color: #fff;
+    --GW-popovers-popover-stack-counter-background-color: #bbb;
+
+    /*  Image focus.
+     */
+    --GW-image-focus-image-hover-drop-shadow-color: #777;
+
+	/*	Page toolbar.
+	 */
+    --GW-page-toolbar-border-color: #aaa;
+	--GW-page-toolbar-control-button-color: #aaa;
+	--GW-page-toolbar-control-button-active-color: #000;
+
+	/*	Page toolbar widgets.
+	 */
+	--GW-page-toolbar-button-icon-color: #aaa;
+	--GW-page-toolbar-button-selectable-icon-color: #e4e4e4;
+	--GW-page-toolbar-button-selected-icon-color: #777;
+    --GW-page-toolbar-button-text-color: #666;
+    --GW-page-toolbar-button-disabled-text-color: #ccc;
+    --GW-page-toolbar-button-highlighted-text-color: #000;
+
+	/*	Reader mode.
+	 */
+	--GW-reader-mode-masked-links-key-toggle-info-alert-panel-background-color: rgba(0, 0, 0, 0.8);
+	--GW-reader-mode-masked-links-key-toggle-info-alert-panel-text-color: #fff;
+	--GW-reader-mode-masked-links-key-toggle-info-alert-panel-text-shadow-color: #000;
+	--GW-reader-mode-masked-links-key-toggle-info-alert-panel-key-icon-border-color: #bbb;
+	--GW-reader-mode-masked-links-key-toggle-info-alert-panel-key-icon-background-color: #444;
+
+	/*	Mobile floating header.
+	 */
+	--GW-floating-header-box-shadow-color: #ccc;
+	--GW-floating-header-scroll-indicator-color: #999;
+
+	/*	“Skip to content” accessibility link.
+	 */
+	--GW-skip-to-content-text-color: #fff;
+	--GW-skip-to-content-border-color: #fff;
+	--GW-skip-to-content-background-color: #bf1722;
+
+	/*	Nav header.
+	 */
+	--GW-nav-header-link-color: #888;
+	--GW-nav-header-link-hover-color: #000;
+
+	/*	X of the day.
+	 */
+	--GW-x-of-the-day-border-color: #ccc;
+}
+:root {
+    --GW-popups-popup-title-bar-pattern: var(--GW-image-pattern-dotted-e6e6e6-on-fff-2x-gif);
+    --GW-popups-popup-title-bar-pattern-focused: var(--GW-image-pattern-dotted-fff-on-e6e6e6-2x-gif);
+
+	--GW-checkerboard-scrollbar-background-image: var(--GW-image-checkerboard-777-fff-2x-gif);
+	--GW-checkerboard-scrollbar-hover-background-image: var(--GW-image-checkerboard-000-fff-2x-gif);
+}
+
+@media all and (max-width: 649px) {
+	.poem,
+	.editorial {
+		text-shadow: 0 0 0 currentColor;
+	}
+}
 </style>
+<style id="inlined-styles-colors-dark" media="all and (prefers-color-scheme: dark)">
+:root {
+    /*  General.
+     */
+    --GW-body-background-color: #000;
+    --GW-body-text-color: #fff;
+
+    /*  Selection.
+     */
+    --GW-text-selection-background-color: #dcdcdc;
+    --GW-text-selection-color: #000;
+
+	/*	Links.
+	 */
+    --GW-body-link-color: #dcdcdc;
+    --GW-body-link-hover-color: #999;
+    --GW-body-link-visited-color: #b4b4b4;
+    --GW-body-link-inverted-color: #333;
+    --GW-body-link-inverted-hover-color: #5c5c5c;
+    --GW-body-link-inverted-visited-color: #494949;
+
+    /*  Blockquotes.
+     */
+    --GW-blockquote-border-color-level-one: #5c5c5c;
+    --GW-blockquote-border-color-level-two: #646464;
+    --GW-blockquote-border-color-level-three: #747474;
+    --GW-blockquote-border-color-level-four: #7f7f7f;
+    --GW-blockquote-background-color-level-one: #212121;
+    --GW-blockquote-background-color-level-two: #3e3e3e;
+    --GW-blockquote-background-color-level-three: #4f4f4f;
+
+    /*  Abstracts.
+     */
+    --GW-abstract-border-color: #6c6c6c;
+
+	/*	Block context highlighting.
+	 */
+	--GW-block-context-span-highlight-color: #494949;
+
+    /*  Table of contents.
+     */
+    --GW-TOC-border-color: #5c5c5c;
+    --GW-TOC-background-color: #212121;
+    --GW-TOC-collapse-button-text-color: #5c5c5c;
+    --GW-TOC-collapse-button-text-hover-color: #000;
+    --GW-TOC-collapse-button-color: rgba(33, 33, 33, 0.8);
+    --GW-TOC-collapse-button-hover-color: #494949;
+    --GW-TOC-collapse-button-border-hover-color: #fff;
+    --GW-TOC-link-hover-background-color: #363636;
+    --GW-TOC-link-hover-color: #fff;
+    --GW-TOC-link-hover-indicator-bar-color: #5c5c5c;
+    --GW-TOC-number-color: #929292;
+    --GW-TOC-number-hover-color: #ddd;
+
+    /*  Collapse blocks.
+        */
+	--GW-collapse-abstract-blockquote-hover-color: #333;
+	--GW-collapse-disclosure-button-color: #333;
+	--GW-collapse-disclosure-button-hover-color: #494949;
+	--GW-collapse-in-blockquote-disclosure-button-color: #494949;
+	--GW-collapse-in-blockquote-disclosure-button-hover-color: #5c5c5c;
+	--GW-collapse-disclosure-button-text-color: #6c6c6c;
+	--GW-collapse-disclosure-button-text-hover-color: #000;
+	--GW-collapse-in-blockquote-disclosure-button-text-color: #8b8b8b;
+	--GW-collapse-in-blockquote-disclosure-button-text-hover-color: #999;
+
+	/*	Inline collapses.
+	 */
+	--GW-collapse-inline-disclosure-button-text-color: #c1c1c1;
+	--GW-collapse-inline-disclosure-button-text-hover-color: #8b8b8b;
+
+	/*	Aux-links collapse blocks.
+	 */
+	--GW-aux-links-collapse-border-color: #646464;
+
+    /*  Headings.
+     */
+    --GW-H1-border-color: #999;
+    --GW-H2-border-color: #999;
+
+    /*  Comments.
+     */
+    --GW-comment-section-top-border-color: #8b8b8b;
+
+    /*  Lists.
+     */
+    --GW-bulleted-list-marker-color: #9f9f9f;
+
+    /*  Figures.
+     */
+    --GW-figure-outline-color: #999;
+    --GW-figure-caption-outline-color: #999;
+
+	/*	Embeds.
+	 */
+	--GW-embed-border-color: #494949;
+
+    /*  Epigraphs.
+     */
+    --GW-epigraph-quotation-mark-color: #9f9f9f;
+
+    /*  Footnotes.
+     */
+    --GW-footnote-border-color: #7c7c7c;
+    --GW-footnote-highlighted-border-color: #7c7c7c;
+    --GW-footnotes-section-top-rule-color: #5c5c5c;
+    --GW-footnote-backlink-border-color: #fff;
+    --GW-footnote-backlink-border-hover-color: #8b8b8b;
+
+    /*  Footnote references.
+     */
+    --GW-highlighted-link-outline-color: #8b8b8b;
+
+    /*  Sidenotes.
+     */
+    --GW-sidenote-highlight-box-shadow-color: #7c7c7c;
+    --GW-sidenote-border-color: #7c7c7c;
+    --GW-sidenote-scrollbar-thumb-color: #7c7c7c;
+    --GW-sidenote-scrollbar-thumb-hover-color: #8b8b8b;
+    --GW-sidenote-self-link-border-color: #7c7c7c;
+
+	/*	Annotations.
+	 */
+	--GW-section-highlighted-border-color: #b4b4b4;
+
+    /*  Tables.
+     */
+    --GW-table-border-color: #fff;
+    --GW-table-caption-border-color: #fff;
+    --GW-table-row-horizontal-border-color: #fff;
+    --GW-table-scrollbar-thumb-color: #7c7c7c;
+    --GW-table-scrollbar-thumb-hover-color: #8b8b8b;
+    --GW-table-scrollbar-border-color: #fff;
+    --GW-table-column-heading-hover-background-color: #2b3637;
+    --GW-table-sorted-column-heading-background-color: #216983;
+    --GW-table-sorted-column-heading-text-color: #000;
+    --GW-table-sorted-column-heading-text-shadow-color: #fff;
+    --GW-table-zebra-stripe-alternate-row-background-color: #252525;
+    --GW-table-row-hover-outline-color: #fff;
+
+    /*  Code blocks.
+     */
+    --GW-code-element-border-color: #606060;
+    --GW-code-element-background-color: #1d1d1d;
+    --GW-pre-element-border-color: #606060;
+    --GW-pre-element-background-color: #1d1d1d;
+    --GW-pre-element-scrollbar-track-color: #1d1d1d;
+    --GW-pre-element-scrollbar-thumb-color: #5c5c5c;
+    --GW-pre-element-scrollbar-thumb-hover-color: #8b8b8b;
+    --GW-code-block-line-highlight-background-color: #171600;
+    --GW-code-block-line-highlight-border-color: #494949;
+    --GW-code-block-line-number-color: #7c7c7c;
+    --GW-code-block-line-number-divider-color: #5c5c5c;
+
+
+    /*  Syntax highlight theme.
+     */
+    --GW-syntax-highlight-color-normal: #f1edec;
+    --GW-syntax-highlight-color-attribute: #b9e8ff;
+    --GW-syntax-highlight-color-data-type: inherit;
+    --GW-syntax-highlight-color-variable: #b4b4b4;
+    --GW-syntax-highlight-color-other: inherit;
+    --GW-syntax-highlight-color-preprocessor: inherit;
+    --GW-syntax-highlight-color-extension: #a6a6a6;
+    --GW-syntax-highlight-color-comment: #7f9c83;
+    --GW-syntax-highlight-color-control-flow: #b4edaf;
+    --GW-syntax-highlight-color-keyword: #b9e8ff;
+    --GW-syntax-highlight-color-operator: #b9e8ff;
+    --GW-syntax-highlight-color-special-char: #94adb6;
+    --GW-syntax-highlight-color-built-in: #b9e8ff;
+    --GW-syntax-highlight-color-function: #b9e8ff;
+    --GW-syntax-highlight-color-constant: inherit;
+    --GW-syntax-highlight-color-base-n: inherit;
+    --GW-syntax-highlight-color-dec-val: inherit;
+    --GW-syntax-highlight-color-float: inherit;
+    --GW-syntax-highlight-color-information: inherit;
+    --GW-syntax-highlight-color-char: inherit;
+    --GW-syntax-highlight-color-string: inherit;
+    --GW-syntax-highlight-color-verbatim-string: inherit;
+    --GW-syntax-highlight-color-alert: #ff8470;
+    --GW-syntax-highlight-color-error: #ff4a39;
+    --GW-syntax-highlight-color-import: #a6a6a6;
+    --GW-syntax-highlight-color-special-string: #b4b4b4;
+
+    /*  Math.
+     */
+    --GW-math-block-background-color: #252525;
+    --GW-math-block-background-color-flash: #000;
+    --GW-math-block-scrollbar-border-color: #5c5c5c;
+    --GW-math-block-scrollbar-thumb-color: #5c5c5c;
+    --GW-math-block-scrollbar-thumb-hover-color: #8b8b8b;
+
+    /*  Dropcaps.
+     */
+    --GW-dropcaps-goudy-color: #fff;
+    --GW-dropcaps-yinit-color: #f9f9f9;
+    --GW-dropcaps-yinit-text-shadow-color: #a6a6a6;
+    --GW-dropcaps-de-zs-color: #efefef;
+    --GW-dropcaps-cheshire-color: #f1f1f1;
+    --GW-dropcaps-kanzlei-color: #f1f1f1;
+
+    /*  Admonitions.
+     */
+    --GW-admonition-note-left-border-color: #929292;
+    --GW-admonition-note-background-color: #4f4f4f;
+    --GW-admonition-tip-left-border-color: #4f4f4f;
+    --GW-admonition-tip-background-color: #303030;
+    --GW-admonition-warning-left-border-color: #bdbdbd;
+    --GW-admonition-warning-background-color: #8a8a8a;
+    --GW-admonition-warning-text-color: #000;
+    --GW-admonition-error-left-border-color: #e1e1e1;
+    --GW-admonition-error-background-color: #bdbdbd;
+    --GW-admonition-error-text-color: #000;
+    --GW-admonition-reversed-link-color: #494949;
+    --GW-admonition-reversed-link-color-hover: #5c5c5c;
+    --GW-admonition-reversed-link-underline-gradient-line-color: #5c5c5c;
+    --GW-admonition-reversed-link-underline-gradient-line-color-hover: #6c6c6c;
+
+	/*	Footer.
+	 */
+    --GW-bottom-ornament-line-color: #fff;
+
+	/*	Pop-frames (popups or popovers).
+	 */
+    --GW-popframes-object-popframe-background-color: #000;
+
+    --GW-extracts-options-dialog-backdrop-background-color: rgba(0, 0, 0, 0.95);
+    --GW-extracts-options-dialog-background-color: var(--GW-body-background-color);
+    --GW-extracts-options-dialog-border-color: #7c7c7c;
+    --GW-extracts-options-dialog-box-shadow-color: #cecece;
+    --GW-extracts-options-dialog-horizontal-rule-color: #5c5c5c;
+    --GW-extracts-options-dialog-button-background-color: var(--GW-body-background-color);
+    --GW-extracts-options-dialog-button-text-color: #fff;
+    --GW-extracts-options-dialog-button-border-color: #fff;
+    --GW-extracts-options-dialog-button-hover-box-shadow-color: #fff;
+    --GW-extracts-options-dialog-option-button-explanation-text-color: #a6a6a6;
+    --GW-extracts-options-dialog-option-button-hover-text-color: #a6a6a6;
+    --GW-extracts-options-dialog-radio-button-border-color: #fff;
+
+    /*  Popups.
+     */
+    --GW-popups-popup-background-color: var(--GW-body-background-color);
+
+    --GW-popups-popup-border-color: #5c5c5c;
+    --GW-popups-popup-box-shadow-color: #5c5c5c;
+    --GW-popups-popup-border-focused-color: #7c7c7c;
+    --GW-popups-popup-box-shadow-focused-color: #7c7c7c;
+
+    --GW-popups-popup-title-bar-background-color: #000;
+    --GW-popups-popup-title-bar-button-color: #6c6c6c;
+    --GW-popups-popup-title-bar-button-color-hover: #fff;
+    --GW-popups-popup-title-bar-button-color-disabled: #333;
+	--GW-popups-popup-title-color: #7c7c7c;
+    --GW-popups-popup-title-link-hover-color: var(--GW-body-link-hover-color);
+    --GW-popups-popup-title-bar-button-focused-color: #a6a6a6;
+    --GW-popups-popup-title-bar-button-focused-color-hover: #fff;
+    --GW-popups-popup-title-bar-button-focused-color-disabled: #494949;
+    --GW-popups-popup-title-bar-submenu-box-shadow-color: #494949;
+	--GW-popups-popup-title-focused-color: #fff;
+    --GW-popups-popup-title-link-hover-focused-color: var(--GW-body-link-hover-color);
+
+    --GW-popups-popup-scrollbar-thumb-color: #494949;
+    --GW-popups-popup-scrollbar-thumb-hover-color: #6c6c6c;
+    --GW-popups-popup-scrollbar-thumb-focused-color: #5c5c5c;
+    --GW-popups-popup-scrollbar-thumb-hover-focused-color: #8b8b8b;
+
+    /*  Popovers.
+     */
+    --GW-popovers-popover-background-color: var(--GW-body-background-color);
+
+    --GW-popovers-popover-border-color: #7c7c7c;
+    --GW-popovers-popover-backdrop-color: rgba(255, 255, 255, 0.4);
+    --GW-popovers-popover-box-shadow-color: #7c7c7c;
+
+    --GW-popovers-popover-title-bar-background-color: #000;
+    --GW-popovers-popover-title-bar-button-color: #a6a6a6;
+
+    --GW-popovers-popover-scrollbar-thumb-color: #5c5c5c;
+    --GW-popovers-popover-scrollbar-thumb-hover-color: #8b8b8b;
+
+    --GW-popovers-popover-stack-counter-text-color: #000;
+    --GW-popovers-popover-stack-counter-background-color: #6c6c6c;
+
+    /*  Image focus.
+     */
+    --GW-image-focus-image-hover-drop-shadow-color: #a6a6a6;
+
+	/*	Page toolbar.
+	 */
+    --GW-page-toolbar-border-color: #7c7c7c;
+	--GW-page-toolbar-control-button-color: #7c7c7c;
+	--GW-page-toolbar-control-button-active-color: #fff;
+
+	/*	Page toolbar widgets.
+	 */
+	--GW-page-toolbar-button-icon-color: #7c7c7c;
+	--GW-page-toolbar-button-selectable-icon-color: #404040;
+	--GW-page-toolbar-button-selected-icon-color: #a6a6a6;
+    --GW-page-toolbar-button-text-color: #b4b4b4;
+    --GW-page-toolbar-button-disabled-text-color: #5c5c5c;
+    --GW-page-toolbar-button-highlighted-text-color: #fff;
+
+	/*	Reader mode.
+	 */
+	--GW-reader-mode-masked-links-key-toggle-info-alert-panel-background-color: rgba(255, 255, 255, 0.8);
+	--GW-reader-mode-masked-links-key-toggle-info-alert-panel-text-color: #000;
+	--GW-reader-mode-masked-links-key-toggle-info-alert-panel-text-shadow-color: #fff;
+	--GW-reader-mode-masked-links-key-toggle-info-alert-panel-key-icon-border-color: #6c6c6c;
+	--GW-reader-mode-masked-links-key-toggle-info-alert-panel-key-icon-background-color: #cecece;
+
+	/*	Mobile floating header.
+	 */
+	--GW-floating-header-box-shadow-color: #5c5c5c;
+	--GW-floating-header-scroll-indicator-color: #8b8b8b;
+
+	/*	“Skip to content” accessibility link.
+	 */
+	--GW-skip-to-content-text-color: #000;
+	--GW-skip-to-content-border-color: #000;
+	--GW-skip-to-content-background-color: #ff847b;
+
+	/*	Nav header.
+	 */
+	--GW-nav-header-link-color: #999;
+	--GW-nav-header-link-hover-color: #fff;
+
+	/*	X of the day.
+	 */
+	--GW-x-of-the-day-border-color: #5c5c5c;
+}
+:root {
+    /*  Adjust background color to prevent pixels from turning off (contrary to 
+    	popular belief, pixels turning off saves trivial energy, like <1% in 
+    	measurements, and causes nasty scrolling/update jank due to delay in 
+    	pixels turning back on), and improve contrast with the white.
+     */
+    --GW-body-background-color: #161616;
+
+    /*  Dial back from pure white to keep contrast from being *too* high & 
+    	‘stark’ (#fff bg / #000 text seems to work in light mode, but not in 
+    	dark mode, perhaps because of differences in lighting environment?)
+     */
+    --GW-body-text-color: #f1f1f1;
+
+    --GW-popups-popup-title-bar-pattern: var(--GW-image-pattern-dotted-161616-on-252525-2x-gif);
+    --GW-popups-popup-title-bar-pattern-focused: var(--GW-image-pattern-dotted-161616-on-3e3e3e-2x-gif);
+
+    --GW-popovers-popover-backdrop-color: rgba(0, 0, 0, 0.6);
+
+    --GW-popovers-popover-title-bar-button-color: #bbb;
+
+    --GW-checkerboard-scrollbar-background-image: var(--GW-image-checkerboard-888-000-2x-gif);
+    --GW-checkerboard-scrollbar-hover-background-image: var(--GW-image-checkerboard-bfbfbf-000-2x-gif);
+}
+
+.dark-mode-invert,
+.dark-mode-invert::before,
+.dark-mode-invert::after {
+	filter: var(--dark-mode-invert-filter, none);
+}
+
+/*  Admonition icons.
+ */
+div.admonition.tip::before {
+    filter: invert(1);
+}
+div.admonition.note::before {
+    filter: none;
+}
+div.admonition.warning::before {
+    filter: none;
+}
+div.admonition.error::before {
+    filter: none;
+}
+
+/*  SVG icons in the two darker styles of admonitions.
+ */
+div.admonition.warning a[data-link-icon-type='svg'] .link-icon-hook::after,
+div.admonition.error a[data-link-icon-type='svg'] .link-icon-hook::after {
+    filter: none;
+}
+
+/*  For sortable table column headings, we use dark versions of the up/down/both
+    arrow icons.
+ */
+table th.tablesorter-header {
+    background-image: url('/static/img/tablesorter/tablesorter-bg-dark.gif');
+}
+table th.tablesorter-headerAsc {
+    background-image: url('/static/img/tablesorter/tablesorter-asc-dark.gif');
+}
+table th.tablesorter-headerDesc {
+    background-image: url('/static/img/tablesorter/tablesorter-desc-dark.gif');
+}
+
+/*  Images that are marked as '.invert' by the server are inverted,
+    hue-rotated, and desaturated. Other (non-invertible) images are merely
+    desaturated. Hovering over an image restores it to its original state.
+    Hierarchy: ‘.invert-not’/‘.invert-not-auto’: no inversion or grayscale;
+    ‘.invert’/‘.invert-auto’: inverted (uninverted upon mouse hover);
+    none: grayscaled (ungrayscaled on hover).
+ */
+figure img.invert,
+figure img.invert-auto {
+    filter: grayscale(50%) invert(100%) brightness(95%) hue-rotate(180deg);
+}
+figure img:not(.invert):not(.invert-auto) {
+    filter: grayscale(50%);
+}
+figure img,
+figure img.invert,
+figure img.invert-auto {
+    transition: filter 0.25s ease;
+}
+figure img:not(.drop-filter-on-hover-not):hover,
+figure img:not(.drop-filter-on-hover-not).invert:hover,
+figure img:not(.drop-filter-on-hover-not).invert-auto:hover,
+figure img:not(.drop-filter-on-hover-not):not(.invert):not(.invert-auto):hover {
+    filter: none;
+    transition: filter 0s ease 0.25s;
+}
+
+figure img[src$=".svg"].invert:hover,
+figure img[src$=".svg"].invert-auto:hover {
+    filter: grayscale(50%) invert(100%) brightness(95%) hue-rotate(180deg);
+}
+
+/*  Image alt-text.
+ */
+figure img.invert::before,
+figure img.invert-auto::before {
+    filter: invert(1);
+}
+figure img.invert:hover::before,
+figure img.invert-auto:hover::before {
+    filter: none;
+}
+/*  Styling the image alt-text interferes with the transitions in dark mode.
+    (We include non-class’d `img` in this selector for consistency.)
+
+    TEMPORARY until we transition to a color-based instead of filter-based
+    scheme for this. —SA 2022-07-29
+ */
+figure img,
+figure img:hover,
+figure img.invert,
+figure img.invert:hover,
+figure img.invert-auto,
+figure img.invert-auto:hover {
+    transition: none;
+}
+
+/*  For images which have been marked up (manually or automatically) with 
+	‘.invert-not’, we avoid any filtering at all. If they are manually marked up
+	(artwork, diagrams with multiple subtly-different colors matched to a 
+	legend/caption), the color is important and shouldn’t be faded out by 
+	default. (Or invertOrNot has judged the image to be non-invertible, which
+	presumably means something like the above also.)
+ */
+#markdownBody figure img.invert-not,
+#markdownBody figure img.invert-not-auto {
+    filter: none;
+}
+
+/*  The loading spinner for object popups (image, iframe, object) is inverted
+    and made more visible in dark mode.
+ */
+.popframe.loading::before {
+    filter: invert(1);
+    opacity: 0.4;
+}
+
+/*  “Loading failed” messages for object popups.
+ */
+.popframe.loading-failed::after {
+    opacity: 0.4;
+}
+
+/*  Masked links key toggle info alert panel.
+ */
+div#masked-links-key-toggle-info-alert img {
+    filter: drop-shadow(0 0 3px var(--GW-reader-mode-masked-links-key-toggle-info-alert-panel-text-shadow-color));
+}
+
+/*  Recently-modified icon, manicule.
+ */
+.has-recently-modified-icon .recently-modified-icon-hook::before,
+.manicule svg {
+    filter: invert(1);
+}
+
+/*	Poem caesura marks.
+ */
+.poem span.caesura-mark {
+	opacity: 0.30;
+}
+@media all and (max-width: 649px) {
+	.poem span.caesura-mark {
+		opacity: 0.35;
+	}
+}
+
+</style>
+<link rel="stylesheet" href="/static/css/head.css?v=1796428600">
+<script src="/static/js/head.js?v=1796428600"></script>
+<link rel="preload" href="/static/img/icon/icons.svg?v=1785906347" as="image">
+
+  <!-- INLINED-HEAD-END -->
+
+  
+  <!-- Hint at necessary third-party domains -->
+  <link rel="preconnect" href="https://www.googletagmanager.com">
+
+  <meta name="title" content="Wei Dai/Satoshi Nakamoto 2009 Bitcoin emails">
+  <meta name="citation_title" content="Wei Dai/Satoshi Nakamoto 2009 Bitcoin emails">
+  <meta name="og:title" content="Wei Dai/Satoshi Nakamoto 2009 Bitcoin emails">
+  <meta name="twitter:title" content="Wei Dai/Satoshi Nakamoto 2009 Bitcoin emails">
+  <meta name="generator" content="Hakyll">
+  <link rel="repository" href="https://github.com/gwern/gwern.net/">
+  <link rel="bug-tracker" href="https://github.com/gwern/gwern.net/issues">
+  <meta name="creator" content="gwern.net">
+  
+  <meta name="author" content="Satoshi Nakamoto, Wei Dai">
+  <meta name="citation_author" content="Satoshi Nakamoto, Wei Dai">
+  
+  <meta name="contact" content="https://gwern.net/me#contact">
+  <link rel="index" title="Gwern.net homepage" href="https://gwern.net/index">
+  <link href="https://gwern.substack.com/feed" type="application/rss+xml" rel="alternate" title="ATOM/RSS feed of Gwern.net newsletters with additions and links.">
+
+  <meta name="twitter:creator" content="gwern">
+  <meta name="twitter:site" content="gwern.net">
+  <meta name="og:site" content="gwern.net">
+  <meta name="og:type" content="article">
+  <meta name="description" content="Emails in 2009 between Wei Dai and Satoshi Nakamoto discussing Bitcoin draft proposal and B-money.">
+  <meta name="og:description" content="Emails in 2009 between Wei Dai and Satoshi Nakamoto discussing Bitcoin draft proposal and B-money.">
+  <!-- <meta name="description-raw" content="Emails in 2009 between Wei Dai and Satoshi Nakamoto discussing Bitcoin draft proposal and B-money."> -->
+  <meta property="og:image" content="https://gwern.net/static/img/logo/logo-whitebg-large-border.png">
+  <meta property="og:image:alt" content="Default thumbnail text: the Gwern.net site logo, a logotype of a large blackletter fraktur capital letter &#39;G&#39; on a white background.">
+  <meta property="og:image:height" content="530">
+  <meta property="og:image:width" content="441">
+  <meta property="gwern:thumbnail:css-classes" content>
+  <meta name="keywords" content="bitcoin">
+  <meta name="dc.date.issued" content="2014-03-17">
+  
+  <meta name="citation_publication_date" content="2014-03-17">
+  <meta name="dcterms.modified" content="2017-09-14">
+  <link rel="schema.dcterms" href="https://www.dublincore.org/specifications/dublin-core/dcmi-terms/">
+  <meta name="dcterms.rights" content="CC PD-0">
+  <meta name="dc.rights" content="https://creativecommons.org/publicdomain/zero/1.0/">
+  <link rel="canonical" href="https://gwern.net/doc/bitcoin/2008-nakamoto">
+  <meta name="citation_fulltext_html_url" content="https://gwern.net/doc/bitcoin/2008-nakamoto">
+  <meta name="og:url" content="https://gwern.net/doc/bitcoin/2008-nakamoto">
+  <link rel="alternate" type="text/markdown" href="https://gwern.net/doc/bitcoin/2008-nakamoto.md" title="Markdown source of ‘Wei Dai/Satoshi Nakamoto 2009 Bitcoin emails’ page"> <!-- Also available via Accept header -->
+  <meta name="page-body-classes" content="page-doc-bitcoin-2008-nakamoto dropcaps-kanzlei">
+  <meta name="citation_fulltext_world_readable" content>
+  <meta name="color-scheme" content="light dark">
+
+  
+  <title>“Wei Dai/Satoshi Nakamoto 2009 Bitcoin emails”, by Satoshi Nakamoto, Wei Dai · Gwern.net</title>
+  
+
+  <link id="favicon" rel="icon" type="image/png" href="/static/img/logo/logo-favicon-small.png">
+  <link id="favicon-dark" rel="icon" type="image/png" href="/static/img/logo/logo-favicon-small-dark.png" media="all and (prefers-color-scheme: dark)">
+  <link id="favicon-apple-touch" rel="apple-touch-icon" type="image/png" href="/static/img/logo/logo-favicon-appletouch.png">
+  <link id="favicon-apple-touch-dark" rel="apple-touch-icon" type="image/png" href="/static/img/logo/logo-favicon-appletouch-dark.png" media="all and (prefers-color-scheme: dark)">
 </head>
-<body>
-<main>
-  <a class="back" href="../../#/record/B59-400.005">&larr; back to the archive</a>
-  <div class="call">B59-400.005 · CORRESPONDENCE · SATOSHI · B-MONEY</div>
-  <h1>Wei Dai ↔ Satoshi Nakamoto emails</h1>
-  <div class="by">Satoshi Nakamoto &amp; Wei Dai · 22 August 2008 – 10 January 2009</div>
 
-  <div class="lede">“I’m getting ready to release a paper that expands on your ideas into a complete working system.”</div>
+<body class="page-doc-bitcoin-2008-nakamoto dropcaps-kanzlei">
+  <!-- SSI: Inlined asset links -->
+  <!-- INLINED-ASSET-LINKS-BEGIN-->
+  <link rel="stylesheet" href="/static/css/style.css?v=1791430795">
+<script src="/static/js/script.js?v=1796176751" defer></script>
 
-  <p>Three emails survive. In the first, dated 22 August 2008, the sender signs "Satoshi Nakamoto" from an anonymousspeech.com address and has not yet settled on the name Bitcoin — the attached draft is titled "Electronic Cash Without a Trusted Third Party." He wants the publication year of b-money for a citation, and volunteers that "Adam Back (hashcash.org) noticed the similarities and pointed me to your site." Wei Dai replies with the 1998 cypherpunks announcement URL.</p>
-  <p>The third email, 10 January 2009, is Satoshi announcing the v0.1 release: "I think it achieves nearly all the goals you set out to solve in your b-money paper," and quoting Hal Finney’s framing of Bitcoin as "a system similar to Wei Dai’s b-money... but transaction/coin based rather than account based."</p>
-  <p>Wei Dai has pointed to these private lines — "expands on your ideas", citing b-money but not bit gold — as his main reason for believing Satoshi was not Nick Szabo.</p>
-  <p>Provenance note: this correspondence is not hosted on nakamotoinstitute.org (which carries only the public mailing lists). The archived collection used here is gwern.net’s, which reproduces all three emails in full; see the provenance field and the attached primary-source file. Flagged for Kat’s review.</p>
+  <!-- INLINED-ASSET-LINKS-END -->
 
-  <h2>Archived collection</h2>
-  <div class="fn">---
-title: Wei Dai/Satoshi Nakamoto 2009 Bitcoin emails
-author: Satoshi Nakamoto, Wei Dai
-description: Emails in 2009 between Wei Dai and Satoshi Nakamoto discussing Bitcoin draft proposal and B-money.
-created: 2014-03-17
-modified: 2017-09-14
-status: finished
-confidence: log
-importance: 5
-css-extension: dropcaps-kanzlei
-...
+  <main>
+    <a id="skip-to-content-link" href="#markdownBody">Skip to main content</a>
 
-&lt;div class="abstract"&gt;
-&gt; Below are 3 emails 2008--2009 between cryptographers [Wei Dai](http://www.weidai.com/) &amp; [Satoshi Nakamoto](!W); they were quoted in the _Sunday Times_'s 2014-03-02 article ["Desperately seeking Satoshi; From nowhere, bitcoin is now worth billions. Where did it come from? Andrew Smithset off to find Satoshi Nakamoto, the mysterious genius behind the hit e-currency"](/doc/bitcoin/2014-smithset.pdf).
-&gt;
-&gt; The then-unknown Satoshi Nakamoto contacted Wei Dai, one of the few cryptographers to even dabble in e-currency speculation at the time, for citation details for his draft [Bitcoin white paper](/doc/bitcoin/2009-nakamoto.pdf "'Bitcoin: A Peer-to-Peer Electronic Cash System', Nakamoto 2009"), and to advertise his ideas. Wei Dai was not particularly interested but told Nakamoto about Nick Szabo's uncited [Bit Gold](http://unenumerated.blogspot.com/2005/12/bit-gold.html); in retrospect, Wei Dai interprets this as evidence that Satoshi is not Nick Szabo.
-&lt;/div&gt;
+    <noscript>
+    <style>
+      #navbar { margin-top: 7em; }
+      @media all and (max-width: 649px) { #navbar { margin-top: 10em; } }
+    </style>
+    <div id="noscript-warning-header" class="markdownBody noscript-container">
+      <details open>
+        <summary><wbr></summary>
+        <div class="admonition error colors-invert">
+          <div class="admonition-title">
+            <p><strong>Warning:</strong> JavaScript Disabled!</p>
+          </div>
+          <p>For support of key <a href="/design" title="About: Gwern.net Design: principles, features, links, tricks">website features</a> (link annotation popups/popovers &amp; transclusions, collapsible sections, backlinks, tablesorting, image zooming, <a href="/sidenote">sidenotes</a> etc.), you must enable JavaScript.</p>
+        </div>
+      </details>
+    </div>
+    </noscript>
 
-The _Sunday Times_ article quotes Wei Dai:
+    <!-- SSI: Navbar -->
+    <!-- NAVBAR-BEGIN-->
+        <nav id="navbar">
+      <a class="logo" rel="home me contents" href="/index" accesskey="\" title="Homepage: categorized list of articles index"><svg class="logo-image" viewbox="0 0 64 75">
+      <use href="/static/img/logo/logo-smooth.svg#logo"></use></svg></a>
+      <div class="navbar-links">
+        <a class="site link-page link-annotated" href="/about" title="Site ideals, source, content, traffic, examples, license" rel="author">Site</a>
+        <a class="me link-page link-annotated" href="/me" title="Who am I online, what have I done, what am I like? Contact information; sites I use; things I've worked on" rel="author">Me</a>
+        <a class="new link-page link-annotated" href="/changelog" title="Changelog of what’s new or updated">New</a>
+        <a class="blog link-page" href="/blog/index" title="Shortform Gwern writings">Blog</a>
+        <a class="links link-page" href="/doc/newest/index" title="Most recent link annotations">Links</a>
+        <a class="patreon" href="https://www.patreon.com/cw/gwern" title="Link to Patreon donation profile to support my writing" rel="me">Patreon</a>
+        <a class="mail" href="https://gwern.substack.com/" title="Monthly mailing list: newsletter signup form" rel="me">Substack</a>
+      </div>
+    </nav>
 
-&gt; ...Szabo, an American computer scientist who has also served as law professor at George Washington University, developed a system for "bit gold" between 1998 and 2005, which has been seen as a precursor to Bitcoin. Is he saying that Szabo is Satoshi? "No, I'm pretty sure it's not him." you, then? "No. When I said just Nick and me, I meant before Satoshi" So where could this person have come from? "Well, when I came up with b-money I was still in college, or just recently graduated, and Nick was at a similar age when he came up with bit gold, so I think Satoshi could be someone like that." "Someone young, with the energy for that kind of commitment?" "yeah, someone with energy and time, and that isn't obligated to publish papers under their real name."
-&gt;
-&gt; ...I go back to Szabo's pal, Wei Dai. "Wei", I say, "the other night you said you were sure Nick Szabo wasn't Satoshi. What made you sure?" "Two reasons", he replies. "One: in Satoshi's early emails to me he was apparently unaware of Nick Szabo's ideas and talks about how bitcoin 'expands on your ideas into a complete working system' and 'it achieves nearly all the goals you set out to solve in your b-money paper'. I can't see why, if Nick was Satoshi, he would say things like that to me in private. And, two: Nick isn't known for being a C++ programmer."
-&gt;
-&gt; Perversely, a point in Szabo's favour. But Wei forwards me the relevant emails, and it's true: Satoshi had been ignorant of Szabo's bit-gold plan until Wei mentioned it. Furthermore, a trawl through Szabo's work finds him blogging and fielding questions about bit gold on his Unenumerated blog on December 27, 2008, while Satoshi was preparing bitcoin to meet the world a week later. Why? Because Szabo didn't know about bitcoin: almost no one outside the Cryptography Mailing List did, and I can find no evidence of him ever having been there. Indeed, by 2011, the bit-gold inventor is blogging in defence of bitcoin, pointing out several improvements on the system he devised.
+    <!-- NAVBAR-END -->
 
-The full emails are being provided publicly by Wei Dai to [support his judgment](https://www.lesswrong.com/posts/YdfpDyRpNyypivgdu/aalwa-ask-any-lesswronger-anything?commentId=kro6CDWaeQojqZnvb) that Satoshi is not Nick Szabo:
+    <article>
 
-&gt; ...the more important reason for me thinking Nick isn't Satoshi is the parts of Satoshi's emails to me that are quoted in the _Sunday Times_. Nick considers his ideas to be at least an independent invention from b-money so why would Satoshi say "expands on your ideas into a complete working system" to me, and cite b-money but not Bit Gold in his paper, if Satoshi was Nick? An additional reason that I haven't mentioned previously is that Satoshi's writings just don't read like Nick's to me.
+      <header>
+        <h1>Wei Dai/Satoshi Nakamoto 2009 Bitcoin emails</h1>
+      </header>
 
-# Emails
-## 1
+      
+      <div class="markdownBody" id="page-metadata">
+         <div class="link-tags">
+<p><a href="/doc/bitcoin/index" class="link-tag link-page link-annotated icon-not" rel="tag" title="Link to bitcoin tag index">Bitcoin</a></p>
+</div> 
+        <div class="page-description"><p>Emails in 2009 between Wei Dai and Satoshi Nakamoto discussing Bitcoin draft proposal and B-money.</p></div>
+        <div class="page-metadata-fields">
+            <span class="page-author" title="Author of this page.">by: <em><a href="https://en.wikipedia.org/wiki/Satoshi_Nakamoto" class="link-annotated-partial link-live" data-link-icon="wikipedia" data-link-icon-type="svg" data-url-iframe="https://en.m.wikipedia.org/wiki/Satoshi_Nakamoto#bodyContent" title="Satoshi Nakamoto">Satoshi Nakamoto</a>, <a href="https://en.wikipedia.org/wiki/Wei_Dai" class="link-live" data-link-icon="wikipedia" data-link-icon-type="svg" data-url-iframe="https://en.m.wikipedia.org/wiki/Wei_Dai#bodyContent" title="Wei Dai">Wei Dai</a></em></span>
+            <span class="page-date-range">2014-03-17–2017-09-14</span>
+            <span class="page-status" title="Writing status of current page: ranges &#39;abandoned&#39;/&#39;notes&#39;/&#39;draft&#39;/&#39;in progress&#39;/&#39;finished&#39;"><em><span class="completion-status" data-progress-percentage="100">finished</span></em></span>
+            <span class="page-confidence"><a href="/about#confidence-tags" title="Explanation of &#39;confidence&#39; metadata: probability of overall being meaningfully correct, expressed as Kesselman Estimative Words (ranging 0–100%: &#39;certain&#39;/&#39;highly likely&#39;/&#39;likely&#39;/&#39;possible&#39;/&#39;unlikely&#39;/&#39;highly unlikely&#39;/&#39;remote&#39;/&#39;impossible&#39;)">certainty</a>: <em><span class="completion-status" data-progress-percentage="100">log</span></em></span>
+            <span class="page-importance"><a href="/about#importance-tags" title="Explanation of &#39;importance&#39; metadata: rating 1–10 about how much a topic matters to the world (‘N/A’ = unknown or unrateable).">importance</a>: <em>5</em></span>
+            <span class="page-backlinks"><a class="backlinks" href="#backlinks" title="Reverse citations/backlinks for this page (the list of other pages which link to this page)." data-link-icon="arrows-pointing-inwards-to-dot" data-link-icon-type="svg">backlinks</a></span>
+            <span class="page-similars"><a class="similars" data-link-icon="≈" data-link-icon-type="text" href="#similars" title="Similar links for this link (by text embedding).">similar</a></span>
+            <span class="page-link-bibliography"><a class="link-bibliography" href="#link-bibliography" data-link-icon="bibliography" data-link-icon-type="svg" title="Bibliography of links cited in this page (forward citations).">bibliography</a></span>
+        </div>
+      </div>
+      
 
-Satoshi Nakamoto (as a code block to preserve whitespace):
+      <div id="TOC" class="TOC"><ul>
+<li><a href="#emails" id="toc-emails">Emails</a>
+<ul>
+<li><a href="#section" id="toc-section">1</a></li>
+<li><a href="#section-1" id="toc-section-1">2</a></li>
+<li><a href="#section-2" id="toc-section-2">3</a></li>
+</ul></li>
+<li><a href="#see-also" id="toc-see-also">See Also</a></li>
+<li><a href="#external-links" id="toc-external-links">External Links</a></li>
+</ul></div> <div id="markdownBody" class="markdownBody"><div class="abstract">
+<blockquote>
+<p>Below are 3 emails <span class="date-range" title="The date range 2008–2009 lasted 1 year, ending 17 years ago.">2008–2009<sub><span title="2009 was 17 years ago.">17ya</span></sub></span> between cryptographers <a href="/doc/www/www.weidai.com/606f30c5107c1410142b31bc2e758aaadc5f31b8.html" id="_x_jWfkeN" class="link-live link-annotated-partial" data-url-archive="/doc/www/www.weidai.com/606f30c5107c1410142b31bc2e758aaadc5f31b8.html" data-url-original="http://www.weidai.com/" title="Wei Dai&#39;s Home Page">Wei Dai</a> &amp; <a href="https://en.wikipedia.org/wiki/Satoshi_Nakamoto" id="_eYWEZXM9" class="link-annotated-partial link-live" data-link-icon="wikipedia" data-link-icon-type="svg" data-url-iframe="https://en.m.wikipedia.org/wiki/Satoshi_Nakamoto#bodyContent" title="Satoshi Nakamoto">Satoshi Nakamoto</a>; they were quoted in the <em>Sunday Times</em>’s 2014-03-02 article <a href="/doc/bitcoin/2014-smithset.pdf" id="_hfVbLFrC" class="link-annotated-partial" data-link-icon="pdf" data-link-icon-type="svg" data-link-icon-color="#f40f02">“Desperately seeking Satoshi; From nowhere, bitcoin is now worth billions. Where did it come from? Andrew Smithset off to find Satoshi Nakamoto, the mysterious genius behind the hit e-currency”</a>.</p>
+<p>The then-unknown Satoshi Nakamoto contacted Wei Dai, one of the few cryptographers to even dabble in e-currency speculation at the time, for citation details for his draft <a href="/doc/bitcoin/2009-nakamoto.pdf" id="nakamoto-2009" class="link-annotated" data-link-icon="pdf" data-link-icon-type="svg" data-link-icon-color="#f40f02" title="&#39;Bitcoin: A Peer-to-Peer Electronic Cash System&#39;, Nakamoto 2009">Bitcoin white paper</a>, and to advertise his ideas. Wei Dai was not particularly interested but told Nakamoto about Nick Szabo’s uncited <a href="/doc/www/unenumerated.blogspot.com/70779b1eb030ec3cf2c064fe6b3d63aa31e001e5.html" id="szabo-2005" class="link-live link-annotated-partial" data-link-icon="NS" data-link-icon-type="text,sans" data-url-archive="/doc/www/unenumerated.blogspot.com/70779b1eb030ec3cf2c064fe6b3d63aa31e001e5.html" data-url-original="http://unenumerated.blogspot.com/2005/12/bit-gold.html" title="&#39;Bit gold&#39;, Szabo 2005">Bit Gold</a>; in retrospect, Wei Dai interprets this as evidence that Satoshi is not Nick Szabo.</p>
+</blockquote>
+</div>
+<p>The <em>Sunday Times</em> article quotes Wei Dai:</p>
+<blockquote>
+<p>…Szabo, an American computer scientist who has also served as law professor at George Washington University, developed a system for “bit gold” between <span class="date-range">1998<sub><span title="1998 was 28 years ago.">28ya</span></sub></span> and <span class="date-range">2005<sub><span title="2005 was 21 years ago.">21ya</span></sub></span>, which has been seen as a precursor to Bitcoin. Is he saying that Szabo is Satoshi? “No, I’m pretty sure it’s not him.” you, then? “No. When I said just Nick and me, I meant before Satoshi” So where could this person have come from? “Well, when I came up with b-money I was still in college, or just recently graduated, and Nick was at a similar age when he came up with bit gold, so I think Satoshi could be someone like that.” “Someone young, with the energy for that kind of commitment?” “yeah, someone with energy and time, and that isn’t obligated to publish papers under their real name.”</p>
+<p>…I go back to Szabo’s pal, Wei Dai. “Wei”, I say, “the other night you said you were sure Nick Szabo wasn’t Satoshi. What made you sure?” “Two reasons”, he replies. “One: in Satoshi’s early emails to me he was apparently unaware of Nick Szabo’s ideas and talks about how bitcoin ‘expands on your ideas into a complete working system’ and ‘it achieves nearly all the goals you set out to solve in your b-money paper’. I can’t see why, if Nick was Satoshi, he would say things like that to me in private. And, two: Nick isn’t known for being a C++ programmer.”</p>
+<p>Perversely, a point in Szabo’s favour. But Wei forwards me the relevant emails, and it’s true: Satoshi had been ignorant of Szabo’s bit-gold plan until Wei mentioned it. Furthermore, a trawl through Szabo’s work finds him blogging and fielding questions about bit gold on his Unenumerated blog on December 27, <span class="date-range">2008<sub><span title="2008 was 18 years ago.">18ya</span></sub></span>, while Satoshi was preparing bitcoin to meet the world a week later. Why? Because Szabo didn’t know about bitcoin: almost no one outside the Cryptography Mailing List did, and I can find no evidence of him ever having been there. Indeed, by <span class="date-range">2011<sub><span title="2011 was 15 years ago.">15ya</span></sub></span>, the bit-gold inventor is blogging in defence of bitcoin, pointing out several improvements on the system he devised.</p>
+</blockquote>
+<p>The full emails are being provided publicly by Wei Dai to <a href="https://www.lesswrong.com/posts/YdfpDyRpNyypivgdu/aalwa-ask-any-lesswronger-anything?commentId=kro6CDWaeQojqZnvb" id="_1XaAjctn" class="link-live" data-link-icon="LW" data-link-icon-type="text" data-link-icon-color="#7faf83" data-url-iframe="https://www.greaterwrong.com/posts/YdfpDyRpNyypivgdu/aalwa-ask-any-lesswronger-anything/comment/kro6CDWaeQojqZnvb?format=preview&amp;theme=classic">support his judgment</a> that Satoshi is not Nick Szabo:</p>
+<blockquote>
+<p>…the more important reason for me thinking Nick isn’t Satoshi is the parts of Satoshi’s emails to me that are quoted in the <em>Sunday Times</em>. Nick considers his ideas to be at least an independent invention from b-money so why would Satoshi say “expands on your ideas into a complete working system” to me, and cite b-money but not Bit Gold in his paper, if Satoshi was Nick? An additional reason that I haven’t mentioned previously is that Satoshi’s writings just don’t read like Nick’s to me.</p>
+</blockquote>
+<section id="emails" class="level1">
+<h1><a href="#emails" title="Link to section: § &#39;Emails&#39;">Emails</a></h1>
+<section id="section" class="level2">
+<h2><a href="#section" title="Link to section: § &#39;1&#39;">1</a></h2>
+<p>Satoshi Nakamoto (as a code block to preserve whitespace):</p>
+<pre><code>From: &quot;Satoshi Nakamoto&quot; &lt;satoshi@anonymousspeech.com&gt;
+Sent: Friday, August 22, 2008 4:38 PM
+To: &quot;Wei Dai&quot; &lt;weidai@ibiblio.org&gt;
+Cc: &quot;Satoshi Nakamoto&quot; &lt;satoshi@anonymousspeech.com&gt;
+Subject: Citation of your b-money page
 
-    From: "Satoshi Nakamoto" &lt;satoshi@anonymousspeech.com&gt;
-    Sent: Friday, August 22, 2008 4:38 PM
-    To: "Wei Dai" &lt;weidai@ibiblio.org&gt;
-    Cc: "Satoshi Nakamoto" &lt;satoshi@anonymousspeech.com&gt;
-    Subject: Citation of your b-money page
+I was very interested to read your b-money page.  I&#39;m getting ready to
+release a paper that expands on your ideas into a complete working system.
+Adam Back (hashcash.org) noticed the similarities and pointed me to your
+site.
 
-    I was very interested to read your b-money page.  I'm getting ready to
-    release a paper that expands on your ideas into a complete working system.
-    Adam Back (hashcash.org) noticed the similarities and pointed me to your
-    site.
+I need to find out the year of publication of your b-money page for the
+citation in my paper.  It&#39;ll look like:
+[1] W. Dai, &quot;b-money,&quot; http://www.weidai.com/bmoney.txt, (2006?).
 
-    I need to find out the year of publication of your b-money page for the
-    citation in my paper.  It'll look like:
-    [1] W. Dai, "b-money," http://www.weidai.com/bmoney.txt, (2006?).
+You can download a pre-release draft at
+http://www.upload.ae/file/6157/ecash-pdf.html  Feel free to forward it to
+anyone else you think would be interested.
 
-    You can download a pre-release draft at
-    http://www.upload.ae/file/6157/ecash-pdf.html  Feel free to forward it to
-    anyone else you think would be interested.
+Title: Electronic Cash Without a Trusted Third Party
 
-    Title: Electronic Cash Without a Trusted Third Party
+Abstract: A purely peer-to-peer version of electronic cash would allow
+online payments to be sent directly from one party to another without the
+burdens of going through a financial institution.  Digital signatures
+offer part of the solution, but the main benefits are lost if a trusted
+party is still required to prevent double-spending.  We propose a solution
+to the double-spending problem using a peer-to-peer network.  The network
+timestamps transactions by hashing them into an ongoing chain of
+hash-based proof-of-work, forming a record that cannot be changed without
+redoing the proof-of-work.  The longest chain not only serves as proof of
+the sequence of events witnessed, but proof that it came from the largest
+pool of CPU power.  As long as honest nodes control the most CPU power on
+the network, they can generate the longest chain and outpace any
+attackers.  The network itself requires minimal structure.  Messages are
+broadcasted on a best effort basis, and nodes can leave and rejoin the
+network at will, accepting the longest proof-of-work chain as proof of
+what happened while they were gone.
 
-    Abstract: A purely peer-to-peer version of electronic cash would allow
-    online payments to be sent directly from one party to another without the
-    burdens of going through a financial institution.  Digital signatures
-    offer part of the solution, but the main benefits are lost if a trusted
-    party is still required to prevent double-spending.  We propose a solution
-    to the double-spending problem using a peer-to-peer network.  The network
-    timestamps transactions by hashing them into an ongoing chain of
-    hash-based proof-of-work, forming a record that cannot be changed without
-    redoing the proof-of-work.  The longest chain not only serves as proof of
-    the sequence of events witnessed, but proof that it came from the largest
-    pool of CPU power.  As long as honest nodes control the most CPU power on
-    the network, they can generate the longest chain and outpace any
-    attackers.  The network itself requires minimal structure.  Messages are
-    broadcasted on a best effort basis, and nodes can leave and rejoin the
-    network at will, accepting the longest proof-of-work chain as proof of
-    what happened while they were gone.
+Satoshi</code></pre>
+<p>The title does not mention Bitcoin, and the abstract is not identical to the final one, which is slightly better written (eg. no “broadcasted” typo); a word-level diff of the abstracts using <code>Mergeley.com</code>:</p>
+<figure>
+<p><img alt="Old/new differences in abstract" class="invert image-annotated-partial" data-aspect-ratio="304 / 137" decoding="async" height="631" id="_IdD4ae3T" loading="lazy" src="https://projectb59.com/content/B59-400.005/original-files/2008-nakamoto-abstract-wdiff.png" width="1400" /></p>
+<figcaption><p>Old/new differences in abstract</p></figcaption>
+</figure>
+<p>The bit about <a href="https://en.wikipedia.org/wiki/Adam_Back" id="_TetvJR5E" class="link-live" data-link-icon="wikipedia" data-link-icon-type="svg" data-url-iframe="https://en.m.wikipedia.org/wiki/Adam_Back#bodyContent" title="Adam Back">Adam Back</a> has been mentioned before; on <a href="/doc/www/bitcointalk.org/04fae2d16e18c40dafc07e98795313c10e6865ae.html#msg1873483" id="_dXZUDPLc" class="prefetch-not link-live" data-link-icon="bitcoin" data-link-icon-type="svg" data-link-icon-color="#ef8e19" data-url-archive="/doc/www/bitcointalk.org/04fae2d16e18c40dafc07e98795313c10e6865ae.html#msg1873483" data-url-original="https://bitcointalk.org/index.php?topic=15672.msg1873483#msg1873483" title="Introduce yourself ☺">2013-04-18</a>, Adam Back posted to the BitcoinTalk forums a self-introduction mentioning that</p>
+<blockquote>
+<p>…So anyway I know a few things about ecash, privacy tech, crypto, distributed systems (my comp sci PhD is in distributed systems) and I guess I was one of the moderately early people to read about and try to comprehend the p2p crypto cleverness that is bitcoin.  In fact I believe it was me who got Wei Dai’s b-money reference added to Satoshi’s bitcoin paper when he emailed me about hashcash back in <span class="date-range">2008<sub><span title="2008 was 18 years ago.">18ya</span></sub></span>.  If like Hal Finney I’d actually tried to run the miner back then, I may too be sitting on some genesis/bootstrap era coins.  Alas I own not a single bitcoin which is kind of ironic as the actual bitcoin mining is basically my hashcash invention…</p>
+</blockquote>
+<p>The “pre-release draft” link is now broken. I have tried to refind it:</p>
+<ul>
+<li><p>the original fly-by-night filehosting site disappeared years ago, and does not appear to have been renamed or moved</p></li>
+<li><p>the filehosting download page &amp; PDF are unavailable in the Internet Archive</p></li>
+<li><p>the earliest version of the whitepaper on Bitcoin.org in the Internet Archive is a later draft, using the name “Bitcoin” (unsurprisingly); looking at the full list of mirrored files for that domain, there don’t appear to be any other PDFs in the snapshots which might be an earlier still draft &amp; possibly the original</p></li>
+<li><p>Google searches for queries like “ecash-pdf” and variants (sometimes adding in “Satoshi Nakamoto” since he was using that nick at the time even if he had not settled on “Bitcoin” as a name) have turned up no mirrors or people discussing that version of the whitepaper who might have copies</p></li>
+<li><p>a more targeted search on BitcoinTalk did not turn up any copies</p></li>
+<li><p>the whitepaper was never checked into the original Subversion repository set up after the alpha code was released, so no revision history there either</p></li>
+<li><p>I asked them and learned that early correspondents Wei Dai, Adam Back, and Gregory Maxwell do not have copies. (I also asked Hal Finney but did not expect a reply <a href="/doc/www/www.forbes.com/06609981738f5063ffa004660d16bcf016e04a57.html" id="_IKoxWr4g" class="link-live link-annotated-partial" data-link-icon="F" data-link-icon-type="text" data-link-icon-color="#dc0000" data-url-archive="/doc/www/www.forbes.com/06609981738f5063ffa004660d16bcf016e04a57.html" data-url-original="https://www.forbes.com/sites/andygreenberg/2014/03/25/satoshi-nakamotos-neighbor-the-bitcoin-ghostwriter-who-wasnt/" title="Nakamoto&#39;s Neighbor: My Hunt For Bitcoin&#39;s Creator Led To A Paralyzed Crypto Genius">given his condition</a> &amp; did not receive one before he passed away 2014-08-28.)</p></li>
+</ul>
+<p>If anyone has a copy of it or a tip as to where it might be or who might have it stashed away, please contact me. It would likely shed some further insight on the development of Bitcoin and how Satoshi had his key insight of proof-of-work.</p>
+<p><a href="/doc/www/www.metzdowd.com/7bcced69d7f11721986baf8850df2dc8cb1977b6.html" id="_t-I38EAE" class="link-live link-annotated-partial" data-url-archive="/doc/www/www.metzdowd.com/7bcced69d7f11721986baf8850df2dc8cb1977b6.html" data-url-original="https://www.metzdowd.com/pipermail/cryptography/2015-January/024433.html" title="2008 revision of Bitcoin whitepaper">A request</a> on the original “cryptography” mailing list yielded <a href="/doc/www/www.metzdowd.com/dd1602b24283efbd6659e9a690618af26df8f2f2.html" id="_iAZS6B7Y" class="link-live link-annotated-partial" data-url-archive="/doc/www/www.metzdowd.com/dd1602b24283efbd6659e9a690618af26df8f2f2.html" data-url-original="https://www.metzdowd.com/pipermail/cryptography/2015-January/024453.html" title="[Cryptography] 2008 revision of Bitcoin whitepaper">a SHA-256 hash</a> of a draft paper earlier than the current <code>bitcoin.org</code>-hosted version, which then turned up a matching <code>bitcoin.pdf</code> (<a href="/doc/bitcoin/2008-10-03-nakamoto-bitcoindraft.pdf" id="_PjgeRzGI" class="link-annotated-partial" data-link-icon="pdf" data-link-icon-type="svg" data-link-icon-color="#f40f02">rehosted locally</a>). This one has a few noticeable differences: the Vistomail email address, the final title, a few word changes (“digital signatures <em>provide</em> part” rather than “<em>offer</em>”) etc.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>.</p>
+<p><!-- } --></p>
+<p>Is this the earliest draft of the paper, the one Satoshi sent to Wei Dai? No:</p>
+<ul>
+<li><p>Satoshi’s initial email to Dai is dated “August 22, 2008”; the metadata for this PDF (<code>pdftk bitcoin.pdf dump_data</code>) yields as the <code>CreationDate</code> the value <code>20081003134958-07&#39;00&#39;</code>—without getting into the gory details of PDF metadata formatting, this implies 2008-10-03 or a bit over a month later, which is consistent with the local date mentioned in the cryptography ML email. (This is however an earlier draft than the final draft on <code>bitcoin.org</code>, which is dated <code>20090324113315-06&#39;00&#39;</code> or 2009-03-24; interestingly, the timezone differs: −7 vs −6.)</p></li>
+<li><p>Satoshi says in the Dai email that the URL is <code>...ecash-pdf.html</code>, which is an auto-link generated by the filehost, suggesting the filename was <code>ecash.pdf</code> and not <code>bitcoin.pdf</code></p>
+<p>‘Ecash’ or ‘e-cash’ appears elsewhere in early Satoshi materials. In particular, an anonymous reader points out to me that:</p>
+<blockquote>
+<p>…while <code>bitcoin.org</code> was registered on 2008-08-18, <code>e-cash.org</code> looks to have been registered on 2008-07-20. Seems likely that Satoshi also registered this one and then switched his mind later on and went with ‘bitcoin’ instead.</p>
+</blockquote>
+<p><a href="https://x.com/orweinberger/status/1573234325046558720" id="_8eACiayi" data-link-icon="twitter" data-link-icon-type="svg" data-link-icon-color="#1da1f2" data-href-mobile="https://nitter.net/orweinberger/status/1573234325046558720" title="2022-09-23">Or Weinberger</a> notes that:</p>
+<blockquote>
+<p>Did you know? A day before the <code>http://bitcoin.org</code> domain was first registered, someone purchased <code>http://netcoin.org</code> using the same registrar. Looks like Satoshi was contemplating between the two names and later dropped <code>http://netcoin.org</code></p>
+<p>According to Wayback Machine no content was ever present on the <code>http://netcoin.org</code> domain except for only after it was repurchased by another person later on.</p>
+<p>I’ve discovered this by looking at all domains purchased around the same time by AnonymousSpeech. It’s truly amazing that you can still reveal new information on such a researched subject. Paid subscription for <a href="/doc/www/www.domaintools.com/46559a2448be3fbe401a24008dd436b0086dd415.html" id="_uEKuBPiK" class="link-live link-annotated-partial" data-url-archive="/doc/www/www.domaintools.com/46559a2448be3fbe401a24008dd436b0086dd415.html" data-url-original="https://www.domaintools.com/" title="Threat Intelligence &amp;amp; Domain Security Platform">domaintools’s</a> research features which includes every historical record for this domain.</p>
+</blockquote>
+<ul>
+<li><p>Satoshi says also that the title is “Electronic Cash Without a Trusted Third Party”, but in this October <span class="date-range">2008<sub><span title="2008 was 18 years ago.">18ya</span></sub></span> version, the title has already changed to “Bitcoin: A Peer-to-Peer Electronic Cash System”</p></li>
+</ul></li>
+<li><p>Satoshi’s pretext is getting the right citation for Dai’s B-money, and he implies there is either no citation to Dai currently (consistent with Adam Back’s claim to have noticed the absence and told Satoshi) or it would be to ‘2006?’ (his quoted example citation); however, this file has the full correct citation <code>[1] W. Dai, &#39;b-money,&#39; http://www.weidai.com/bmoney.txt, 1998.</code>—dated to <span class="date-range">1998<sub><span title="1998 was 28 years ago.">28ya</span></sub></span> (as Dai tells Satoshi), not <span class="date-range">2006<sub><span title="2006 was 20 years ago.">20ya</span></sub></span> (as was Satoshi’s best guess).</p></li>
+</ul>
+</section>
+<section id="section-1" class="level2">
+<h2><a href="#section-1" title="Link to section: § &#39;2&#39;">2</a></h2>
+<p>Dai:</p>
+<pre><code>Hi Satoshi. b-money was announced on the cypherpunks mailing list in 1998.
+Here&#39;s the archived post:
+https://cypherpunks.venona.com/date/1998/11/msg00941.html
 
-    Satoshi
+There are some discussions of it at
+https://cypherpunks.venona.com/date/1998/12/msg00194.html.
 
-The title does not mention Bitcoin, and the abstract is not identical to the final one, which is slightly better written (eg. no "broadcasted" typo); a word-level diff of the abstracts using `Mergeley.com`:
+Thanks for letting me know about your paper. I&#39;ll take a look at it and let
+you know if I have any comments or questions.</code></pre>
+</section>
+<section id="section-2" class="level2">
+<h2><a href="#section-2" title="Link to section: § &#39;3&#39;">3</a></h2>
+<p>Nakamoto:</p>
+<pre><code>From: Satoshi Nakamoto
+Sent: Saturday, January 10, 2009 11:17 AM
+To: weidai@weidai.com
+Subject: Re: Citation of your b-money page
 
-![Old/new differences in abstract](/doc/bitcoin/2008-nakamoto-abstract-wdiff.png)
+I wanted to let you know, I just released the full implementation of the
+paper I sent you a few months ago, Bitcoin v0.1.  Details, download and
+screenshots are at www.bitcoin.org
 
-The bit about [Adam Back](!W) has been mentioned before; on [2013-04-18](https://bitcointalk.org/index.php?topic=15672.msg1873483#msg1873483), Adam Back posted to the BitcoinTalk forums a self-introduction mentioning that
+I think it achieves nearly all the goals you set out to solve in your
+b-money paper.
 
-&gt; ...So anyway I know a few things about ecash, privacy tech, crypto, distributed systems (my comp sci PhD is in distributed systems) and I guess I was one of the moderately early people to read about and try to comprehend the p2p crypto cleverness that is bitcoin.\ \ In fact I believe it was me who got Wei Dai's b-money reference added to Satoshi's bitcoin paper when he emailed me about hashcash back in 2008.\ \ If like Hal Finney I'd actually tried to run the miner back then, I may too be sitting on some genesis/bootstrap era coins.\ \ Alas I own not a single bitcoin which is kind of ironic as the actual bitcoin mining is basically my hashcash invention...
+The system is entirely decentralized, without any server or trusted
+parties.  The network infrastructure can support a full range of escrow
+transactions and contracts, but for now the focus is on the basics of
+money and transactions.
 
-The "pre-release draft" link is now broken. I have tried to refind it:
+There was a discussion of the design on the Cryptography mailing list.
+Hal Finney gave a good high-level overview:
+| One thing I might mention is that in many ways bitcoin is two independent
+| ideas: a way of solving the kinds of problems James lists here, of
+| creating a globally consistent but decentralized database; and then using
+| it for a system similar to Wei Dai&#39;s b-money (which is referenced in the
+| paper) but transaction/coin based rather than account based. Solving the
+| global, massively decentralized database problem is arguably the harder
+| part, as James emphasizes. The use of proof-of-work as a tool for this
+| purpose is a novel idea well worth further review IMO.
 
-- the original fly-by-night filehosting site disappeared years ago, and does not appear to have been renamed or moved
-- the filehosting download page &amp; PDF are unavailable in the Internet Archive
-- the earliest version of the whitepaper on Bitcoin.org in the Internet Archive is a later draft, using the name "Bitcoin" (unsurprisingly); looking at the full list of mirrored files for that domain, there don't appear to be any other PDFs in the snapshots which might be an earlier still draft &amp; possibly the original
-- Google searches for queries like "ecash-pdf" and variants (sometimes adding in "Satoshi Nakamoto" since he was using that nick at the time even if he had not settled on "Bitcoin" as a name) have turned up no mirrors or people discussing that version of the whitepaper who might have copies
-- a more targeted search on BitcoinTalk did not turn up any copies
-- the whitepaper was never checked into the original Subversion repository set up after the alpha code was released, so no revision history there either
-- I asked them and learned that early correspondents Wei Dai, Adam Back, and Gregory Maxwell do not have copies. (I also asked Hal Finney but did not expect a reply [given his condition](https://www.forbes.com/sites/andygreenberg/2014/03/25/satoshi-nakamotos-neighbor-the-bitcoin-ghostwriter-who-wasnt/) &amp; did not receive one before he passed away 2014-08-28.)
+Satoshi</code></pre>
+</section>
+</section>
+<section id="see-also" class="level1">
+<h1><a href="#see-also" title="Link to section: § &#39;See Also&#39;">See Also</a></h1>
+<div class="columns">
+<ul>
+<li><p><a href="/doc/bitcoin/2011-davis" id="davis-2013" class="prefetch-not link-annotated link-page" title="&#39;The Crypto-Currency: Bitcoin and its mysterious inventor&#39;, Davis 2013">“The Crypto-Currency: Bitcoin and its mysterious inventor”</a> (<em>New Yorker</em> <span class="date-range">2011<sub><span title="2011 was 15 years ago.">15ya</span></sub></span>)</p></li>
+<li><p><a href="/bitcoin-is-worse-is-better" id="gwern-bitcoin-is-worse-is-better" class="prefetch-not link-annotated link-page backlink-not" title="&#39;Bitcoin Is Worse Is Better&#39;, Gwern 2011">Bitcoin is Worse is Better</a></p></li>
+</ul>
+</div>
+</section>
+<section id="external-links" class="level1">
+<h1><a href="#external-links" title="Link to section: § &#39;External Links&#39;">External Links</a></h1>
+<ul>
+<li><p><a href="/doc/www/news.ycombinator.com/6d13194c75526dcfef8ef036400148ebd88af737.html" id="_etbE4pEp" class="link-live link-annotated-partial" data-link-icon="hacker-news" data-link-icon-type="svg" data-link-icon-color="#f26522" data-url-archive="/doc/www/news.ycombinator.com/6d13194c75526dcfef8ef036400148ebd88af737.html" data-url-original="https://news.ycombinator.com/item?id=7521462">HN discussion</a></p></li>
+</ul>
+</section>
+<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
+<hr>
+<ol>
+<li id="fn1"><p>A fuller diff:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode Diff"><code class="sourceCode diff"><span id="cb2-1">[-satoshi@vistomail.com-]</span>
+<span id="cb2-2">{+satoshin@gmx.com+}</span>
+<span id="cb2-3"></span>
+<span id="cb2-4">...Abstract. A purely peer-to-peer version of electronic cash would allow online</span>
+<span id="cb2-5">payments to be sent directly from one party to another without [-the burdens of-] going through a</span>
+<span id="cb2-6">financial institution. Digital signatures provide part of the solution, but the main</span>
+<span id="cb2-7">benefits are lost if a trusted {+third+} party is still required to prevent [-doublespending.-] {+double-spending.+}</span>
+<span id="cb2-8">We propose a solution to the double-spending problem using a [-peer-topeer-] {+peer-to-peer+} network.</span>
+<span id="cb2-9">The network timestamps transactions by hashing them into an ongoing chain of</span>
+<span id="cb2-10">hash-based proof-of-work, forming a record that cannot be changed without redoing</span>
+<span id="cb2-11">the proof-of-work. The longest chain not only serves as proof of the sequence of</span>
+<span id="cb2-12">events witnessed, but proof that it came from the largest pool of CPU power. As</span>
+<span id="cb2-13">long as [-honest nodes control the most-] {+a majority of+} CPU power [-on-] {+is controlled by nodes that are not cooperating to</span>
+<span id="cb2-14">attack+} the network, [-they can-] {+they&#39;ll+} generate the longest chain and outpace [-any-] attackers. The</span>
+<span id="cb2-15">network itself requires minimal structure. Messages are [-broadcasted-] {+broadcast+} on a best effort</span>
+<span id="cb2-16">basis, and nodes can leave and rejoin the network at will, accepting the longest</span>
+<span id="cb2-17">proof-of-work chain as proof of what happened while they were gone.</span>
+<span id="cb2-18"></span>
+<span id="cb2-19">...The proof-of-work also solves the problem of determining representation in majority decision</span>
+<span id="cb2-20">making. If the majority were based on one-IP-address-one-vote, it could be subverted by anyone</span>
+<span id="cb2-21">able to allocate many IPs. Proof-of-work is essentially one-CPU-one-vote. The majority</span>
+<span id="cb2-22">decision is represented by the longest chain, which has the greatest proof-of-work effort invested</span>
+<span id="cb2-23">in it. If a majority of CPU power is controlled by honest nodes, the honest chain will grow the</span>
+<span id="cb2-24">fastest and outpace any competing chains. To modify a past block, an attacker would have to</span>
+<span id="cb2-25">redo the proof-of-work of the block and all blocks after it and then catch up with and surpass the</span>
+<span id="cb2-26">work of the honest nodes. We will show later that the probability of a slower attacker catching up</span>
+<span id="cb2-27">diminishes exponentially as subsequent blocks are added.</span>
+<span id="cb2-28">{+To compensate for increasing hardware speed and varying interest in running nodes over time,</span>
+<span id="cb2-29">the proof-of-work difficulty is determined by a moving average targeting an average number of</span>
+<span id="cb2-30">blocks per hour. If they&#39;re generated too fast, the difficulty increases.+}</span>
+<span id="cb2-31"></span>
+<span id="cb2-32">...New transactions are [-broadcasted-] {+broadcast+} to all nodes.</span>
+<span id="cb2-33">Each node collects new transactions into a block.</span>
+<span id="cb2-34"></span>
+<span id="cb2-35">...The steady addition of a constant of amount of new coins is analogous to gold miners expending</span>
+<span id="cb2-36">resources to add gold to circulation. In our case, it is CPU time and electricity that is expended.</span>
+<span id="cb2-37">The incentive [-may-] {+can+} also {+be funded with transaction fees. If the output value of a transaction is</span>
+<span id="cb2-38">less than its input value, the difference is a transaction fee that is added to the incentive value of</span>
+<span id="cb2-39">the block containing the transaction. Once a predetermined number of coins have entered</span>
+<span id="cb2-40">circulation, the incentive can transition entirely to transaction fees and be completely inflation</span>
+<span id="cb2-41">free.</span>
+<span id="cb2-42">The incentive may+} help encourage nodes to stay honest. If a greedy attacker is able to</span>
+<span id="cb2-43">assemble more CPU power than all the honest nodes, he would have to choose between using it</span>
+<span id="cb2-44">to defraud people by stealing back his payments, or using it to generate new coins. He ought to</span>
+<span id="cb2-45">find it more profitable to play by the rules, such rules that favour him with more new coins than</span>
+<span id="cb2-46">everyone else combined, than to undermine the system and the validity of his own wealth.</span>
+<span id="cb2-47">[-To compensate for increasing hardware speed and varying interest in running nodes over time,</span>
+<span id="cb2-48">the proof-of-work difficulty is determined by a moving average targeting an average number of</span>
+<span id="cb2-49">blocks per hour. If they&#39;re generated too fast, the difficulty increases.-]</span>
+<span id="cb2-50"></span>
+<span id="cb2-51">...As such, the verification is reliable as long as honest nodes control the network, but is more</span>
+<span id="cb2-52">vulnerable if the network is overpowered by an attacker. While network nodes can verify</span>
+<span id="cb2-53">transactions for [-themselves and are only vulnerable to reversal,-] {+themselves,+} the simplified method can be fooled by an attacker&#39;s fabricated</span>
+<span id="cb2-54">transactions for as long as the attacker can continue to overpower the network. One strategy to</span>
+<span id="cb2-55">protect against this would be to accept alerts from network nodes when they detect an invalid</span>
+<span id="cb2-56">block, prompting the user&#39;s software to download the full block and [-reported-] {+alerted+} transactions to</span>
+<span id="cb2-57">confirm the inconsistency. Businesses that receive frequent payments will probably still want to</span>
+<span id="cb2-58">run their own nodes for more independent security and quicker verification.</span>
+<span id="cb2-59"></span>
+<span id="cb2-60">...The probability of an attacker catching up from a given deficit is analogous to a Gambler&#39;s</span>
+<span id="cb2-61">Ruin problem. Suppose a gambler with unlimited credit starts at a deficit and plays potentially an</span>
+<span id="cb2-62">infinite number of trials to try to reach breakeven. We can calculate the probability he ever</span>
+<span id="cb2-63">reaches breakeven, or that an attacker ever catches up with the honest chain, as follows [8]:</span>
+<span id="cb2-64">p = probability an honest node finds the next block</span>
+<span id="cb2-65">q = probability the attacker finds the next block</span>
+<span id="cb2-66">qz = probability the attacker will ever catch up from z blocks behind</span>
+<span id="cb2-67"></span>
+<span id="cb2-68">{</span>
+<span id="cb2-69"></span>
+<span id="cb2-70">q z=</span>
+<span id="cb2-71"></span>
+<span id="cb2-72"><span class="dt">1</span></span>
+<span id="cb2-73">if p≤q</span>
+<span id="cb2-74">z</span>
+<span id="cb2-75">(q / p) if pq</span>
+<span id="cb2-76"></span>
+<span id="cb2-77">}</span>
+<span id="cb2-78">{+6+}</span>
+<span id="cb2-79"></span>
+<span id="cb2-80">...{</span>
+<span id="cb2-81"></span>
+<span id="cb2-82">[- e</span>
+<span id="cb2-83">(q / p)(-]</span>
+<span id="cb2-84"></span>
+<span id="cb2-85">{+(+} z−k )</span>
+<span id="cb2-86">if k ≤ z</span>
+<span id="cb2-87">[-⋅-]</span>
+<span id="cb2-88">∑ [-k!</span>
+<span id="cb2-89"><span class="dt">1-] {+ ke! ⋅ (q / p)1+}</span></span>
+<span id="cb2-90">if k  z</span>
+<span id="cb2-91">k =0</span>
+<span id="cb2-92">∞</span>
+<span id="cb2-93"></span>
+<span id="cb2-94">}</span></code></pre></div>
+<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></li>
+</ol>
+</section>
 
-If anyone has a copy of it or a tip as to where it might be or who might have it stashed away, please contact me. It would likely shed some further insight on the development of Bitcoin and how Satoshi had his key insight of proof-of-work.
+      <noscript>
+      <div id="noscript-warning-footer" class="markdownBody noscript-container">
+        <div class="admonition error colors-invert" title="Warning to NoScript Users">
+          <div class="admonition-title">
+            <p><strong>Error:</strong> JavaScript disabled.</p>
+          </div>
+          <p>Backlinks, similar links, and the bibliography require JS enabled to load.</p>
+        </div>
+      </div>
+      </noscript>
+      <section id="backlinks-section" class="level1">
+        <h1><a href="#backlinks-section" title="Link to section: § &#39;Backlinks&#39;">Backlinks</a></h1>
+        <a id="backlinks" href="/metadata/annotation/backlink/%252Fdoc%252Fbitcoin%252F2008-nakamoto.html" title="Reverse citations/backlinks for this page (the list of other pages which link to this page)." class="backlinks include-strict collapsible" data-link-icon="arrows-pointing-inwards-to-dot" data-link-icon-type="svg">[Backlinks (what links here)]</a>
+      </section>
+      <section id="similars-section" class="level1">
+        <h1><a href="#similars-section" title="Link to section: § &#39;Similar Links&#39;">Similar Links</a></h1>
+        <a id="similars" href="/metadata/annotation/similar/%252Fdoc%252Fbitcoin%252F2008-nakamoto.html" title="Similar links for this link (by text embedding). Lazily-transcluded version at footer of page for easier scrolling." class="similars include-strict collapsible" data-link-icon="≈" data-link-icon-type="text">[Similar links by topic]</a>
+        </section>
+      <section id="link-bibliography-section" class="level1 collapse">
+        <h1 class="collapse"><a href="#link-bibliography-section" title="Link to section: § &#39;Bibliography&#39;">Bibliography</a></h1> <!-- NOTE: In theory, '.collapse' on a '<h1>' is redundant with the '<section>'; but added to parallel Pandoc-generated headers which set all attributes/classes on both. -->
+        <a id="link-bibliography" href="/metadata/annotation/link-bibliography/%252Fdoc%252Fbitcoin%252F2008-nakamoto.html" title="Bibliography of links cited in this page (forward citations). Lazily-transcluded version at footer of page for easier scrolling." class="include-even-when-collapsed link-bibliography" data-link-icon="bibliography" data-link-icon-type="svg">[Bibliography of links/references used in page]</a>
+          </section>
+      
+      </div> <!-- NOTE: unmatched, because it closes the opening div from the hakyll.hs $body$ Pandoc template -->
 
-[A request](https://www.metzdowd.com/pipermail/cryptography/2015-January/024433.html) on the original "cryptography" mailing list yielded [a SHA-256 hash](https://www.metzdowd.com/pipermail/cryptography/2015-January/024453.html) of a draft paper earlier than the current `bitcoin.org`-hosted version, which then turned up a matching `bitcoin.pdf` ([rehosted locally](/doc/bitcoin/2008-10-03-nakamoto-bitcoindraft.pdf)).
-This one has a few noticeable differences: the Vistomail email address, the final title, a few word changes ("digital signatures *provide* part" rather than "*offer*") etc.[^draft-diff].
+    </article>
 
-[^draft-diff]: A fuller diff:
+    
+    <!-- SSI: Footer -->
+    <!-- FOOTER-BEGIN-->
+        <nav id="navigation">
+      <svg id="navigation-left"><use href="/static/img/ornament/sequential-nav-icons-arabesque.svg#direction" /></svg>
+      <a id="navigation-center" class="link-page-not" title="Return to top of current page" href="#top"
+        ><svg><use href="/static/img/ornament/sequential-nav-icons-arabesque.svg#center" /></svg></a>
+      <svg id="navigation-right"><use href="/static/img/ornament/sequential-nav-icons-arabesque.svg#direction" /></svg>
+    </nav>
+    <div class="markdownBody" id="footer">
+      <p id="footer-anonymous-feedback">
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSd7uqL7B_l1HFIfXc8D_nZyumaOv58msK7jhl4XzQjWODWKdA/viewform" rel="nofollow" title="Google Docs web form for submitting anonymized feedback to Gwern Branwen">[&hairsp;Send Anonymous Feedback&hairsp;]</a>
+      </p>
+      <div id="x-of-the-day" class="dark-mode-invert">
+        <p><a id="qotd" class="include include-spinner-not" href="/metadata/today-quote.html">[Quote Of The Day]</a></p>
+        <p><a id="sotd" class="include include-spinner-not" href="/metadata/today-site.html">[Site Of The Day]</a></p>
+        <p><a id="atod" class="include include-spinner-not" href="/metadata/today-annotation.html">[Annotation Of The Day]</a></p>
+      </div>
+      <p><a id="psa-adblock" class="include adsense include-spinner-not" href="/metadata/psa-adblock.html">[adblock public service announcement]</a></p>
+    </div>
 
-    ~~~{.Diff}
-    [-satoshi@vistomail.com-]
-    {+satoshin@gmx.com+}
+    <!-- FOOTER-END -->
+    
+    <div id="footer-decoration-container"> <!-- Mandatory element for layout -->
+      <a rel="home me contents" title="Gwern.net homepage" class="footer-logo dark-mode-invert" href="/index">​</a>
+    </div>
 
-    ...Abstract. A purely peer-to-peer version of electronic cash would allow online
-    payments to be sent directly from one party to another without [-the burdens of-] going through a
-    financial institution. Digital signatures provide part of the solution, but the main
-    benefits are lost if a trusted {+third+} party is still required to prevent [-doublespending.-] {+double-spending.+}
-    We propose a solution to the double-spending problem using a [-peer-topeer-] {+peer-to-peer+} network.
-    The network timestamps transactions by hashing them into an ongoing chain of
-    hash-based proof-of-work, forming a record that cannot be changed without redoing
-    the proof-of-work. The longest chain not only serves as proof of the sequence of
-    events witnessed, but proof that it came from the largest pool of CPU power. As
-    long as [-honest nodes control the most-] {+a majority of+} CPU power [-on-] {+is controlled by nodes that are not cooperating to
-    attack+} the network, [-they can-] {+they'll+} generate the longest chain and outpace [-any-] attackers. The
-    network itself requires minimal structure. Messages are [-broadcasted-] {+broadcast+} on a best effort
-    basis, and nodes can leave and rejoin the network at will, accepting the longest
-    proof-of-work chain as proof of what happened while they were gone.
+  </main>
 
-    ...The proof-of-work also solves the problem of determining representation in majority decision
-    making. If the majority were based on one-IP-address-one-vote, it could be subverted by anyone
-    able to allocate many IPs. Proof-of-work is essentially one-CPU-one-vote. The majority
-    decision is represented by the longest chain, which has the greatest proof-of-work effort invested
-    in it. If a majority of CPU power is controlled by honest nodes, the honest chain will grow the
-    fastest and outpace any competing chains. To modify a past block, an attacker would have to
-    redo the proof-of-work of the block and all blocks after it and then catch up with and surpass the
-    work of the honest nodes. We will show later that the probability of a slower attacker catching up
-    diminishes exponentially as subsequent blocks are added.
-    {+To compensate for increasing hardware speed and varying interest in running nodes over time,
-    the proof-of-work difficulty is determined by a moving average targeting an average number of
-    blocks per hour. If they're generated too fast, the difficulty increases.+}
-
-    ...New transactions are [-broadcasted-] {+broadcast+} to all nodes.
-    Each node collects new transactions into a block.
-
-    ...The steady addition of a constant of amount of new coins is analogous to gold miners expending
-    resources to add gold to circulation. In our case, it is CPU time and electricity that is expended.
-    The incentive [-may-] {+can+} also {+be funded with transaction fees. If the output value of a transaction is
-    less than its input value, the difference is a transaction fee that is added to the incentive value of
-    the block containing the transaction. Once a predetermined number of coins have entered
-    circulation, the incentive can transition entirely to transaction fees and be completely inflation
-    free.
-    The incentive may+} help encourage nodes to stay honest. If a greedy attacker is able to
-    assemble more CPU power than all the honest nodes, he would have to choose between using it
-    to defraud people by stealing back his payments, or using it to generate new coins. He ought to
-    find it more profitable to play by the rules, such rules that favour him with more new coins than
-    everyone else combined, than to undermine the system and the validity of his own wealth.
-    [-To compensate for increasing hardware speed and varying interest in running nodes over time,
-    the proof-of-work difficulty is determined by a moving average targeting an average number of
-    blocks per hour. If they're generated too fast, the difficulty increases.-]
-
-    ...As such, the verification is reliable as long as honest nodes control the network, but is more
-    vulnerable if the network is overpowered by an attacker. While network nodes can verify
-    transactions for [-themselves and are only vulnerable to reversal,-] {+themselves,+} the simplified method can be fooled by an attacker's fabricated
-    transactions for as long as the attacker can continue to overpower the network. One strategy to
-    protect against this would be to accept alerts from network nodes when they detect an invalid
-    block, prompting the user's software to download the full block and [-reported-] {+alerted+} transactions to
-    confirm the inconsistency. Businesses that receive frequent payments will probably still want to
-    run their own nodes for more independent security and quicker verification.
-
-    ...The probability of an attacker catching up from a given deficit is analogous to a Gambler's
-    Ruin problem. Suppose a gambler with unlimited credit starts at a deficit and plays potentially an
-    infinite number of trials to try to reach breakeven. We can calculate the probability he ever
-    reaches breakeven, or that an attacker ever catches up with the honest chain, as follows [8]:
-    p = probability an honest node finds the next block
-    q = probability the attacker finds the next block
-    qz = probability the attacker will ever catch up from z blocks behind
-
-    {
-
-    q z=
-
-    1
-    if p≤q
-    z
-    (q / p) if pq
-
-    }
-    {+6+}
-
-    ...{
-
-    [- e
-    (q / p)(-]
-
-    {+(+} z−k )
-    if k ≤ z
-    [-⋅-]
-    ∑ [-k!
-    1-] {+ ke! ⋅ (q / p)1+}
-    if k  z
-    k =0
-    ∞
-
-    }
-    ~~~
-
-&lt;!-- } --&gt;
-
-Is this the earliest draft of the paper, the one Satoshi sent to Wei Dai?
-No:
-
-
-[…]  Full text in the attached primary-source file.</div>
-
-  <div class="cite">SOURCE &mdash; Emails between Satoshi Nakamoto and Wei Dai, 22 Aug 2008 &ndash; 10 Jan 2009; made public by Wei Dai, quoted in The Sunday Times, 2 March 2014. Archived collection: <a href="https://gwern.net/doc/bitcoin/2008-nakamoto">gwern.net/doc/bitcoin/2008-nakamoto</a>.<br>Archived by Modulo 59 · Project B59 for permanent preservation. Not sourced from nakamotoinstitute.org &mdash; see provenance.</div>
-</main>
+  <script defer src="https://www.googletagmanager.com/gtag/js?id=UA-18912926-1" onload="GW.googleAnalyticsLoaded = true;"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'UA-18912926-1');
+  </script>
+  
+  
 </body>
 </html>
