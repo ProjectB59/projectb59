@@ -405,50 +405,12 @@ function closeRecord(){ document.getElementById('detail-overlay').classList.remo
 document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeRecord(); });
 document.getElementById('detail-overlay').addEventListener('click', function(e){ if(e.target===this) closeRecord(); });
 
-// ── Extropian Vault : real archive browser ─────────────────
-var EX = window.B59_EXTROPY || {threads:[],authors:{}};
-var EXI = window.B59_EXTROPY_INDEX || {base:'https://lists.extropy.org/pipermail/extropy-chat/', months:[], landmarks:[]};
-var exState = { tab:'landmarks', sel:null, selMonth:null, filter:false, monthQ:'' };
+// ── Extropian Vault : month links to the public archive ────
+var EXI = window.B59_EXTROPY_INDEX || {base:'https://lists.extropy.org/pipermail/extropy-chat/', months:[]};
+var exState = { selMonth:null, monthQ:'' };
 
 function renderExtropy(){
-  // Open with the first landmark selected so the reading pane is never blank.
-  if(exState.sel==null && !exState.selMonth && (EXI.landmarks||[]).length) exState.sel = 0;
-  // If a full offline mirror (vault_data/index.json from the scraper) is present,
-  // note it: the boards reader and landmark previews upgrade to real bodies.
-  fetch('vault_data/index.json').then(function(r){ return r.ok?r.json():null; }).then(function(idx){
-    if(idx && idx.threads){
-      EX.threads = idx.threads;
-      EX.liveCount = (idx.total_messages||0);
-      document.getElementById('ex-note').innerHTML = '● Full offline mirror loaded: '+ (idx.total_messages||EX.threads.length) +' messages across '+ EX.threads.length +' threads.';
-    }
-  }).catch(function(){});
-  paintLandmarks(); paintMonths(); paintExDetail();
-}
-
-// tabs
-document.querySelectorAll('.ex-tab').forEach(function(b){
-  b.addEventListener('click', function(){
-    exState.tab = b.getAttribute('data-extab');
-    document.querySelectorAll('.ex-tab').forEach(function(x){ x.classList.toggle('act', x===b); });
-    document.getElementById('ex-pane-landmarks').style.display = exState.tab==='landmarks'?'':'none';
-    document.getElementById('ex-pane-months').style.display = exState.tab==='months'?'':'none';
-  });
-});
-
-function paintLandmarks(){
-  var el = document.getElementById('ex-threads');
-  var list = (EXI.landmarks||[]).filter(function(t){ return !exState.filter || t.priority; });
-  document.getElementById('ex-lm-count').textContent = list.length + ' landmark threads';
-  el.innerHTML = list.map(function(t,i){
-    var gi = EXI.landmarks.indexOf(t);
-    return '<div class="ex-thread'+(exState.sel===gi?' act':'')+'" data-i="'+gi+'">'+
-      (t.priority?'<span class="ex-star">★</span>':'<span class="ex-star dim">·</span>')+
-      '<div><div class="ex-subj">'+esc(t.subject)+'</div>'+
-      '<div class="ex-sub">'+esc(t.author)+' · '+esc(t.month)+'</div></div></div>';
-  }).join('');
-  el.querySelectorAll('.ex-thread').forEach(function(d){
-    d.addEventListener('click', function(){ exState.sel = +d.getAttribute('data-i'); exState.selMonth=null; paintLandmarks(); paintExDetail(); });
-  });
+  paintMonths(); paintExDetail();
 }
 
 function monthUrl(label, view){ return EXI.base + label + '/' + view + '.html'; }
@@ -470,70 +432,29 @@ function paintMonths(){
       }).join('')+'</div></div>';
   }).join('');
   el.querySelectorAll('.ex-mon').forEach(function(s){
-    s.addEventListener('click', function(){ exState.selMonth = s.getAttribute('data-m'); exState.sel=null; paintMonths(); paintExDetail(); });
+    s.addEventListener('click', function(){ exState.selMonth = s.getAttribute('data-m'); paintMonths(); paintExDetail(); });
   });
 }
 var exMonthSearch = document.getElementById('ex-month-search');
 if(exMonthSearch) exMonthSearch.addEventListener('input', function(){ exState.monthQ = this.value; paintMonths(); });
 
-function previewFor(month){
-  // Show any shipped reader-preview messages whose month matches (real seed text).
-  var t = (EX.threads||[]).filter(function(x){ return x.month===month; });
-  if(!t.length) return '';
-  return '<div class="ex-preview"><h5>Reader preview: sample messages</h5>'+
-    t.map(function(th){
-      return th.messages.map(function(m){
-        var body = esc(m.body).split('\n').map(function(ln){ return /^\s*&gt;/.test(ln)?'<span class="q">'+ln+'</span>':ln; }).join('\n');
-        return '<div class="ex-msg'+(m.priority?' pri':'')+'"><div class="ex-head"><b>'+esc(m.author_short||m.author)+'</b><span>'+esc(m.date)+'</span></div><pre class="ex-body">'+body+'</pre></div>';
-      }).join('');
-    }).join('')+'</div>';
-}
-
 function paintExDetail(){
   var pane = document.getElementById('ex-messages');
-  // landmark selected
-  if(exState.sel!=null && EXI.landmarks[exState.sel]){
-    var t = EXI.landmarks[exState.sel];
-    pane.innerHTML =
-      '<div class="ex-mbyline">'+(t.priority?'★ priority author · ':'')+esc(t.month)+'</div>'+
-      '<h3 class="ex-mt">'+esc(t.subject)+'</h3>'+
-      '<div class="ex-mbyline">'+esc(t.author)+'</div>'+
-      '<div class="ex-summary">'+esc(t.summary)+'</div>'+
-      '<div class="ex-launch">'+
-        '<a class="primary" href="'+monthUrl(t.month,'thread')+'" target="_blank" rel="noopener">Read this thread on the live archive ↗</a>'+
-        '<a href="'+monthUrl(t.month,'author')+'" target="_blank" rel="noopener">Browse '+esc(t.month)+' by author ↗</a>'+
-      '</div>'+
-      previewFor(t.month)+
-      '<div class="ex-hint" style="text-align:left;margin-top:10px">Full message text lives on the source archive at lists.extropy.org. Run <span style="color:var(--lime)">vault_scraper.py</span> to pull the complete thread (bodies, headers and all) into this archive for permanent offline reading.</div>';
-    return;
-  }
-  // month selected
   if(exState.selMonth){
-    var lm = (EXI.landmarks||[]).filter(function(x){ return x.month===exState.selMonth; });
     pane.innerHTML =
       '<div class="ex-mbyline">Extropy-Chat · monthly archive</div>'+
       '<h3 class="ex-mt">'+esc(exState.selMonth)+'</h3>'+
-      '<p style="color:var(--paper-dim);font-size:15.5px;margin-bottom:20px">The complete boards for this month, served from the source archive. Open any index view:</p>'+
+      '<p style="color:var(--paper-dim);font-size:15.5px;margin-bottom:20px">Month links go to the public archive at lists.extropy.org.</p>'+
       '<div class="ex-views">'+
         '<a href="'+monthUrl(exState.selMonth,'thread')+'" target="_blank" rel="noopener">Thread view ↗</a>'+
         '<a href="'+monthUrl(exState.selMonth,'subject')+'" target="_blank" rel="noopener">Subject ↗</a>'+
         '<a href="'+monthUrl(exState.selMonth,'author')+'" target="_blank" rel="noopener">Author ↗</a>'+
         '<a href="'+monthUrl(exState.selMonth,'date')+'" target="_blank" rel="noopener">Date ↗</a>'+
-      '</div>'+
-      (lm.length?'<div class="ex-preview"><h5>Landmark threads this month</h5>'+lm.map(function(t){
-        var gi = EXI.landmarks.indexOf(t);
-        return '<div class="ex-msg pri"><div class="ex-head"><b>'+esc(t.author)+'</b><span>'+esc(t.subject)+'</span></div><pre class="ex-body">'+esc(t.summary)+'</pre></div>';
-      }).join('')+'</div>':'')+
-      previewFor(exState.selMonth);
+      '</div>';
     return;
   }
-  // nothing selected
-  pane.innerHTML = '<div class="ex-hint">Pick a <b style="color:var(--paper)">landmark thread</b> to read the story and jump to the source, or open <b style="color:var(--paper)">All months</b> to browse the entire run of the boards, '+((EXI.months||[]).length)+' months from '+((EXI.months||[])[0]||{}).label+' to today.<br><br>Every link opens the real Extropy-Chat archive. Run <span style="color:var(--lime)">vault_scraper.py</span> to mirror it all offline.</div>';
+  pane.innerHTML = '<div class="ex-hint">Month links go to the public archive at lists.extropy.org.</div>';
 }
-
-document.getElementById('ex-pri').addEventListener('click', function(){
-  exState.filter = !exState.filter; this.classList.toggle('on', exState.filter); paintLandmarks();
-});
 
 // ── Crypto Wars exhibit ────────────────────────────────────
 var CW_EVENTS = [

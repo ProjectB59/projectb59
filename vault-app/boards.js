@@ -1,5 +1,5 @@
 // Project B59: BOARDS, mIRC-style reader for the vault's lists & discussions
-// Channels are built from real vault records + the Extropian thread mirror.
+// Channels are built from vault records.
 (function(){
 'use strict';
 var built = false;
@@ -13,7 +13,6 @@ function nickOf(author){
 
 function buildChannels(){
   var R = (window.B59 && window.B59.records) || [];
-  var EX = window.B59_EXTROPY || {threads:[]};
   function recMsgs(collId){
     return R.filter(function(r){ return r._colls && r._colls.indexOf(collId)>=0; }).map(function(r){
       return { nick:nickOf(r.author), time:(r.date||'').slice(0,10), text:r.title, sub:(r.excerpt||r.description||'').slice(0,180), rec:r.id };
@@ -21,29 +20,17 @@ function buildChannels(){
   }
   var chans = [
     { name:'#vault-lobby', topic:'Welcome to the B59 boards, type /help for commands', msgs:[
-      { nick:'bot_admin', time:'', text:'This is an archive replay, not a live connection: real mailing list posts and essays from the archive, restaged as channel logs.', sys:true },
+      { nick:'bot_admin', time:'', text:'This is an archive replay, not a live connection: records from the archive, restaged as channel logs.', sys:true },
       { nick:'bot_admin', time:'', text:'Timestamps are the original post dates, not the time you are reading this.', sys:true },
       { nick:'bot_admin', time:'', text:'Join a channel on the left. Click any message to open its record in the archive.', sys:true },
       { nick:'bot_admin', time:'', text:'Commands: /list  /join #channel  /whois nick  /topic  /clear  /help', sys:true }
     ]},
-    { name:'#extropy-chat', topic:'Extropy-Chat mirror: Hal Finney, Szabo, More, Yudkowsky', msgs:[] },
     { name:'#cypherpunks', topic:'Cypherpunks write code: lists, remailers, manifestos', msgs:recMsgs('lists') },
     { name:'#digital-cash', topic:'Chaum → ecash → b-money → bit gold', msgs:recMsgs('cash') },
     { name:'#smart-contracts', topic:'Szabo essays: trusted third parties are security holes', msgs:recMsgs('szabo') },
     { name:'#crypto-wars', topic:'Clipper, PGP, SSL challenge, Bernstein: the fight for strong crypto', msgs:recMsgs('wars') },
     { name:'#arcade', topic:'Off-topic: Atari, Intellivision, APh and the coin-op years', msgs:recMsgs('gaming') }
   ];
-  // Extropy threads → chat lines. One real post is one line, not one line per
-  // paragraph: a post is not a burst of separate messages from the same nick.
-  // The full body renders as a single block (see line()), clipped with an
-  // expand toggle when long.
-  var ex = chans[1];
-  (EX.threads||[]).forEach(function(t){
-    ex.msgs.push({ nick:'bot_admin', time:t.month, text:'thread: '+t.subject+' ('+t.message_count+' messages)', sys:true });
-    (t.messages||[]).forEach(function(m){
-      ex.msgs.push({ nick:nickOf(m.author), time:(m.date||'').replace(/^\w+,\s*/,'').slice(0,11), text:(m.body||'').trim(), post:true });
-    });
-  });
   return chans;
 }
 
@@ -119,10 +106,10 @@ function switchTo(i){ cur = i; paintChans(); paintNicks(); paintLog(); }
 function sysMsg(t){ chans[cur].msgs.push({nick:'bot_admin', time:'', text:t, sys:true}); paintLog(); }
 function whois(n){
   var bios = {
-    hal_finney:'Hal Finney: PGP 2.0 core dev, RPOW inventor, first Bitcoin transaction recipient. 847 archived messages.',
-    nick_szabo:'Nick Szabo: smart contracts, bit gold, trusted third parties are security holes. 312 archived messages.',
+    hal_finney:'Hal Finney: PGP 2.0 core dev, RPOW inventor, first Bitcoin transaction recipient.',
+    nick_szabo:'Nick Szabo: smart contracts, bit gold, trusted third parties are security holes.',
     max_more:'Max More: Extropy Institute founder; the philosophy layer of the frontier.',
-    eliezer_yudkowsky:'Eliezer Yudkowsky: early AI safety; prolific Extropy-list presence. 1,204 archived messages.',
+    eliezer_yudkowsky:'Eliezer Yudkowsky: early AI safety; prolific Extropy-list presence.',
     bot_admin:'bot_admin: the archive daemon. It never sleeps, it only archives.'
   };
   sysMsg(bios[n] || (n+': archived correspondent. Records under this name are in the archive; try searching it.'));
