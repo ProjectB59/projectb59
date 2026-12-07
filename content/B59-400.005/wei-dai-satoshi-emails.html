@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en-us">
-<head><base href="https://gwern.net/doc/bitcoin/2008-nakamoto">
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src 'self'; connect-src 'self' wss://node.nodeb59.com; object-src 'none'">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -738,13 +738,13 @@ div.admonition.error a[data-link-icon-type='svg'] .link-icon-hook::after {
     arrow icons.
  */
 table th.tablesorter-header {
-    background-image: url('/static/img/tablesorter/tablesorter-bg-dark.gif');
+    background-image: url("tablesorter-bg-dark.gif");
 }
 table th.tablesorter-headerAsc {
-    background-image: url('/static/img/tablesorter/tablesorter-asc-dark.gif');
+    background-image: url("tablesorter-asc-dark.gif");
 }
 table th.tablesorter-headerDesc {
-    background-image: url('/static/img/tablesorter/tablesorter-desc-dark.gif');
+    background-image: url("tablesorter-desc-dark.gif");
 }
 
 /*  Images that are marked as '.invert' by the server are inverted,
@@ -855,15 +855,15 @@ div#masked-links-key-toggle-info-alert img {
 }
 
 </style>
-<link rel="stylesheet" href="/static/css/head.css?v=1796428600">
-<script src="/static/js/head.js?v=1796428600"></script>
-<link rel="preload" href="/static/img/icon/icons.svg?v=1785906347" as="image">
+<link rel="stylesheet" href="original-files/head.css">
+
+<link rel="preload" href="original-files/icons.svg" as="image">
 
   <!-- INLINED-HEAD-END -->
 
   
   <!-- Hint at necessary third-party domains -->
-  <link rel="preconnect" href="https://www.googletagmanager.com">
+  
 
   <meta name="title" content="Wei Dai/Satoshi Nakamoto 2009 Bitcoin emails">
   <meta name="citation_title" content="Wei Dai/Satoshi Nakamoto 2009 Bitcoin emails">
@@ -913,17 +913,17 @@ div#masked-links-key-toggle-info-alert img {
   <title>“Wei Dai/Satoshi Nakamoto 2009 Bitcoin emails”, by Satoshi Nakamoto, Wei Dai · Gwern.net</title>
   
 
-  <link id="favicon" rel="icon" type="image/png" href="/static/img/logo/logo-favicon-small.png">
-  <link id="favicon-dark" rel="icon" type="image/png" href="/static/img/logo/logo-favicon-small-dark.png" media="all and (prefers-color-scheme: dark)">
-  <link id="favicon-apple-touch" rel="apple-touch-icon" type="image/png" href="/static/img/logo/logo-favicon-appletouch.png">
-  <link id="favicon-apple-touch-dark" rel="apple-touch-icon" type="image/png" href="/static/img/logo/logo-favicon-appletouch-dark.png" media="all and (prefers-color-scheme: dark)">
+  <link id="favicon" rel="icon" type="image/png" href="original-files/logo-favicon-small.png">
+  <link id="favicon-dark" rel="icon" type="image/png" href="original-files/logo-favicon-small-dark.png" media="all and (prefers-color-scheme: dark)">
+  <link id="favicon-apple-touch" rel="apple-touch-icon" type="image/png" href="original-files/logo-favicon-appletouch.png">
+  <link id="favicon-apple-touch-dark" rel="apple-touch-icon" type="image/png" href="original-files/logo-favicon-appletouch-dark.png" media="all and (prefers-color-scheme: dark)">
 </head>
 
 <body class="page-doc-bitcoin-2008-nakamoto dropcaps-kanzlei">
   <!-- SSI: Inlined asset links -->
   <!-- INLINED-ASSET-LINKS-BEGIN-->
-  <link rel="stylesheet" href="/static/css/style.css?v=1791430795">
-<script src="/static/js/script.js?v=1796176751" defer></script>
+  <link rel="stylesheet" href="original-files/55a31a86-style.css">
+
 
   <!-- INLINED-ASSET-LINKS-END -->
 
@@ -951,14 +951,14 @@ div#masked-links-key-toggle-info-alert img {
     <!-- SSI: Navbar -->
     <!-- NAVBAR-BEGIN-->
         <nav id="navbar">
-      <a class="logo" rel="home me contents" href="/index" accesskey="\" title="Homepage: categorized list of articles index"><svg class="logo-image" viewbox="0 0 64 75">
+      <a class="logo" rel="home me contents" href="https://gwern.net/index" accesskey="\" title="Homepage: categorized list of articles index"><svg class="logo-image" viewbox="0 0 64 75">
       <use href="/static/img/logo/logo-smooth.svg#logo"></use></svg></a>
       <div class="navbar-links">
-        <a class="site link-page link-annotated" href="/about" title="Site ideals, source, content, traffic, examples, license" rel="author">Site</a>
-        <a class="me link-page link-annotated" href="/me" title="Who am I online, what have I done, what am I like? Contact information; sites I use; things I've worked on" rel="author">Me</a>
-        <a class="new link-page link-annotated" href="/changelog" title="Changelog of what’s new or updated">New</a>
-        <a class="blog link-page" href="/blog/index" title="Shortform Gwern writings">Blog</a>
-        <a class="links link-page" href="/doc/newest/index" title="Most recent link annotations">Links</a>
+        <a class="site link-page link-annotated" href="https://gwern.net/about" title="Site ideals, source, content, traffic, examples, license" rel="author">Site</a>
+        <a class="me link-page link-annotated" href="https://gwern.net/me" title="Who am I online, what have I done, what am I like? Contact information; sites I use; things I've worked on" rel="author">Me</a>
+        <a class="new link-page link-annotated" href="https://gwern.net/changelog" title="Changelog of what’s new or updated">New</a>
+        <a class="blog link-page" href="https://gwern.net/blog/index" title="Shortform Gwern writings">Blog</a>
+        <a class="links link-page" href="https://gwern.net/doc/newest/index" title="Most recent link annotations">Links</a>
         <a class="patreon" href="https://www.patreon.com/cw/gwern" title="Link to Patreon donation profile to support my writing" rel="me">Patreon</a>
         <a class="mail" href="https://gwern.substack.com/" title="Monthly mailing list: newsletter signup form" rel="me">Substack</a>
       </div>
@@ -975,15 +975,15 @@ div#masked-links-key-toggle-info-alert img {
       
       <div class="markdownBody" id="page-metadata">
          <div class="link-tags">
-<p><a href="/doc/bitcoin/index" class="link-tag link-page link-annotated icon-not" rel="tag" title="Link to bitcoin tag index">Bitcoin</a></p>
+<p><a href="https://gwern.net/doc/bitcoin/index" class="link-tag link-page link-annotated icon-not" rel="tag" title="Link to bitcoin tag index">Bitcoin</a></p>
 </div> 
         <div class="page-description"><p>Emails in 2009 between Wei Dai and Satoshi Nakamoto discussing Bitcoin draft proposal and B-money.</p></div>
         <div class="page-metadata-fields">
             <span class="page-author" title="Author of this page.">by: <em><a href="https://en.wikipedia.org/wiki/Satoshi_Nakamoto" class="link-annotated-partial link-live" data-link-icon="wikipedia" data-link-icon-type="svg" data-url-iframe="https://en.m.wikipedia.org/wiki/Satoshi_Nakamoto#bodyContent" title="Satoshi Nakamoto">Satoshi Nakamoto</a>, <a href="https://en.wikipedia.org/wiki/Wei_Dai" class="link-live" data-link-icon="wikipedia" data-link-icon-type="svg" data-url-iframe="https://en.m.wikipedia.org/wiki/Wei_Dai#bodyContent" title="Wei Dai">Wei Dai</a></em></span>
             <span class="page-date-range">2014-03-17–2017-09-14</span>
             <span class="page-status" title="Writing status of current page: ranges &#39;abandoned&#39;/&#39;notes&#39;/&#39;draft&#39;/&#39;in progress&#39;/&#39;finished&#39;"><em><span class="completion-status" data-progress-percentage="100">finished</span></em></span>
-            <span class="page-confidence"><a href="/about#confidence-tags" title="Explanation of &#39;confidence&#39; metadata: probability of overall being meaningfully correct, expressed as Kesselman Estimative Words (ranging 0–100%: &#39;certain&#39;/&#39;highly likely&#39;/&#39;likely&#39;/&#39;possible&#39;/&#39;unlikely&#39;/&#39;highly unlikely&#39;/&#39;remote&#39;/&#39;impossible&#39;)">certainty</a>: <em><span class="completion-status" data-progress-percentage="100">log</span></em></span>
-            <span class="page-importance"><a href="/about#importance-tags" title="Explanation of &#39;importance&#39; metadata: rating 1–10 about how much a topic matters to the world (‘N/A’ = unknown or unrateable).">importance</a>: <em>5</em></span>
+            <span class="page-confidence"><a href="https://gwern.net/about#confidence-tags" title="Explanation of &#39;confidence&#39; metadata: probability of overall being meaningfully correct, expressed as Kesselman Estimative Words (ranging 0–100%: &#39;certain&#39;/&#39;highly likely&#39;/&#39;likely&#39;/&#39;possible&#39;/&#39;unlikely&#39;/&#39;highly unlikely&#39;/&#39;remote&#39;/&#39;impossible&#39;)">certainty</a>: <em><span class="completion-status" data-progress-percentage="100">log</span></em></span>
+            <span class="page-importance"><a href="https://gwern.net/about#importance-tags" title="Explanation of &#39;importance&#39; metadata: rating 1–10 about how much a topic matters to the world (‘N/A’ = unknown or unrateable).">importance</a>: <em>5</em></span>
             <span class="page-backlinks"><a class="backlinks" href="#backlinks" title="Reverse citations/backlinks for this page (the list of other pages which link to this page)." data-link-icon="arrows-pointing-inwards-to-dot" data-link-icon-type="svg">backlinks</a></span>
             <span class="page-similars"><a class="similars" data-link-icon="≈" data-link-icon-type="text" href="#similars" title="Similar links for this link (by text embedding).">similar</a></span>
             <span class="page-link-bibliography"><a class="link-bibliography" href="#link-bibliography" data-link-icon="bibliography" data-link-icon-type="svg" title="Bibliography of links cited in this page (forward citations).">bibliography</a></span>
@@ -1002,8 +1002,8 @@ div#masked-links-key-toggle-info-alert img {
 <li><a href="#external-links" id="toc-external-links">External Links</a></li>
 </ul></div> <div id="markdownBody" class="markdownBody"><div class="abstract">
 <blockquote>
-<p>Below are 3 emails <span class="date-range" title="The date range 2008–2009 lasted 1 year, ending 17 years ago.">2008–2009<sub><span title="2009 was 17 years ago.">17ya</span></sub></span> between cryptographers <a href="/doc/www/www.weidai.com/606f30c5107c1410142b31bc2e758aaadc5f31b8.html" id="_x_jWfkeN" class="link-live link-annotated-partial" data-url-archive="/doc/www/www.weidai.com/606f30c5107c1410142b31bc2e758aaadc5f31b8.html" data-url-original="http://www.weidai.com/" title="Wei Dai&#39;s Home Page">Wei Dai</a> &amp; <a href="https://en.wikipedia.org/wiki/Satoshi_Nakamoto" id="_eYWEZXM9" class="link-annotated-partial link-live" data-link-icon="wikipedia" data-link-icon-type="svg" data-url-iframe="https://en.m.wikipedia.org/wiki/Satoshi_Nakamoto#bodyContent" title="Satoshi Nakamoto">Satoshi Nakamoto</a>; they were quoted in the <em>Sunday Times</em>’s 2014-03-02 article <a href="/doc/bitcoin/2014-smithset.pdf" id="_hfVbLFrC" class="link-annotated-partial" data-link-icon="pdf" data-link-icon-type="svg" data-link-icon-color="#f40f02">“Desperately seeking Satoshi; From nowhere, bitcoin is now worth billions. Where did it come from? Andrew Smithset off to find Satoshi Nakamoto, the mysterious genius behind the hit e-currency”</a>.</p>
-<p>The then-unknown Satoshi Nakamoto contacted Wei Dai, one of the few cryptographers to even dabble in e-currency speculation at the time, for citation details for his draft <a href="/doc/bitcoin/2009-nakamoto.pdf" id="nakamoto-2009" class="link-annotated" data-link-icon="pdf" data-link-icon-type="svg" data-link-icon-color="#f40f02" title="&#39;Bitcoin: A Peer-to-Peer Electronic Cash System&#39;, Nakamoto 2009">Bitcoin white paper</a>, and to advertise his ideas. Wei Dai was not particularly interested but told Nakamoto about Nick Szabo’s uncited <a href="/doc/www/unenumerated.blogspot.com/70779b1eb030ec3cf2c064fe6b3d63aa31e001e5.html" id="szabo-2005" class="link-live link-annotated-partial" data-link-icon="NS" data-link-icon-type="text,sans" data-url-archive="/doc/www/unenumerated.blogspot.com/70779b1eb030ec3cf2c064fe6b3d63aa31e001e5.html" data-url-original="http://unenumerated.blogspot.com/2005/12/bit-gold.html" title="&#39;Bit gold&#39;, Szabo 2005">Bit Gold</a>; in retrospect, Wei Dai interprets this as evidence that Satoshi is not Nick Szabo.</p>
+<p>Below are 3 emails <span class="date-range" title="The date range 2008–2009 lasted 1 year, ending 17 years ago.">2008–2009<sub><span title="2009 was 17 years ago.">17ya</span></sub></span> between cryptographers <a href="https://gwern.net/doc/www/www.weidai.com/606f30c5107c1410142b31bc2e758aaadc5f31b8.html" id="_x_jWfkeN" class="link-live link-annotated-partial" data-url-archive="/doc/www/www.weidai.com/606f30c5107c1410142b31bc2e758aaadc5f31b8.html" data-url-original="http://www.weidai.com/" title="Wei Dai&#39;s Home Page">Wei Dai</a> &amp; <a href="https://en.wikipedia.org/wiki/Satoshi_Nakamoto" id="_eYWEZXM9" class="link-annotated-partial link-live" data-link-icon="wikipedia" data-link-icon-type="svg" data-url-iframe="https://en.m.wikipedia.org/wiki/Satoshi_Nakamoto#bodyContent" title="Satoshi Nakamoto">Satoshi Nakamoto</a>; they were quoted in the <em>Sunday Times</em>’s 2014-03-02 article <a href="https://gwern.net/doc/bitcoin/2014-smithset.pdf" id="_hfVbLFrC" class="link-annotated-partial" data-link-icon="pdf" data-link-icon-type="svg" data-link-icon-color="#f40f02">“Desperately seeking Satoshi; From nowhere, bitcoin is now worth billions. Where did it come from? Andrew Smithset off to find Satoshi Nakamoto, the mysterious genius behind the hit e-currency”</a>.</p>
+<p>The then-unknown Satoshi Nakamoto contacted Wei Dai, one of the few cryptographers to even dabble in e-currency speculation at the time, for citation details for his draft <a href="https://gwern.net/doc/bitcoin/2009-nakamoto.pdf" id="nakamoto-2009" class="link-annotated" data-link-icon="pdf" data-link-icon-type="svg" data-link-icon-color="#f40f02" title="&#39;Bitcoin: A Peer-to-Peer Electronic Cash System&#39;, Nakamoto 2009">Bitcoin white paper</a>, and to advertise his ideas. Wei Dai was not particularly interested but told Nakamoto about Nick Szabo’s uncited <a href="https://gwern.net/doc/www/unenumerated.blogspot.com/70779b1eb030ec3cf2c064fe6b3d63aa31e001e5.html" id="szabo-2005" class="link-live link-annotated-partial" data-link-icon="NS" data-link-icon-type="text,sans" data-url-archive="/doc/www/unenumerated.blogspot.com/70779b1eb030ec3cf2c064fe6b3d63aa31e001e5.html" data-url-original="http://unenumerated.blogspot.com/2005/12/bit-gold.html" title="&#39;Bit gold&#39;, Szabo 2005">Bit Gold</a>; in retrospect, Wei Dai interprets this as evidence that Satoshi is not Nick Szabo.</p>
 </blockquote>
 </div>
 <p>The <em>Sunday Times</em> article quotes Wei Dai:</p>
@@ -1062,10 +1062,10 @@ what happened while they were gone.
 Satoshi</code></pre>
 <p>The title does not mention Bitcoin, and the abstract is not identical to the final one, which is slightly better written (eg. no “broadcasted” typo); a word-level diff of the abstracts using <code>Mergeley.com</code>:</p>
 <figure>
-<p><img alt="Old/new differences in abstract" class="invert image-annotated-partial" data-aspect-ratio="304 / 137" decoding="async" height="631" id="_IdD4ae3T" loading="lazy" src="https://projectb59.com/content/B59-400.005/original-files/2008-nakamoto-abstract-wdiff.png" width="1400" /></p>
+<p><img alt="Old/new differences in abstract" class="invert image-annotated-partial" data-aspect-ratio="304 / 137" decoding="async" height="631" id="_IdD4ae3T" loading="lazy" src="original-files/2008-nakamoto-abstract-wdiff.png" width="1400" /></p>
 <figcaption><p>Old/new differences in abstract</p></figcaption>
 </figure>
-<p>The bit about <a href="https://en.wikipedia.org/wiki/Adam_Back" id="_TetvJR5E" class="link-live" data-link-icon="wikipedia" data-link-icon-type="svg" data-url-iframe="https://en.m.wikipedia.org/wiki/Adam_Back#bodyContent" title="Adam Back">Adam Back</a> has been mentioned before; on <a href="/doc/www/bitcointalk.org/04fae2d16e18c40dafc07e98795313c10e6865ae.html#msg1873483" id="_dXZUDPLc" class="prefetch-not link-live" data-link-icon="bitcoin" data-link-icon-type="svg" data-link-icon-color="#ef8e19" data-url-archive="/doc/www/bitcointalk.org/04fae2d16e18c40dafc07e98795313c10e6865ae.html#msg1873483" data-url-original="https://bitcointalk.org/index.php?topic=15672.msg1873483#msg1873483" title="Introduce yourself ☺">2013-04-18</a>, Adam Back posted to the BitcoinTalk forums a self-introduction mentioning that</p>
+<p>The bit about <a href="https://en.wikipedia.org/wiki/Adam_Back" id="_TetvJR5E" class="link-live" data-link-icon="wikipedia" data-link-icon-type="svg" data-url-iframe="https://en.m.wikipedia.org/wiki/Adam_Back#bodyContent" title="Adam Back">Adam Back</a> has been mentioned before; on <a href="https://gwern.net/doc/www/bitcointalk.org/04fae2d16e18c40dafc07e98795313c10e6865ae.html#msg1873483" id="_dXZUDPLc" class="prefetch-not link-live" data-link-icon="bitcoin" data-link-icon-type="svg" data-link-icon-color="#ef8e19" data-url-archive="/doc/www/bitcointalk.org/04fae2d16e18c40dafc07e98795313c10e6865ae.html#msg1873483" data-url-original="https://bitcointalk.org/index.php?topic=15672.msg1873483#msg1873483" title="Introduce yourself ☺">2013-04-18</a>, Adam Back posted to the BitcoinTalk forums a self-introduction mentioning that</p>
 <blockquote>
 <p>…So anyway I know a few things about ecash, privacy tech, crypto, distributed systems (my comp sci PhD is in distributed systems) and I guess I was one of the moderately early people to read about and try to comprehend the p2p crypto cleverness that is bitcoin.  In fact I believe it was me who got Wei Dai’s b-money reference added to Satoshi’s bitcoin paper when he emailed me about hashcash back in <span class="date-range">2008<sub><span title="2008 was 18 years ago.">18ya</span></sub></span>.  If like Hal Finney I’d actually tried to run the miner back then, I may too be sitting on some genesis/bootstrap era coins.  Alas I own not a single bitcoin which is kind of ironic as the actual bitcoin mining is basically my hashcash invention…</p>
 </blockquote>
@@ -1077,10 +1077,10 @@ Satoshi</code></pre>
 <li><p>Google searches for queries like “ecash-pdf” and variants (sometimes adding in “Satoshi Nakamoto” since he was using that nick at the time even if he had not settled on “Bitcoin” as a name) have turned up no mirrors or people discussing that version of the whitepaper who might have copies</p></li>
 <li><p>a more targeted search on BitcoinTalk did not turn up any copies</p></li>
 <li><p>the whitepaper was never checked into the original Subversion repository set up after the alpha code was released, so no revision history there either</p></li>
-<li><p>I asked them and learned that early correspondents Wei Dai, Adam Back, and Gregory Maxwell do not have copies. (I also asked Hal Finney but did not expect a reply <a href="/doc/www/www.forbes.com/06609981738f5063ffa004660d16bcf016e04a57.html" id="_IKoxWr4g" class="link-live link-annotated-partial" data-link-icon="F" data-link-icon-type="text" data-link-icon-color="#dc0000" data-url-archive="/doc/www/www.forbes.com/06609981738f5063ffa004660d16bcf016e04a57.html" data-url-original="https://www.forbes.com/sites/andygreenberg/2014/03/25/satoshi-nakamotos-neighbor-the-bitcoin-ghostwriter-who-wasnt/" title="Nakamoto&#39;s Neighbor: My Hunt For Bitcoin&#39;s Creator Led To A Paralyzed Crypto Genius">given his condition</a> &amp; did not receive one before he passed away 2014-08-28.)</p></li>
+<li><p>I asked them and learned that early correspondents Wei Dai, Adam Back, and Gregory Maxwell do not have copies. (I also asked Hal Finney but did not expect a reply <a href="https://gwern.net/doc/www/www.forbes.com/06609981738f5063ffa004660d16bcf016e04a57.html" id="_IKoxWr4g" class="link-live link-annotated-partial" data-link-icon="F" data-link-icon-type="text" data-link-icon-color="#dc0000" data-url-archive="/doc/www/www.forbes.com/06609981738f5063ffa004660d16bcf016e04a57.html" data-url-original="https://www.forbes.com/sites/andygreenberg/2014/03/25/satoshi-nakamotos-neighbor-the-bitcoin-ghostwriter-who-wasnt/" title="Nakamoto&#39;s Neighbor: My Hunt For Bitcoin&#39;s Creator Led To A Paralyzed Crypto Genius">given his condition</a> &amp; did not receive one before he passed away 2014-08-28.)</p></li>
 </ul>
 <p>If anyone has a copy of it or a tip as to where it might be or who might have it stashed away, please contact me. It would likely shed some further insight on the development of Bitcoin and how Satoshi had his key insight of proof-of-work.</p>
-<p><a href="/doc/www/www.metzdowd.com/7bcced69d7f11721986baf8850df2dc8cb1977b6.html" id="_t-I38EAE" class="link-live link-annotated-partial" data-url-archive="/doc/www/www.metzdowd.com/7bcced69d7f11721986baf8850df2dc8cb1977b6.html" data-url-original="https://www.metzdowd.com/pipermail/cryptography/2015-January/024433.html" title="2008 revision of Bitcoin whitepaper">A request</a> on the original “cryptography” mailing list yielded <a href="/doc/www/www.metzdowd.com/dd1602b24283efbd6659e9a690618af26df8f2f2.html" id="_iAZS6B7Y" class="link-live link-annotated-partial" data-url-archive="/doc/www/www.metzdowd.com/dd1602b24283efbd6659e9a690618af26df8f2f2.html" data-url-original="https://www.metzdowd.com/pipermail/cryptography/2015-January/024453.html" title="[Cryptography] 2008 revision of Bitcoin whitepaper">a SHA-256 hash</a> of a draft paper earlier than the current <code>bitcoin.org</code>-hosted version, which then turned up a matching <code>bitcoin.pdf</code> (<a href="/doc/bitcoin/2008-10-03-nakamoto-bitcoindraft.pdf" id="_PjgeRzGI" class="link-annotated-partial" data-link-icon="pdf" data-link-icon-type="svg" data-link-icon-color="#f40f02">rehosted locally</a>). This one has a few noticeable differences: the Vistomail email address, the final title, a few word changes (“digital signatures <em>provide</em> part” rather than “<em>offer</em>”) etc.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>.</p>
+<p><a href="https://gwern.net/doc/www/www.metzdowd.com/7bcced69d7f11721986baf8850df2dc8cb1977b6.html" id="_t-I38EAE" class="link-live link-annotated-partial" data-url-archive="/doc/www/www.metzdowd.com/7bcced69d7f11721986baf8850df2dc8cb1977b6.html" data-url-original="https://www.metzdowd.com/pipermail/cryptography/2015-January/024433.html" title="2008 revision of Bitcoin whitepaper">A request</a> on the original “cryptography” mailing list yielded <a href="https://gwern.net/doc/www/www.metzdowd.com/dd1602b24283efbd6659e9a690618af26df8f2f2.html" id="_iAZS6B7Y" class="link-live link-annotated-partial" data-url-archive="/doc/www/www.metzdowd.com/dd1602b24283efbd6659e9a690618af26df8f2f2.html" data-url-original="https://www.metzdowd.com/pipermail/cryptography/2015-January/024453.html" title="[Cryptography] 2008 revision of Bitcoin whitepaper">a SHA-256 hash</a> of a draft paper earlier than the current <code>bitcoin.org</code>-hosted version, which then turned up a matching <code>bitcoin.pdf</code> (<a href="https://gwern.net/doc/bitcoin/2008-10-03-nakamoto-bitcoindraft.pdf" id="_PjgeRzGI" class="link-annotated-partial" data-link-icon="pdf" data-link-icon-type="svg" data-link-icon-color="#f40f02">rehosted locally</a>). This one has a few noticeable differences: the Vistomail email address, the final title, a few word changes (“digital signatures <em>provide</em> part” rather than “<em>offer</em>”) etc.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>.</p>
 <p><!-- } --></p>
 <p>Is this the earliest draft of the paper, the one Satoshi sent to Wei Dai? No:</p>
 <ul>
@@ -1094,7 +1094,7 @@ Satoshi</code></pre>
 <blockquote>
 <p>Did you know? A day before the <code>http://bitcoin.org</code> domain was first registered, someone purchased <code>http://netcoin.org</code> using the same registrar. Looks like Satoshi was contemplating between the two names and later dropped <code>http://netcoin.org</code></p>
 <p>According to Wayback Machine no content was ever present on the <code>http://netcoin.org</code> domain except for only after it was repurchased by another person later on.</p>
-<p>I’ve discovered this by looking at all domains purchased around the same time by AnonymousSpeech. It’s truly amazing that you can still reveal new information on such a researched subject. Paid subscription for <a href="/doc/www/www.domaintools.com/46559a2448be3fbe401a24008dd436b0086dd415.html" id="_uEKuBPiK" class="link-live link-annotated-partial" data-url-archive="/doc/www/www.domaintools.com/46559a2448be3fbe401a24008dd436b0086dd415.html" data-url-original="https://www.domaintools.com/" title="Threat Intelligence &amp;amp; Domain Security Platform">domaintools’s</a> research features which includes every historical record for this domain.</p>
+<p>I’ve discovered this by looking at all domains purchased around the same time by AnonymousSpeech. It’s truly amazing that you can still reveal new information on such a researched subject. Paid subscription for <a href="https://gwern.net/doc/www/www.domaintools.com/46559a2448be3fbe401a24008dd436b0086dd415.html" id="_uEKuBPiK" class="link-live link-annotated-partial" data-url-archive="/doc/www/www.domaintools.com/46559a2448be3fbe401a24008dd436b0086dd415.html" data-url-original="https://www.domaintools.com/" title="Threat Intelligence &amp;amp; Domain Security Platform">domaintools’s</a> research features which includes every historical record for this domain.</p>
 </blockquote>
 <ul>
 <li><p>Satoshi says also that the title is “Electronic Cash Without a Trusted Third Party”, but in this October <span class="date-range">2008<sub><span title="2008 was 18 years ago.">18ya</span></sub></span> version, the title has already changed to “Bitcoin: A Peer-to-Peer Electronic Cash System”</p></li>
@@ -1153,15 +1153,15 @@ Satoshi</code></pre>
 <h1><a href="#see-also" title="Link to section: § &#39;See Also&#39;">See Also</a></h1>
 <div class="columns">
 <ul>
-<li><p><a href="/doc/bitcoin/2011-davis" id="davis-2013" class="prefetch-not link-annotated link-page" title="&#39;The Crypto-Currency: Bitcoin and its mysterious inventor&#39;, Davis 2013">“The Crypto-Currency: Bitcoin and its mysterious inventor”</a> (<em>New Yorker</em> <span class="date-range">2011<sub><span title="2011 was 15 years ago.">15ya</span></sub></span>)</p></li>
-<li><p><a href="/bitcoin-is-worse-is-better" id="gwern-bitcoin-is-worse-is-better" class="prefetch-not link-annotated link-page backlink-not" title="&#39;Bitcoin Is Worse Is Better&#39;, Gwern 2011">Bitcoin is Worse is Better</a></p></li>
+<li><p><a href="https://gwern.net/doc/bitcoin/2011-davis" id="davis-2013" class="prefetch-not link-annotated link-page" title="&#39;The Crypto-Currency: Bitcoin and its mysterious inventor&#39;, Davis 2013">“The Crypto-Currency: Bitcoin and its mysterious inventor”</a> (<em>New Yorker</em> <span class="date-range">2011<sub><span title="2011 was 15 years ago.">15ya</span></sub></span>)</p></li>
+<li><p><a href="https://gwern.net/bitcoin-is-worse-is-better" id="gwern-bitcoin-is-worse-is-better" class="prefetch-not link-annotated link-page backlink-not" title="&#39;Bitcoin Is Worse Is Better&#39;, Gwern 2011">Bitcoin is Worse is Better</a></p></li>
 </ul>
 </div>
 </section>
 <section id="external-links" class="level1">
 <h1><a href="#external-links" title="Link to section: § &#39;External Links&#39;">External Links</a></h1>
 <ul>
-<li><p><a href="/doc/www/news.ycombinator.com/6d13194c75526dcfef8ef036400148ebd88af737.html" id="_etbE4pEp" class="link-live link-annotated-partial" data-link-icon="hacker-news" data-link-icon-type="svg" data-link-icon-color="#f26522" data-url-archive="/doc/www/news.ycombinator.com/6d13194c75526dcfef8ef036400148ebd88af737.html" data-url-original="https://news.ycombinator.com/item?id=7521462">HN discussion</a></p></li>
+<li><p><a href="https://gwern.net/doc/www/news.ycombinator.com/6d13194c75526dcfef8ef036400148ebd88af737.html" id="_etbE4pEp" class="link-live link-annotated-partial" data-link-icon="hacker-news" data-link-icon-type="svg" data-link-icon-color="#f26522" data-url-archive="/doc/www/news.ycombinator.com/6d13194c75526dcfef8ef036400148ebd88af737.html" data-url-original="https://news.ycombinator.com/item?id=7521462">HN discussion</a></p></li>
 </ul>
 </section>
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
@@ -1278,15 +1278,15 @@ Satoshi</code></pre>
       </noscript>
       <section id="backlinks-section" class="level1">
         <h1><a href="#backlinks-section" title="Link to section: § &#39;Backlinks&#39;">Backlinks</a></h1>
-        <a id="backlinks" href="/metadata/annotation/backlink/%252Fdoc%252Fbitcoin%252F2008-nakamoto.html" title="Reverse citations/backlinks for this page (the list of other pages which link to this page)." class="backlinks include-strict collapsible" data-link-icon="arrows-pointing-inwards-to-dot" data-link-icon-type="svg">[Backlinks (what links here)]</a>
+        <a id="backlinks" href="https://gwern.net/metadata/annotation/backlink/%252Fdoc%252Fbitcoin%252F2008-nakamoto.html" title="Reverse citations/backlinks for this page (the list of other pages which link to this page)." class="backlinks include-strict collapsible" data-link-icon="arrows-pointing-inwards-to-dot" data-link-icon-type="svg">[Backlinks (what links here)]</a>
       </section>
       <section id="similars-section" class="level1">
         <h1><a href="#similars-section" title="Link to section: § &#39;Similar Links&#39;">Similar Links</a></h1>
-        <a id="similars" href="/metadata/annotation/similar/%252Fdoc%252Fbitcoin%252F2008-nakamoto.html" title="Similar links for this link (by text embedding). Lazily-transcluded version at footer of page for easier scrolling." class="similars include-strict collapsible" data-link-icon="≈" data-link-icon-type="text">[Similar links by topic]</a>
+        <a id="similars" href="https://gwern.net/metadata/annotation/similar/%252Fdoc%252Fbitcoin%252F2008-nakamoto.html" title="Similar links for this link (by text embedding). Lazily-transcluded version at footer of page for easier scrolling." class="similars include-strict collapsible" data-link-icon="≈" data-link-icon-type="text">[Similar links by topic]</a>
         </section>
       <section id="link-bibliography-section" class="level1 collapse">
         <h1 class="collapse"><a href="#link-bibliography-section" title="Link to section: § &#39;Bibliography&#39;">Bibliography</a></h1> <!-- NOTE: In theory, '.collapse' on a '<h1>' is redundant with the '<section>'; but added to parallel Pandoc-generated headers which set all attributes/classes on both. -->
-        <a id="link-bibliography" href="/metadata/annotation/link-bibliography/%252Fdoc%252Fbitcoin%252F2008-nakamoto.html" title="Bibliography of links cited in this page (forward citations). Lazily-transcluded version at footer of page for easier scrolling." class="include-even-when-collapsed link-bibliography" data-link-icon="bibliography" data-link-icon-type="svg">[Bibliography of links/references used in page]</a>
+        <a id="link-bibliography" href="https://gwern.net/metadata/annotation/link-bibliography/%252Fdoc%252Fbitcoin%252F2008-nakamoto.html" title="Bibliography of links cited in this page (forward citations). Lazily-transcluded version at footer of page for easier scrolling." class="include-even-when-collapsed link-bibliography" data-link-icon="bibliography" data-link-icon-type="svg">[Bibliography of links/references used in page]</a>
           </section>
       
       </div> <!-- NOTE: unmatched, because it closes the opening div from the hakyll.hs $body$ Pandoc template -->
@@ -1307,28 +1307,23 @@ Satoshi</code></pre>
         <a href="https://docs.google.com/forms/d/e/1FAIpQLSd7uqL7B_l1HFIfXc8D_nZyumaOv58msK7jhl4XzQjWODWKdA/viewform" rel="nofollow" title="Google Docs web form for submitting anonymized feedback to Gwern Branwen">[&hairsp;Send Anonymous Feedback&hairsp;]</a>
       </p>
       <div id="x-of-the-day" class="dark-mode-invert">
-        <p><a id="qotd" class="include include-spinner-not" href="/metadata/today-quote.html">[Quote Of The Day]</a></p>
-        <p><a id="sotd" class="include include-spinner-not" href="/metadata/today-site.html">[Site Of The Day]</a></p>
-        <p><a id="atod" class="include include-spinner-not" href="/metadata/today-annotation.html">[Annotation Of The Day]</a></p>
+        <p><a id="qotd" class="include include-spinner-not" href="https://gwern.net/metadata/today-quote.html">[Quote Of The Day]</a></p>
+        <p><a id="sotd" class="include include-spinner-not" href="https://gwern.net/metadata/today-site.html">[Site Of The Day]</a></p>
+        <p><a id="atod" class="include include-spinner-not" href="https://gwern.net/metadata/today-annotation.html">[Annotation Of The Day]</a></p>
       </div>
-      <p><a id="psa-adblock" class="include adsense include-spinner-not" href="/metadata/psa-adblock.html">[adblock public service announcement]</a></p>
+      <p><a id="psa-adblock" class="include adsense include-spinner-not" href="https://gwern.net/metadata/psa-adblock.html">[adblock public service announcement]</a></p>
     </div>
 
     <!-- FOOTER-END -->
     
     <div id="footer-decoration-container"> <!-- Mandatory element for layout -->
-      <a rel="home me contents" title="Gwern.net homepage" class="footer-logo dark-mode-invert" href="/index">​</a>
+      <a rel="home me contents" title="Gwern.net homepage" class="footer-logo dark-mode-invert" href="https://gwern.net/index">​</a>
     </div>
 
   </main>
 
-  <script defer src="https://www.googletagmanager.com/gtag/js?id=UA-18912926-1" onload="GW.googleAnalyticsLoaded = true;"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'UA-18912926-1');
-  </script>
+  
+  
   
   
 </body>

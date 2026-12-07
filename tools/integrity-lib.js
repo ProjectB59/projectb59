@@ -188,12 +188,19 @@ function commitIso(commit) {
   return iso;
 }
 
+function entryTime(entry) {
+  if (!entry.commit) return (entry.date || '9999-12-31') + 'T23:59:59Z';
+  return commitIso(entry.commit);
+}
+
 function byTime(entries) {
   return entries.slice().sort(function (a, b) {
-    const ia = commitIso(a.commit);
-    const ib = commitIso(b.commit);
+    const ia = entryTime(a);
+    const ib = entryTime(b);
     if (ia !== ib) return ia < ib ? -1 : 1;
-    return a.commit < b.commit ? -1 : a.commit > b.commit ? 1 : 0;
+    const ca = a.commit || '';
+    const cb = b.commit || '';
+    return ca < cb ? -1 : ca > cb ? 1 : 0;
   });
 }
 
@@ -237,27 +244,49 @@ function clip(text, max) {
   return clean.slice(0, max - 1).trim() + '…';
 }
 
-function restoredGrab(record, after) {
-  const page = record && record.original_page;
-  if (!page || page.served_sha256 !== sha256(after)) return null;
+function grabWhy(page, changes) {
   if (page.kind === 'redirect') {
-    return {
-      banner: false,
-      what: 'restored original grab',
-      why: page.note || 'The restyled reader page now redirects to the original plain-text document, which is stored byte for byte.'
-    };
+    return page.note || 'The restyled reader page now redirects to the original plain-text document, which is stored byte for byte.';
   }
-  const changes = (page.served_changes || []).filter(function (line) {
-    return line.indexOf('none:') !== 0;
-  });
+  const list = (changes || []).filter(function (line) { return line.indexOf('none:') !== 0; });
   let why = 'The restyled reader page was replaced with the saved original grab.';
-  if (!changes.length) why += ' The served bytes match that grab.';
+  if (!list.length) why += ' The served bytes match that grab.';
   else {
-    why += ' ' + changes.map(function (line) {
+    why += ' ' + list.map(function (line) {
       return line.charAt(0).toUpperCase() + line.slice(1);
     }).join(' ');
   }
-  return { banner: false, what: 'restored original grab', why: why };
+  return why;
+}
+
+function restoredGrab(record, after) {
+  const page = record && record.original_page;
+  if (!page) return null;
+  const hash = sha256(after);
+  if (page.grab_sha256 && hash === page.grab_sha256 && hash !== page.served_sha256) {
+    return {
+      banner: false,
+      what: 'restored original grab',
+      why: grabWhy(page, page.grab_changes || page.served_changes)
+    };
+  }
+  if (page.served_sha256 !== hash) return null;
+  if (page.cleanup && page.grab_sha256 && hash !== page.grab_sha256) return page.cleanup;
+  return { banner: false, what: 'restored original grab', why: grabWhy(page, page.served_changes) };
+}
+
+function strippedTrackers(before, after) {
+  if (!before) return null;
+  const earlier = before.toString('latin1');
+  const later = after.toString('latin1');
+  const had = /<script\b|<base\s[^>]*href\s*=\s*["']https?:/i.test(earlier);
+  const clean = !/<script\b/i.test(later) && /Content-Security-Policy/i.test(later);
+  if (!had || !clean) return null;
+  return {
+    banner: false,
+    what: 'removed off-site scripts and trackers',
+    why: 'Scripts, tracking pixels, off-site frames, and analytics images were removed. Stylesheets, fonts, images, and media were localized, or the reference was dropped when it could not be fetched. Links to other sites stay as links.'
+  };
 }
 
 function describeByteChange(rel, beforeCommit, afterCommit, record) {
@@ -287,6 +316,8 @@ function describeByteChange(rel, beforeCommit, afterCommit, record) {
   if (isBannerOnly(before, after)) return { banner: true };
   const grab = restoredGrab(record, after);
   if (grab) return grab;
+  const stripped = strippedTrackers(before, after);
+  if (stripped) return stripped;
   const delta = lineDelta(before, after);
   const visible = function (line) {
     if (/[{}]/.test(line) && /:/.test(line)) return '';
@@ -367,7 +398,72 @@ function changesFor(record, accession) {
       });
     }
   }
-  return byTime(out);
+  return byTime(squashSafeChanges(record, out));
+}
+
+function ancestorOf(commit, rev) {
+  const r = spawnSync('git', ['merge-base', '--is-ancestor', commit, rev], { cwd: ROOT });
+  return r.status === 0;
+}
+
+function blobExists(commit, rel) {
+  const r = spawnSync('git', ['cat-file', '-e', commit + ':' + rel], { cwd: ROOT });
+  return r.status === 0;
+}
+
+// Squash and rebase merges keep the file diff and drop branch commit SHAs.
+// Commits that are already on origin/main stay in the log with those SHAs.
+// Everything this branch adds is one entry with no commit SHA, described from
+// the merge-base tree to HEAD, which is the same diff a squash commit has
+// against main.
+function squashSafeChanges(record, entries) {
+  let origin = 'origin/main';
+  try { gitText(['rev-parse', '--verify', 'origin/main']); }
+  catch (e) { return entries; }
+  const kept = [];
+  let branched = false;
+  entries.forEach(function (entry) {
+    if (entry.commit && ancestorOf(entry.commit, origin)) kept.push(entry);
+    else branched = true;
+  });
+  if (!branched) return kept;
+  let base = '';
+  let head = '';
+  try {
+    base = gitText(['merge-base', 'HEAD', origin]).trim();
+    head = gitText(['rev-parse', 'HEAD']).trim();
+  } catch (e) {
+    return kept;
+  }
+  if (!base || base === head) return kept;
+  const parts = [];
+  for (const file of record.files || []) {
+    const rel = fileRel(record, file.path);
+    if (!blobExists(head, rel)) continue;
+    const before = blobExists(base, rel) ? base : null;
+    if (before) {
+      try {
+        if (blobBytes(before, rel).equals(blobBytes(head, rel))) continue;
+      } catch (e) { /* describe the pair below */ }
+    }
+    const described = describeByteChange(rel, before, head, record);
+    if (described && !described.banner) parts.push(described);
+  }
+  if (!parts.length) return kept;
+  const specifics = [];
+  parts.forEach(function (part) {
+    const prev = specifics[specifics.length - 1];
+    if (prev && part.what === 'restored original grab' && prev.what === part.what && prev.why === part.why) return;
+    specifics.push(part);
+  });
+  const dated = (record.original_page && record.original_page.date) || '';
+  kept.push({
+    date: dated || gitText(['log', '-1', '--pretty=%cs', 'HEAD']).trim(),
+    commit: null,
+    what: specifics.map(function (p) { return p.what; }).join('; '),
+    why: specifics.map(function (p) { return p.why; }).join('; ')
+  });
+  return kept;
 }
 
 function hashAt(records, id) {

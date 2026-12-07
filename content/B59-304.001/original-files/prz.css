@@ -1,0 +1,50 @@
+body {margin: 0; background-color: #FFFFFF;}
+
+td,li {font-family: Verdana, Arial, sans-serif; font-size: 13px;}
+
+ul,ol {margin-top: 4px;}
+
+p {font-family: Verdana, Arial, sans-serif; font-size: 13px; margin-top: 0px;}
+
+a:hover  {color: #FF0000;}
+a:active {color: #990000;}
+
+a img {border: none;}
+
+h1 {font-family: Verdana, Arial, sans-serif; font-weight: bold; color: #990000; font-size: 20px; margin-bottom: 8px; margin-top: 8px;}
+h2 {font-family: Verdana, Arial, sans-serif; font-weight: bold; color: #990000; font-size: 16px; margin-bottom: 4px;}
+h3 {font-family: Verdana, Arial, sans-serif; font-weight: bold; color: #990000; font-size: 13px; margin-bottom: 0px;}
+
+.titleBar 				{font-family: Verdana, Arial, sans-serif; font-weight: bold; font-size: 13px; color: #FFFFFF; font-style: italic; background-color: #527D7B;}
+a.titleBar:link			{color: #FFFFFF; font-weight: bold; text-decoration: none;}
+a.titleBar:visited		{color: #FFFFFF; font-weight: bold; text-decoration: none;}
+a.titleBar:hover		{color: #9999CC; font-weight: bold; text-decoration: none;}
+a.titleBar:active		{color: #FF0000; font-weight: bold; text-decoration: none;}
+
+.mainnav	 			{font-family: Verdana, Arial, sans-serif; font-weight: bold; font-size: 12px; color: #666666;}
+a.mainnav:link			{color: #666666; font-weight: bold; text-decoration: none;}
+a.mainnav:visited		{color: #666666; font-weight: bold; text-decoration: none;}
+a.mainnav:hover			{color: #990000; font-weight: bold; text-decoration: none;}
+a.mainnav:active		{color: #FF0000; font-weight: bold; text-decoration: none;}
+
+.mainnav1	 			{font-family: Verdana, Arial, sans-serif; font-weight: bold; font-size: 13px; color: #FF3300; font-style: italic;}
+a.mainnav1:link			{color: #FF3300; font-weight: bold; text-decoration: none;}
+a.mainnav1:visited		{color: #FF3300; font-weight: bold; text-decoration: none;}
+a.mainnav1:hover 		{color: #990000; font-weight: bold; text-decoration: none;}
+a.mainnav1:active		{color: #FF0000; font-weight: bold; text-decoration: none;}
+
+.navDivider				{background-color: #CCCCCC;}
+.navDivider2			{background-color: #FFFFFF;}
+
+.imageLeft				{margin-top: 5px; margin-right: 15px; margin-bottom: 5px;}
+.imageRight 			{margin-top: 5px; margin-left: 15px; margin-bottom: 5px;}
+
+.quote 					{font-family: Verdana, Arial, sans-serif; font-style: italic; font-size: 13px;}
+
+.small					{font-family: Verdana, Arial, sans-serif; font-size: 10px;}
+
+.footer 				{font-family: Verdana, Arial, sans-serif; font-size: 10px; color: #999999;}
+a.footer:link			{color: #999999; text-decoration: none;}
+a.footer:visited		{color: #999999; text-decoration: none;}
+a.footer:hover			{color: #990000; text-decoration: none;}
+a.footer:active			{color: #FF0000; text-decoration: none;}

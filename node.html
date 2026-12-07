@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src 'self'; connect-src 'self' wss://node.nodeb59.com; object-src 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The B59 Node · Project B59</title>
 <meta name="description" content="Project B59 runs its own pruned Bitcoin node. Verify, don't trust.">
 <link rel="canonical" href="https://projectb59.com/node.html">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
-<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="vault-app/fonts/fonts.css" rel="stylesheet">
 <style>
   :root{--navy:#0A0E1A;--navy2:#0E1426;--hair:rgba(237,234,224,.16);--lime:#AEC44E;--cyan:#2CD4F2;--amber:#FFB627;--btc:#F7931A;--paper:#EDEAE0;--paper-dim:#9AA0AE;--mono:'IBM Plex Mono',monospace}
   *{box-sizing:border-box}
@@ -93,40 +93,7 @@
 
   <footer>Project B59 · Modulo 59 · Signal persists.</footer>
 </div>
-<script>
-(function(){
-  var URL='https://node.nodeb59.com/node-status.json';
-  function fmt(n){return Number(n).toLocaleString('en-US');}
-  function paint(s){
-    var dot=document.getElementById('dot');
-    var state=document.getElementById('state');
-    if(!s||!s.up){state.textContent='node unreachable right now';return;}
-    dot.className='dot on';
-    document.getElementById('blocks').textContent=fmt(s.blocks);
-    document.getElementById('peers').textContent=fmt(s.peers);
-    if(s.ibd){
-      state.textContent='online · initial sync in progress';
-      var w=document.getElementById('syncwrap');w.style.display='';
-      // Two honest-but-different measures. Block count is the intuitive one
-      // (and what the bar shows). verificationprogress weights by actual
-      // chain data, which trails badly because 2009-2013 blocks are nearly
-      // empty while recent ones are full, so it's the truer "how done".
-      var blockPct = s.headers ? (s.blocks / s.headers) * 100 : 0;
-      var dataPct = (s.progress || 0) * 100;
-      document.getElementById('syncbar').style.width=Math.max(0.5,blockPct).toFixed(1)+'%';
-      document.getElementById('synctext').innerHTML=
-        'Block '+fmt(s.blocks)+' of '+fmt(s.headers)+' &middot; '+blockPct.toFixed(0)+'% by block count.<br>'+
-        'The earliest blocks are nearly empty, so by actual chain data the node is about '+
-        dataPct.toFixed(0)+'% verified. Full sync is a few days out.';
-    }else{
-      state.textContent='online · fully synced';
-      document.getElementById('syncwrap').style.display='none';
-    }
-  }
-  function load(){fetch(URL).then(function(r){return r.json();}).then(paint).catch(function(){paint(null);});}
-  load();setInterval(load,60000);
-})();
-</script>
+<script src="/vault-app/node-status.js?v=1"></script>
 <script src="/vault-app/radio.js?v=20261010-2"></script>
 <script src="/vault-app/donate.js?v=20261010-6"></script>
 </body>

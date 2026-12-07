@@ -14,7 +14,18 @@ const failures = [];
 function fail(msg) { failures.push(msg); }
 
 function sameChanges(a, b) {
-  return JSON.stringify(a || []) === JSON.stringify(b || []);
+  const left = a || [];
+  const right = b || [];
+  if (left.length !== right.length) return false;
+  for (let i = 0; i < left.length; i++) {
+    if ((left[i].what || '') !== (right[i].what || '')) return false;
+    if ((left[i].why || '') !== (right[i].why || '')) return false;
+    // A squash merge replaces branch SHAs. When both sides name the same
+    // commit, the date has to match too. A null commit is the branch diff,
+    // and it still matches the squash commit's description.
+    if (left[i].commit && left[i].commit === right[i].commit && (left[i].date || '') !== (right[i].date || '')) return false;
+  }
+  return true;
 }
 
 const records = lib.loadRecords();
@@ -170,6 +181,16 @@ records.forEach(function (record) {
 });
 if (FULL_COPY_WITHOUT_RIGHTS === 'fail') rightsWarnings.forEach(fail);
 else if (rightsWarnings.length) console.log('rights warning (' + rightsWarnings.length + ', not blocking): ' + FULL_COPY_WITHOUT_RIGHTS);
+
+const offsite = require('./offsite');
+const servedPages = offsite.listTargets();
+servedPages.targets.forEach(function (target) {
+  const html = fs.readFileSync(path.join(lib.ROOT, target.rel), 'utf8');
+  offsite.problemsIn(html, { appScripts: target.appScripts }).forEach(function (problem) {
+    fail(target.rel + ' off-site load: ' + problem);
+  });
+});
+console.log('served html checked for off-site scripts, frames, stylesheets, fonts, images, and trackers: ' + servedPages.targets.length);
 
 if (failures.length) {
   console.error('\n' + failures.length + ' mismatch' + (failures.length === 1 ? '' : 'es') + ':');
