@@ -271,8 +271,9 @@ function restoredGrab(record, after) {
     };
   }
   if (page.served_sha256 !== hash) return null;
-  if (page.cleanup && page.grab_sha256 && hash !== page.grab_sha256) return page.cleanup;
-  return { banner: false, what: 'restored original grab', why: grabWhy(page, page.served_changes) };
+  let why = grabWhy(page, page.grab_changes || page.served_changes);
+  if (page.cleanup && page.cleanup.why && page.grab_sha256 && hash !== page.grab_sha256) why += ' ' + page.cleanup.why;
+  return { banner: false, what: 'restored original grab', why: why };
 }
 
 function strippedTrackers(before, after) {
