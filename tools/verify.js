@@ -148,7 +148,7 @@ function walk(dir) {
       return;
     }
     if (known.has(rel)) return;
-    const head = fs.readFileSync(abs).slice(0, 400).toString('utf8');
+    const head = fs.readFileSync(abs).slice(0, 2500).toString('utf8');
     if (/http-equiv="refresh"|This record was reclassif/i.test(head)) return;
     const oldId = rel.split('/')[1];
     const target = redirect[oldId];
@@ -191,6 +191,26 @@ servedPages.targets.forEach(function (target) {
   });
 });
 console.log('served html checked for off-site scripts, frames, stylesheets, fonts, images, and trackers: ' + servedPages.targets.length);
+servedPages.targets.forEach(function (target) {
+  const html = fs.readFileSync(path.join(lib.ROOT, target.rel), 'utf8');
+  const found = html.match(/Content-Security-Policy" content="([^"]+)"/);
+  if (found && found[1] !== offsite.CSP) fail(target.rel + ' content security policy is not the site policy');
+});
+const radioSrc = fs.readFileSync(path.join(lib.ROOT, 'vault-app/radio.js'), 'utf8');
+const radioHosts = [];
+const radioRe = /https?:\/\/([^\/'")\s]+)/g;
+let radioMatch;
+while ((radioMatch = radioRe.exec(radioSrc))) {
+  if (radioHosts.indexOf(radioMatch[1]) < 0) radioHosts.push(radioMatch[1]);
+}
+const firstPartyRadio = /^(.*\.)?(nodeb59\.com|projectb59\.com)$/i;
+radioHosts.forEach(function (host) {
+  if (firstPartyRadio.test(host)) return;
+  if (offsite.CSP.indexOf(host) !== -1) fail('content security policy allows third-party radio host ' + host);
+});
+if (offsite.CSP.indexOf('https://stream.nodeb59.com') < 0) fail('content security policy does not allow the Channel 59 player');
+if (offsite.CSP.indexOf('https://node.nodeb59.com') < 0 || offsite.CSP.indexOf('wss://node.nodeb59.com') < 0) fail('content security policy does not allow the node status poll and live IRC');
+console.log('radio hosts: ' + radioHosts.join(', '));
 
 if (failures.length) {
   console.error('\n' + failures.length + ' mismatch' + (failures.length === 1 ? '' : 'es') + ':');

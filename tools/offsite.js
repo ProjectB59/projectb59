@@ -8,7 +8,7 @@ const crypto = require('crypto');
 const { execFile } = require('child_process');
 const lib = require('./integrity-lib');
 
-const CSP = "default-src 'self'; script-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src 'self'; connect-src 'self' wss://node.nodeb59.com; object-src 'none'";
+const CSP = "default-src 'self'; script-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src 'self' https://stream.nodeb59.com; connect-src 'self' https://node.nodeb59.com wss://node.nodeb59.com; media-src 'self' https://nodeb59.com https://*.nodeb59.com https://projectb59.com https://*.projectb59.com; object-src 'none'";
 const UA = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
 const TRACKER = /google-analytics|googletagmanager|googleadservices|googlesyndication|doubleclick\.net|facebook\.net|connect\.facebook|platform\.twitter|syndication\.twitter|analytics\.twitter|statcounter|quantserve|scorecardresearch|hotjar|segment\.(com|io)|mixpanel|matomo|piwik|cloudflareinsights|\/cdn-cgi\/|digits\.com|adsafeprotected|umami|newrelic|sentry\.io|chartbeat|parsely|crazyegg|optimizely|mc\.yandex|metrika|ads-static\.conde|martech\.condenastdigital|gladly\.com/i;
 const SELF_HOST = /^(www\.)?projectb59\.com$/i;
@@ -191,6 +191,29 @@ function problemsIn(html, opts) {
   return problems;
 }
 
+function externalHost(raw, base) {
+  try {
+    if (/^https?:/i.test(raw)) return new URL(raw).hostname.toLowerCase();
+    if (String(raw).slice(0, 2) === '//') return new URL('https:' + raw).hostname.toLowerCase();
+    if (base) return new URL(raw, base).hostname.toLowerCase();
+  } catch (e) { /* not a URL */ }
+  return '';
+}
+
+// Hosts Kat approved. Anything else that the browser would load is a failure.
+// Frames: the Channel 59 player. Connections: the node status poll and IRC.
+// Media: this site and nodeb59.com, including subdomains. Apex hosts are
+// listed separately because a CSP wildcard does not match the apex.
+function allowedExternal(host, label) {
+  if (!host || isSelfHost(host)) return true;
+  const kind = String(label || '');
+  if (/iframe|embed|object|^frame\b/.test(kind) && host === 'stream.nodeb59.com') return true;
+  if (/audio|video|media|source\b/.test(kind)) {
+    return host === 'nodeb59.com' || host.endsWith('.nodeb59.com') || host === 'projectb59.com' || host.endsWith('.projectb59.com');
+  }
+  return false;
+}
+
 function noteUrl(problems, raw, base, label) {
   if (!raw) return;
   if (/fonts\.googleapis\.com|fonts\.gstatic\.com/i.test(raw)) {
@@ -198,6 +221,8 @@ function noteUrl(problems, raw, base, label) {
     return;
   }
   if (isTracker(raw)) { problems.push('tracker ' + label + ' ' + raw.slice(0, 160)); return; }
+  const host = externalHost(raw, base);
+  if (host && allowedExternal(host, label)) return;
   const resolved = resolveRef(raw, base);
   if (resolved.kind === 'external' || resolved.kind === 'bad') problems.push(label + ' ' + raw.slice(0, 160));
 }
@@ -275,7 +300,8 @@ module.exports = {
   CSP: CSP,
   preservedReason: preservedReason,
   problemsIn: problemsIn,
-  listTargets: listTargets
+  listTargets: listTargets,
+  allowedExternal: allowedExternal
 };
 
 if (require.main !== module) return;

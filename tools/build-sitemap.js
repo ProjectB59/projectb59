@@ -47,7 +47,7 @@ Object.keys(redirect).forEach(function (oldId) {
     const rel = 'content/' + oldId + '/' + name;
     const abs = path.join(lib.ROOT, rel);
     if (!fs.statSync(abs).isFile()) return;
-    const head = fs.readFileSync(abs).slice(0, 400).toString('utf8');
+    const head = fs.readFileSync(abs).slice(0, 2500).toString('utf8');
     if (!/http-equiv="refresh"|This record was reclassif/i.test(head)) return;
     add(ORIGIN + '/' + rel.split('/').map(encodeURIComponent).join('/'), rel, 'yearly', '0.1');
   });
