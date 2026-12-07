@@ -329,11 +329,16 @@ function fileHref(filePath, r){
   if(filePath.indexOf('/')>=0) return filePath;
   return recordBase(r)+'/'+filePath;
 }
-// The file "Open original" points at. Prefer the accession snapshot. If that
-// same file has a -display sibling listed in files[], open the sibling. With
-// no accession path, use the first file that is not the restyled entry page.
+// The file "Open original" points at. Prefer the page this record serves
+// (the cleaned original or the rendered snapshot). If that is absent, open
+// the display copy of the accession file rather than the raw -source file.
 function originalHref(r){
   var files = r.files || [];
+  var served = r.original_page && r.original_page.served;
+  if(served && served.length){
+    var page = served.filter(function(p){ return /\.html?$/i.test(p) && files.some(function(f){ return f.path===p; }); })[0];
+    if(page) return fileHref(page, r);
+  }
   if(r.accession_path){
     var disp = displaySiblingName(baseName(r.accession_path));
     if(disp){
