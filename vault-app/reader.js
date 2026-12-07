@@ -91,7 +91,7 @@ function open(id){
   var host = document.getElementById('reader-wrap');
   if(!r){ host.innerHTML = '<p class="reader-err">Record not found.</p>'; return; }
   var entry = readerFile(r);
-  if(!entry || !/\.(html?|mht|txt)$/i.test(entry.path)){
+  if(!entry || !/\.(html?|mht|txt|pdf)$/i.test(entry.path)){
     location.hash = '#/record/' + r.id; return;
   }
   var url = (r.content_path || ('content/'+r.id)) + '/' + entry.path;

@@ -329,15 +329,14 @@ function fileHref(filePath, r){
   if(filePath.indexOf('/')>=0) return filePath;
   return recordBase(r)+'/'+filePath;
 }
-// The file "Open original" points at. Prefer the page this record serves
-// (the cleaned original or the rendered snapshot). If that is absent, open
-// the display copy of the accession file rather than the raw -source file.
+// The file "Open original" points at. It is the same file as the record's
+// entry, which is the one canonical original page. The reader opens it too.
 function originalHref(r){
   var files = r.files || [];
-  var served = r.original_page && r.original_page.served;
-  if(served && served.length){
-    var page = served.filter(function(p){ return /\.html?$/i.test(p) && files.some(function(f){ return f.path===p; }); })[0];
-    if(page) return fileHref(page, r);
+  var entry = files.filter(function(f){ return f.entry; })[0];
+  if(entry){
+    var href = fileHref(entry.path, r);
+    if(href) return href;
   }
   if(r.accession_path){
     var disp = displaySiblingName(baseName(r.accession_path));
