@@ -305,6 +305,79 @@ function seeAlso(r){
   }).filter(function(s){ return s.n>0; }).sort(function(a,b){ return b.n-a.n; });
   return scored.slice(0,3).map(function(s){ return s.x; });
 }
+function recordBase(r){
+  return (r.content_path || ('content/'+r.id)).replace(/\/$/,'');
+}
+function baseName(p){
+  var s = String(p||'');
+  var i = s.lastIndexOf('/');
+  return i<0 ? s : s.slice(i+1);
+}
+// A display copy is the accession HTML plus one <base href> line. foo.html
+// and foo.htm are both written out as foo-display.html.
+function displaySiblingName(filePath){
+  if(!/\.html?$/i.test(filePath)) return '';
+  return filePath.replace(/\.html?$/i, '-display.html');
+}
+// The restyled full-text page the #/read/ route renders. A -display copy can
+// itself be flagged entry; that file is still the original grab.
+function isRestyledEntry(f){
+  return !!(f && f.entry && /\.(html?|mht)$/i.test(f.path) && !/-display\.html$/i.test(f.path));
+}
+function fileHref(filePath, r){
+  if(!filePath || /:\/\//.test(filePath) || filePath.charAt(0)==='/') return '';
+  if(filePath.indexOf('/')>=0) return filePath;
+  return recordBase(r)+'/'+filePath;
+}
+// The file "Open original" points at. Prefer the accession snapshot. If that
+// same file has a -display sibling listed in files[], open the sibling. With
+// no accession path, use the first file that is not the restyled entry page.
+function originalHref(r){
+  var files = r.files || [];
+  if(r.accession_path){
+    var disp = displaySiblingName(baseName(r.accession_path));
+    if(disp){
+      var hit = files.filter(function(f){ return f.path===disp || baseName(f.path)===disp; })[0];
+      if(hit){
+        var href = fileHref(baseName(hit.path), r);
+        if(href) return href;
+      }
+    }
+    return fileHref(r.accession_path, r);
+  }
+  var fb = files.filter(function(f){ return !isRestyledEntry(f); })[0];
+  return fb ? fileHref(fb.path, r) : '';
+}
+function firstSentence(text){
+  var s = String(text||'').replace(/\s+/g,' ').trim();
+  if(!s) return '';
+  var re = /[.!?]["']?(?=\s|$)/g;
+  var abbr = /(?:\b(?:Mr|Mrs|Ms|Dr|St|Jr|Sr|Prof|vs|etc|e\.g|i\.e|U\.S|U\.K|Vol|Nos|No|pp|Fig|cf|al|eds|ed|Inc|Ltd|Co|ca)|(?:^|\s)[A-Z]|\bv)\.$/;
+  var m;
+  while((m = re.exec(s))){
+    var end = m.index+1;
+    if(s.charAt(end)==='"' || s.charAt(end)==="'") end++;
+    if(abbr.test(s.slice(0, end).replace(/["']$/,''))) continue;
+    return s.slice(0, end);
+  }
+  return s;
+}
+function sourceRow(r){
+  var fromProv = externalSource(r);
+  var url = '', host = '';
+  if(fromProv && /^https?:\/\//i.test(fromProv.url)){ url = fromProv.url; host = fromProv.host; }
+  else if(r.external_url && /^https?:\/\//i.test(r.external_url)) url = r.external_url;
+  if(!url) return '';
+  if(!host){
+    host = (url.match(/^https?:\/\/([^\/:?#]+)/i)||[])[1]||'';
+    host = host.replace(/^www\./i,'');
+  }
+  var extra = '';
+  if(r.external_url && /^https?:\/\//i.test(r.external_url) && r.external_url!==url){
+    extra = '<div><a href="'+esc(r.external_url)+'" target="_blank" rel="noopener" style="color:var(--cyan)">'+esc(r.external_url)+' ↗</a></div>';
+  }
+  return '<dt>Source</dt><dd>'+esc(host)+' · <a href="'+esc(url)+'" target="_blank" rel="noopener" style="color:var(--cyan)">'+esc(url)+' ↗</a>'+extra+'</dd>';
+}
 function openRecord(id){
   var r = R.filter(function(x){ return x.id===id; })[0];
   if(!r) return;
@@ -324,51 +397,65 @@ function openRecord(id){
   var entryFile = (r.files||[]).filter(function(f){ return f.entry; })[0] || (r.files||[])[0];
   var raw = (r.files||[]).filter(function(f){ return !f.entry; })[0] || (r.files||[])[0];
   var readable = !!(entryFile && /\.(html?|mht)$/i.test(entryFile.path));
-  var source = externalSource(r);
+  var original = originalHref(r);
+  var lead = firstSentence(r.description);
+  var extras = (!readable && r.local) ? r.local.filter(function(p){ return p!==original; }) : [];
+  var docLinks = extras.map(function(p,i){
+    var label = extras.length>1 ? 'Read document '+(i+1) : 'Read document';
+    return '<a href="'+esc(encodeURI(p))+'" target="_blank" rel="noopener" style="color:var(--cyan)">'+label+' ↗</a>';
+  }).join('<br>');
+  var originalLink = original ? esc(encodeURI(original)) : '';
+  var badge = '<div class="d-call">'+esc(r.id)+' · '+esc((TYPES[r.type]||{}).label||r.type)+
+      (cls?' <span class="cls-badge">'+esc(cls)+' · '+esc(clsName)+'</span>':(r.id==='B59-000'?' <span class="cls-badge">keystone</span>':''))+
+    '</div>';
   ov.innerHTML = '<div class="detail" role="dialog" aria-label="'+esc(r.title)+'">'+
     '<button class="d-close" aria-label="Close">×</button>'+
-    '<div class="d-call">'+r.id+' · '+esc((TYPES[r.type]||{}).label||r.type)+
-      (cls?' <span class="cls-badge">'+cls+' · '+esc(clsName)+'</span>':(r.id==='B59-000'?' <span class="cls-badge">keystone</span>':''))+
-    '</div>'+
     '<h2 class="d-title">'+esc(r.title)+'</h2>'+
-    '<div class="d-byline">'+esc(r.author||'Unknown')+' · '+esc(r.date||'')+'</div>'+
-    (r.date_note?'<p class="d-desc">'+esc(r.date_note)+'</p>':'')+
-    (r.excerpt?'<blockquote class="d-quote">'+esc(r.excerpt)+'</blockquote>':'')+
-    '<p class="d-desc">'+esc(r.description||'')+'</p>'+
-    '<dl class="d-meta">'+
-      (r.citation?'<dt>Citation</dt><dd>'+esc(r.citation)+'</dd>':'')+
-      (r.provenance?'<dt>Provenance</dt><dd>'+esc(r.provenance)+'</dd>':'')+
-      '<dt>Rights status</dt><dd>'+esc(rightsLabel(r))+' · <a href="rights.html?record='+encodeURIComponent(r.id)+'" style="color:var(--cyan)">rights / takedown</a></dd>'+
-      (r.accession_sha256?'<dt>Accession SHA-256</dt><dd class="d-hash">'+esc(r.accession_sha256)+(r.accession_commit?'<div>Recorded at <a href="https://github.com/ProjectB59/projectb59/commit/'+esc(r.accession_commit)+'" target="_blank" rel="noopener" style="color:var(--cyan)">'+esc(r.accession_commit.slice(0,7))+'</a></div>':'<div>This recorded value matches no committed file. The change log says why.</div>')+'</dd>':'')+
-      (r.source_sha256?'<dt>Source SHA-256</dt><dd class="d-hash">'+esc(r.source_sha256)+(r.source_commit?'<div>PDF bytes at <a href="https://github.com/ProjectB59/projectb59/commit/'+esc(r.source_commit)+'" target="_blank" rel="noopener" style="color:var(--cyan)">'+esc(r.source_commit.slice(0,7))+'</a></div>':'')+'</dd>':'')+
-      (r.external_url?'<dt>Source</dt><dd><a href="'+esc(r.external_url)+'" target="_blank" rel="noopener" style="color:var(--cyan)">'+esc(r.external_url)+' ↗</a></dd>':'')+
-      (files?'<dt>Current files</dt><dd><ul class="d-files">'+files+'</ul></dd>':'')+
-      changeHtml+
-    '</dl>'+
-    integrityNote+
-    '<div class="d-tags">'+(r.tags||[]).map(function(t){ return '<span>'+esc(t)+'</span>'; }).join('')+'</div>'+
-    '<div class="d-actions">'+
-      (readable?'<a class="btn-lime" href="#/read/'+r.id+'">Read in the archive</a>':'')+
-      (source?'<a class="btn-ghost" href="'+esc(source.url)+'" target="_blank" rel="noopener">Source on '+esc(source.host)+' ↗</a>':'')+
-      (!readable && r.local?r.local.map(function(p,i){ return '<a class="btn-lime" href="'+encodeURI(p)+'" target="_blank" rel="noopener">Read document'+(r.local.length>1?' '+(i+1):'')+' ↗</a>'; }).join(''):'')+
-      (r.local?'<a class="btn-ghost" href="'+gh+'" target="_blank" rel="noopener">Source on GitHub ↗</a>':'')+
-      '<button type="button" id="d-cite-btn">Cite</button>'+
-      '<button type="button" id="d-link-btn">Copy link</button>'+
-      '<a class="btn-ghost" href="rights.html?record='+encodeURIComponent(r.id)+'">Rights / takedown</a>'+
-      '<span class="d-sia">Sia upload: queued</span>'+
-    '</div>'+
-    '<div class="d-cite" id="d-cite" style="display:none">'+
-      '<div class="ch"><b id="d-cite-copy">Copy citation</b></div>'+
-      '<p id="d-cite-text">'+esc(plainCitation(r))+'</p>'+
-    '</div>'+
-    (raw&&raw.sha256?'<details class="d-verify"><summary>Verify this file yourself</summary><div class="body">'+
-      'Download <span class="mono">'+esc(raw.path||raw)+'</span>, then run:'+
-      '<code>sha256sum '+esc(raw.path||raw)+'</code>'+
-      'A result equal to the current file hash '+esc(raw.sha256)+' means the download matches the file this page serves now.'+
-    '</div></details>':'')+
-    (related.length?'<div class="d-seealso"><span class="lbl">See also</span>'+
-      related.map(function(x){ return '<a href="#/record/'+x.id+'"><b>'+x.id+'</b>: '+esc(x.title)+'</a>'; }).join('')+
-    '</div>':'')+
+    '<p class="d-author">'+esc(r.author||'Unknown')+'</p>'+
+    '<p class="d-date">'+esc(r.date||'')+'</p>'+
+    (lead?'<p class="d-lead">'+esc(lead)+'</p>':'')+
+    (originalLink?'<a class="d-open" href="'+originalLink+'" target="_blank" rel="noopener">Open original ↗</a>':'')+
+    '<details class="d-more">'+
+      '<summary><span class="d-more-label">Details</span> <span class="d-more-id">'+esc(r.id)+'</span></summary>'+
+      '<div class="d-more-body">'+
+        badge+
+        (r.date_note?'<p class="d-desc">'+esc(r.date_note)+'</p>':'')+
+        (r.excerpt?'<blockquote class="d-quote">'+esc(r.excerpt)+'</blockquote>':'')+
+        (r.description?'<p class="d-desc">'+esc(r.description)+'</p>':'')+
+        '<dl class="d-meta">'+
+          (originalLink?'<dt>Original file</dt><dd><a href="'+originalLink+'" target="_blank" rel="noopener" style="color:var(--cyan)">'+esc(original)+' ↗</a></dd>':'')+
+          (docLinks?'<dt>Read document</dt><dd>'+docLinks+'</dd>':'')+
+          (r.citation?'<dt>Citation</dt><dd>'+esc(r.citation)+'</dd>':'')+
+          (r.provenance?'<dt>Provenance</dt><dd>'+esc(r.provenance)+'</dd>':'')+
+          sourceRow(r)+
+          '<dt>Rights status</dt><dd>'+esc(rightsLabel(r))+' · <a href="rights.html?record='+encodeURIComponent(r.id)+'" style="color:var(--cyan)">rights / takedown</a></dd>'+
+          (r.accession_sha256?'<dt>Accession SHA-256</dt><dd class="d-hash">'+esc(r.accession_sha256)+(r.accession_commit?'<div>Recorded at <a href="https://github.com/ProjectB59/projectb59/commit/'+esc(r.accession_commit)+'" target="_blank" rel="noopener" style="color:var(--cyan)">'+esc(r.accession_commit.slice(0,7))+'</a></div>':'<div>This recorded value matches no committed file. The change log says why.</div>')+'</dd>':'')+
+          (r.source_sha256?'<dt>Source SHA-256</dt><dd class="d-hash">'+esc(r.source_sha256)+(r.source_commit?'<div>PDF bytes at <a href="https://github.com/ProjectB59/projectb59/commit/'+esc(r.source_commit)+'" target="_blank" rel="noopener" style="color:var(--cyan)">'+esc(r.source_commit.slice(0,7))+'</a></div>':'')+'</dd>':'')+
+          (files?'<dt>Current files</dt><dd><ul class="d-files">'+files+'</ul></dd>':'')+
+          changeHtml+
+        '</dl>'+
+        '<p class="d-sia">Sia upload: queued</p>'+
+        integrityNote+
+        (raw&&raw.sha256?'<details class="d-verify"><summary>Verify this file yourself</summary><div class="body">'+
+          'Download <span class="mono">'+esc(raw.path||raw)+'</span>, then run:'+
+          '<code>sha256sum '+esc(raw.path||raw)+'</code>'+
+          'A result equal to the current file hash '+esc(raw.sha256)+' means the download matches the file this page serves now.'+
+        '</div></details>':'')+
+        '<div class="d-tags">'+(r.tags||[]).map(function(t){ return '<span>'+esc(t)+'</span>'; }).join('')+'</div>'+
+        (related.length?'<div class="d-seealso"><span class="lbl">See also</span>'+
+          related.map(function(x){ return '<a href="#/record/'+x.id+'"><b>'+esc(x.id)+'</b>: '+esc(x.title)+'</a>'; }).join('')+
+        '</div>':'')+
+        '<div class="d-actions">'+
+          '<button type="button" id="d-cite-btn">Cite</button>'+
+          '<button type="button" id="d-link-btn">Copy link</button>'+
+          (r.local?'<a class="btn-ghost" href="'+esc(gh)+'" target="_blank" rel="noopener">Files on GitHub ↗</a>':'')+
+        '</div>'+
+        '<div class="d-cite" id="d-cite" style="display:none">'+
+          '<div class="ch"><b id="d-cite-copy">Copy citation</b></div>'+
+          '<p id="d-cite-text">'+esc(plainCitation(r))+'</p>'+
+        '</div>'+
+      '</div>'+
+    '</details>'+
   '</div>';
   ov.classList.add('open');
   ov.querySelector('.d-close').addEventListener('click', closeRecord);
