@@ -68,12 +68,18 @@ function cardImage(record) {
       while ((m = re.exec(html))) {
         const src = (m[0].match(/\bsrc\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s>]+))/i) || []).slice(1).filter(Boolean)[0];
         const url = resolveLocal(record, src);
-        if (url) found.push(url);
+        const alt = (m[0].match(/\balt\s*=\s*"([^"]*)"/i) || [])[1] || '';
+        if (url) found.push({ url: url, alt: alt });
       }
     }
   }
-  const photo = found.filter(function (url) { return !/banner1\.jpg$/i.test(url); })[0];
-  return photo || found[0] || HERO;
+  const portrait = found.filter(function (img) { return /portrait/i.test(img.alt); })[0];
+  if (portrait) return portrait.url;
+  const photo = found.filter(function (img) { return !/banner1\.jpg$/i.test(img.url) && !/pixel\.gif$/i.test(img.url); })[0];
+  if (photo) return photo.url;
+  const dir = path.join(lib.ROOT, contentDir(record), 'original-files', 'prz.jpg');
+  if (fs.existsSync(dir)) return ORIGIN + '/' + contentDir(record) + '/original-files/prz.jpg';
+  return (found[0] && found[0].url) || HERO;
 }
 
 function page(record) {
