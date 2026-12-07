@@ -280,7 +280,7 @@ function walkHtml(dir, prefix) {
       out.push.apply(out, walkHtml(abs, rel));
       return;
     }
-    if (/\.html?$/i.test(name)) out.push(rel);
+    if (/\.html?$/i.test(name) || (rel.indexOf('record/B59-') === 0 && name.indexOf('.') < 0)) out.push(rel);
   });
   return out;
 }

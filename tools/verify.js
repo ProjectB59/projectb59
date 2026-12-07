@@ -161,6 +161,16 @@ function walk(dir) {
 }
 walk(path.join(lib.ROOT, 'content'));
 
+records.forEach(function (record) {
+  const share = path.join(lib.ROOT, 'record', record.id);
+  if (!fs.existsSync(share)) fail('missing share page record/' + record.id);
+  else {
+    const page = fs.readFileSync(share, 'utf8');
+    if (page.indexOf('https://projectb59.com/record/' + record.id) < 0) fail('share page record/' + record.id + ' has no canonical card url');
+    if (page.indexOf('property="og:image"') < 0) fail('share page record/' + record.id + ' has no card image');
+  }
+});
+
 const indexOut = path.join(lib.ROOT, 'vault-app/fulltext-index.json');
 const indexTmp = path.join(lib.ROOT, '.fulltext-index-check.json');
 const built = spawnSync(process.execPath, ['tools/build-fulltext-index.js'], {

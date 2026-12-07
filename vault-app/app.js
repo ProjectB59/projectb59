@@ -409,6 +409,7 @@ function openRecord(id){
     return '<a href="'+esc(encodeURI(p))+'" target="_blank" rel="noopener" style="color:var(--cyan)">'+label+' ↗</a>';
   }).join('<br>');
   var originalLink = original ? esc(encodeURI(original)) : '';
+  var shareUrl = location.origin + '/record/' + r.id;
   var badge = '<div class="d-call">'+esc(r.id)+' · '+esc((TYPES[r.type]||{}).label||r.type)+
       (cls?' <span class="cls-badge">'+esc(cls)+' · '+esc(clsName)+'</span>':(r.id==='B59-000'?' <span class="cls-badge">keystone</span>':''))+
     '</div>';
@@ -419,6 +420,7 @@ function openRecord(id){
     '<p class="d-date">'+esc(r.date||'')+'</p>'+
     (lead?'<p class="d-lead">'+esc(lead)+'</p>':'')+
     (originalLink?'<a class="d-open" href="'+originalLink+'" target="_blank" rel="noopener">Open original ↗</a>':'')+
+    '<p class="d-share"><a href="'+esc(shareUrl)+'">'+esc(shareUrl)+'</a></p>'+
     '<details class="d-more">'+
       '<summary><span class="d-more-label">Details</span> <span class="d-more-id">'+esc(r.id)+'</span></summary>'+
       '<div class="d-more-body">'+
@@ -472,7 +474,7 @@ function openRecord(id){
   });
   var linkBtn = document.getElementById('d-link-btn');
   if(linkBtn) linkBtn.addEventListener('click', function(){
-    var url = location.origin + location.pathname + '#/record/' + r.id;
+    var url = shareUrl;
     (navigator.clipboard&&navigator.clipboard.writeText ? navigator.clipboard.writeText(url) : Promise.reject()).then(function(){ linkBtn.textContent='Copied'; setTimeout(function(){ linkBtn.textContent='Copy link'; },1400); }).catch(function(){});
   });
 }

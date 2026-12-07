@@ -32,6 +32,9 @@ add(ORIGIN + '/', 'index.html', 'weekly', '1.0');
 
 const records = lib.loadRecords();
 records.forEach(function (record) {
+  add(ORIGIN + '/record/' + encodeURIComponent(record.id), 'record/' + record.id, 'monthly', '0.5');
+});
+records.forEach(function (record) {
   const base = (record.content_path || ('content/' + record.id)).replace(/\/$/, '');
   (record.files || []).forEach(function (file) {
     const rel = base + '/' + file.path;
