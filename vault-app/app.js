@@ -305,6 +305,54 @@ function seeAlso(r){
   }).filter(function(s){ return s.n>0; }).sort(function(a,b){ return b.n-a.n; });
   return scored.slice(0,3).map(function(s){ return s.x; });
 }
+var IMAGE_EXT = /\.(jpe?g|png|gif|webp)$/i;
+function recordBasePath(r){
+  return String(r.content_path || ('content/'+r.id)).replace(/\/$/,'');
+}
+function toRecordHref(r, p){
+  p = String(p||'');
+  if(!p) return '';
+  if(p.charAt(0)==='/' || /^https?:/i.test(p) || p.indexOf('/')>=0) return p;
+  return recordBasePath(r)+'/'+p;
+}
+// Images listed on the record, from local paths and served files. Same path
+// counted once. Order follows local, then files.
+function recordImageHrefs(r){
+  var seen = {};
+  var out = [];
+  function add(p){
+    var clean = String(p||'').split('?')[0].split('#')[0];
+    if(!IMAGE_EXT.test(clean)) return;
+    var href = toRecordHref(r, p);
+    if(!href || seen[href]) return;
+    seen[href] = 1;
+    out.push(href);
+  }
+  (r.local||[]).forEach(add);
+  (r.files||[]).forEach(function(f){ add(f && f.path); });
+  return out;
+}
+function entryHtmlHref(r){
+  var entry = (r.files||[]).filter(function(f){ return f && f.entry && /\.html?$/i.test(f.path||''); })[0];
+  return entry ? toRecordHref(r, entry.path) : '';
+}
+function recordImageBlock(r){
+  var images = recordImageHrefs(r);
+  if(!images.length) return '';
+  var reader = entryHtmlHref(r);
+  var label = images.length===1 ? 'View screenshot' : 'Open image';
+  var figures = images.map(function(href){
+    var url = esc(encodeURI(href));
+    return '<a class="d-figure" href="'+url+'" target="_blank" rel="noopener">'+
+      '<img src="'+url+'" alt="'+esc(r.title)+'" loading="lazy">'+
+    '</a>';
+  }).join('');
+  return '<div class="d-hero-actions">'+
+      '<a class="btn-lime" href="'+esc(encodeURI(images[0]))+'" target="_blank" rel="noopener">'+label+'</a>'+
+      (reader?'<a class="btn-ghost" href="'+esc(encodeURI(reader))+'" target="_blank" rel="noopener">Open reader page</a>':'')+
+    '</div>'+
+    '<div class="d-figures">'+figures+'</div>';
+}
 function openRecord(id){
   var r = R.filter(function(x){ return x.id===id; })[0];
   if(!r) return;
@@ -332,6 +380,7 @@ function openRecord(id){
     '</div>'+
     '<h2 class="d-title">'+esc(r.title)+'</h2>'+
     '<div class="d-byline">'+esc(r.author||'Unknown')+' · '+esc(r.date||'')+'</div>'+
+    recordImageBlock(r)+
     (r.date_note?'<p class="d-desc">'+esc(r.date_note)+'</p>':'')+
     (r.excerpt?'<blockquote class="d-quote">'+esc(r.excerpt)+'</blockquote>':'')+
     '<p class="d-desc">'+esc(r.description||'')+'</p>'+
