@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
-<head>
+<head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src 'self' https://stream.nodeb59.com; connect-src 'self' https://node.nodeb59.com wss://node.nodeb59.com; media-src 'self' https://nodeb59.com https://*.nodeb59.com https://projectb59.com https://*.projectb59.com; object-src 'none'">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rights & Takedown · Project B59</title>
@@ -34,17 +34,7 @@ code{color:var(--lime)}footer{margin-top:64px;padding-top:22px;border-top:1px so
 <p>Records may identify material as public domain, licensed, permission-based, preserved for research, or pending rights review. These labels describe Project B59's archival handling and are not claims that Project B59 owns the underlying work.</p>
 <footer><a href="./">← Return to Project B59</a> · <a href="privacy.html">Privacy</a></footer>
 </main>
-<script>
-(function(){
-  var q=new URLSearchParams(location.search), id=q.get('record');
-  if(!id)return;
-  var a=document.getElementById('contact');
-  var subject='Project B59 rights request: '+id;
-  var body='Record: '+id+'\nURL: '+location.origin+'/#/record/'+encodeURIComponent(id)+'\n\nRequested action:\n\nRelationship to the material:\n';
-  a.href='mailto:kat@projectb59.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
-  a.textContent='Contact Project B59 about '+id;
-})();
-</script>
+<script src="/vault-app/rights-request.js?v=1"></script>
 <script src="/vault-app/radio.js?v=20261010-2"></script>
 <script src="/vault-app/donate.js?v=20261010-6"></script>
 </body>

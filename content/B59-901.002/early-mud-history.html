@@ -1,51 +1,50 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>B59-901.002 · Early MUD History</title>
-<style>
-  :root{--bg:#0A0E1A;--panel:#0E1426;--lime:#CBEE1B;--cyan:#2CD4F2;--amber:#FFB627;--paper:#EDEAE0;--dim:#9AA0AE;--hair:rgba(237,234,224,.14)}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--paper);font-family:"Newsreader",Georgia,serif;line-height:1.65;padding:5vh 20px 12vh}
-  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
-  main{max-width:720px;margin:0 auto}
-  .call{font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.1em;color:var(--cyan)}
-  h1{font-size:clamp(30px,5vw,46px);font-weight:500;line-height:1.08;letter-spacing:-.01em;margin:14px 0 6px}
-  .by{font-family:ui-monospace,monospace;font-size:13px;color:var(--dim);margin-bottom:26px}
-  .lede{font-size:19px;color:var(--paper);border-left:2px solid var(--amber);padding:14px 20px;background:rgba(255,182,39,.05);font-style:italic;margin-bottom:30px}
-  h2{font-size:13px;font-family:ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:34px 0 12px;font-weight:600}
-  p{color:#cfd3dc;margin-bottom:16px;font-size:16.5px}
-  .fn{font-family:ui-monospace,monospace;font-size:13px;color:var(--dim);background:var(--panel);border:1px solid var(--hair);padding:16px 18px;line-height:1.7;white-space:pre-wrap}
-  a{color:var(--cyan)}
-  .cite{font-family:ui-monospace,monospace;font-size:12.5px;color:var(--dim);border-top:1px solid var(--hair);margin-top:40px;padding-top:18px;line-height:1.7}
-  .back{display:inline-block;margin-bottom:28px;font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.06em;color:var(--dim)}
-</style>
-</head>
-<body>
-<main>
-  <a class="back" href="../../#/record/B59-901.002">← back to the archive</a>
-  <div class="call">B59-901.002 · WRITING · VIRTUAL WORLDS &amp; MUDs</div>
-  <h1>Early MUD History</h1>
-  <div class="by">Richard Bartle · Usenet, 15 November 1990</div>
-
-  <div class="lede">The very first MUD was written by Roy Trubshaw in MACRO-10. Date-wise, it was Autumn 1978.</div>
-
-  <p>Every multiplayer virtual world, from text MUDs to the graphical MMOs, traces back to one program: MUD, written by Roy Trubshaw and Richard Bartle at the University of Essex between 1978 and 1980. By 1990 the origin story was already being garbled in Usenet retellings, and this post is Bartle setting the record straight while the participants were still around to ask.</p>
-  <p>The details matter because they establish the pattern the whole genre inherited: a shared, persistent database of rooms and objects; a separate world-definition language (MUDDL) so content could be authored without recompiling; a wizard tier that started life as debug mode; and external players dialling in over early packet-switched links. Trubshaw built the engine; Bartle, by his own account here, wrote most of what made it a game.</p>
-  <p>This snapshot is the text of the 15 November 1990 post as preserved on Bartle’s own site. His longer academic treatment of player motivation, "Hearts, Clubs, Diamonds, Spades," is catalogued separately as B59-901.006.</p>
-
-  <h2>Full text — primary source</h2>
-  <div class="fn">From: Richard@tharr.UUCP (Richard Bartle)
+<HTML>
+	<!--    Author: Dr Richard A. Bartle                            -->
+	<!--    File:   mudhist                                         -->
+<HEAD><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src 'self' https://stream.nodeb59.com; connect-src 'self' https://node.nodeb59.com wss://node.nodeb59.com; media-src 'self' https://nodeb59.com https://*.nodeb59.com https://projectb59.com https://*.projectb59.com; object-src 'none'">
+	<TITLE>Richard A. Bartle: Early MUD History</TITLE>
+	<LINK REV="made" HREF="mailto:richard@mud.co.uk">
+	
+</HEAD>
+<body TEXT="#834400" LINK="#003300" VLINK="#831100" BGCOLOR="#FFFF99" BACKGROUND="original-files/column.gif" LEFTMARGIN="0">
+	<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0" ALIGN="bleedleft" WIDTH="100%">
+		<TR ALIGN="left" VALIGN="top">
+			<TD ALIGN="left" VALIGN="top" WIDTH="80">
+				
+				<BR CLEAR="all">
+				<img BORDER="0" WIDTH="80" HEIGHT="1" SRC="original-files/80column.gif">
+			</TD>
+			<TD ALIGN="left" VALIGN="top">
+				<TABLE BORDER="0" CELLPADDING="0" CELLSPACING="0" ALIGN="bleedleft" WIDTH="100%">
+					<TR>
+						<TD ALIGN="left">
+							<BIG><CITE>Early MUD History</CITE></BIG>
+						</TD>
+						<TD ALIGN="right">
+							<a HREF="https://mud.co.uk/richard/academic.htm">
+							<img BORDER="0" WIDTH="40" HEIGHT="40" ALT="Hat" ALIGN="right" SRC="original-files/academic.gif"></A>
+						</TD>
+					</TR>
+				</TABLE>
+				<HR SIZE="3" NOSHADE>
+			</TD>
+		</TR>
+		<TR>
+			<TD>
+			</TD>
+			<TD WIDTH="100%">
+				<!-- Content... -->
+<PRE>
+From: Richard@tharr.UUCP (Richard Bartle)
 Subject: Early MUD history.
 Date: 15 Nov 90 19:00:55 GMT
 
 abermud@ed.ac.uk (Alan Cox) writes:
-&gt; The history of MUDs all starts in the UK, about 1979. Roy Trubshaw, a
-&gt; student at Essex University, started writing MUD, a game written in BCPL
-&gt; on a DEC-10. Along with Richard Bartle, who tidied up the system and added
-&gt; a very crude database compiler for it, they produced a very good combat
-&gt; game for it.
+> The history of MUDs all starts in the UK, about 1979. Roy Trubshaw, a
+> student at Essex University, started writing MUD, a game written in BCPL
+> on a DEC-10. Along with Richard Bartle, who tidied up the system and added
+> a very crude database compiler for it, they produced a very good combat
+> game for it.
 
 Since most of this "early history" stuff got passed down by word of mouth,
 here's how it "really" happened...
@@ -115,7 +114,7 @@ any other references to it, so I don't know how MUD-like it was.
 
 	MUD only had one database for the first couple of years, then I
 took out all the "generic" bits (eg. get/drop/quit commands, spells, common
-objects like doors &amp; keys) and put them into a set of include files. I
+objects like doors & keys) and put them into a set of include files. I
 then wrote another game called Valley, using the MUD interpreter and the
 include files, but with another set of rooms and puzzles. Although I'm only
 a year younger than Roy, I was able to stay on at Essex and work on the system
@@ -147,9 +146,25 @@ days, so I won't! Suffice to say that the original game was licensed to
 CompuServe, where it still runs to this day, labouring under the name of
 "British Legends".
 
-Richard Bartle.</div>
-
-  <div class="cite">SOURCE &mdash; Richard Bartle, "Early MUD history," Usenet post, 15 November 1990.<br>Archived by Modulo 59 · Project B59 for permanent preservation. Text mirrored from mud.co.uk/richard/mudhist.htm.</div>
-</main>
-</body>
-</html>
+Richard Bartle.
+</PRE>
+				<!-- ...Content -->
+			</TD>
+		</TR>
+		<TR>
+			<TD VALIGN="bottom" ALIGN="left" WIDTH="80">
+			</TD>
+			<TD VALIGN="bottom" ALIGN="left">
+				<HR SIZE="3" NOSHADE>
+				<SMALL>
+					Copyright &copy
+					<a HREF="https://mud.co.uk/richard/home.htm"><PERSON>Richard A. Bartle</PERSON></A>
+					(<A HREF="mailto:richard@mud.co.uk">richard@mud.co.uk</A>)
+					<BR>
+					21<SUP>st</SUP> January 1999: mudhist.htm
+				</SMALL>
+			</TD>
+		</TR>
+	</TABLE>
+</BODY>
+</HTML>

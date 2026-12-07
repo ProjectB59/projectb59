@@ -1,42 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>B59-302.009 · Announcement: “CYPHERNOMICON” FAQ Available</title>
-<style>
-  :root{--bg:#0A0E1A;--panel:#0E1426;--lime:#CBEE1B;--cyan:#2CD4F2;--amber:#FFB627;--paper:#EDEAE0;--dim:#9AA0AE;--hair:rgba(237,234,224,.14)}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--paper);font-family:"Newsreader",Georgia,serif;line-height:1.65;padding:5vh 20px 12vh}
-  .mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
-  main{max-width:720px;margin:0 auto}
-  .call{font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.1em;color:var(--cyan)}
-  h1{font-size:clamp(30px,5vw,46px);font-weight:500;line-height:1.08;letter-spacing:-.01em;margin:14px 0 6px}
-  .by{font-family:ui-monospace,monospace;font-size:13px;color:var(--dim);margin-bottom:26px}
-  .lede{font-size:19px;color:var(--paper);border-left:2px solid var(--amber);padding:14px 20px;background:rgba(255,182,39,.05);font-style:italic;margin-bottom:30px}
-  h2{font-size:13px;font-family:ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--dim);margin:34px 0 12px;font-weight:600}
-  p{color:#cfd3dc;margin-bottom:16px;font-size:16.5px}
-  .fn{font-family:ui-monospace,monospace;font-size:13px;color:var(--dim);background:var(--panel);border:1px solid var(--hair);padding:16px 18px;line-height:1.7;white-space:pre-wrap;overflow-x:auto}
-  a{color:var(--cyan)}
-  .note{font-family:ui-monospace,monospace;font-size:12.5px;color:var(--dim);background:rgba(44,212,242,.05);border:1px solid var(--hair);padding:12px 16px;line-height:1.6;margin:18px 0}
-  .cite{font-family:ui-monospace,monospace;font-size:12.5px;color:var(--dim);border-top:1px solid var(--hair);margin-top:40px;padding-top:18px;line-height:1.7}
-  .back{display:inline-block;margin-bottom:28px;font-family:ui-monospace,monospace;font-size:12px;letter-spacing:.06em;color:var(--dim)}
-</style>
-</head>
-<body>
-<main>
-  <a class="back" href="../../#/record/B59-302.009">← back to the archive</a>
-  <div class="call">B59-302.009 · WRITING · CYPHERNOMICON</div>
-  <h1>Announcement: “CYPHERNOMICON” FAQ Available</h1>
-  <div class="by">Timothy C. May · 1994-09-11</div>
-
-  <div class="lede">The FAQ I've been working on for many months is now available by anonymous ftp, details below.</div>
-
-  <p>This is the companion to the Cyphernomicon itself: the moment May handed the FAQ to the list. It is a useful gloss on the document, because May says plainly what he thinks it does well and badly, and why he made the design choices he did, a single flat file, no web version, no claim to authority.</p>
-  <p>The aside that the list mail had been down for days is a period detail worth keeping. The cypherpunks infrastructure in 1994 was one mailing list on one machine (toad.com) and a scattering of personal accounts; an outage at Netcom could take the whole conversation offline.</p>
-
-  <h2>Full text</h2>
-  <div class="fn">From: tcmay@netcom.com (Timothy C. May)
+<!DOCTYPE html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src 'self' https://stream.nodeb59.com; connect-src 'self' https://node.nodeb59.com wss://node.nodeb59.com; media-src 'self' https://nodeb59.com https://*.nodeb59.com https://projectb59.com https://*.projectb59.com; object-src 'none'"><meta charset="utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="shortcut icon" href="original-files/favicon.ico" /><link rel="apple-touch-icon" sizes="57x57" href="original-files/apple-icon-57x57.png"><link rel="apple-touch-icon" sizes="60x60" href="original-files/apple-icon-60x60.png"><link rel="apple-touch-icon" sizes="72x72" href="original-files/apple-icon-72x72.png"><link rel="apple-touch-icon" sizes="76x76" href="original-files/apple-icon-76x76.png"><link rel="apple-touch-icon" sizes="114x114" href="original-files/apple-icon-114x114.png"><link rel="apple-touch-icon" sizes="120x120" href="original-files/apple-icon-120x120.png"><link rel="apple-touch-icon" sizes="144x144" href="original-files/apple-icon-144x144.png"><link rel="apple-touch-icon" sizes="152x152" href="original-files/apple-icon-152x152.png"><link rel="apple-touch-icon" sizes="180x180" href="original-files/apple-icon-180x180.png"><link rel="icon" type="image/png" sizes="192x192" href="original-files/android-icon-192x192.png"><link rel="icon" type="image/png" sizes="32x32" href="original-files/favicon-32x32.png"><link rel="icon" type="image/png" sizes="96x96" href="original-files/favicon-96x96.png"><link rel="icon" type="image/png" sizes="16x16" href="original-files/favicon-16x16.png"><link rel="manifest" href="https://mailing-list-archive.cryptoanarchy.wiki/manifest.json"><meta name="msapplication-TileColor" content="#ffffff"><meta name="msapplication-TileImage" content="/ms-icon-144x144.png"><meta name="theme-color" content="#ffffff"><title>cryptoanarchy.wiki - Cypherpunks Mailing List Archive</title><meta name="author" content="cryptoanarchy.wiki" /><meta name="description" content="8f07f2b2a37bd7f1bdadfb81e1ef76667ef5858fff3e90f56b50726e44f33a82" /><meta name="keywords" content="8f07f2b2a37bd7f1bdadfb81e1ef76667ef5858fff3e90f56b50726e44f33a82, cryptoanarchy.wiki - Cypherpunks Mailing List Archive, " /><link rel="alternate" type="application/rss+xml" title="RSS" href="https://mailing-list-archive.cryptoanarchy.wiki/feed.xml"><meta content="" property="fb:app_id"><meta content="cryptoanarchy.wiki - Cypherpunks Mailing List Archive" property="og:site_name"><meta content="8f07f2b2a37bd7f1bdadfb81e1ef76667ef5858fff3e90f56b50726e44f33a82" property="og:title"><meta content="article" property="og:type"><meta content="Arise, you have nothing to lose but your barbed wire fences!" property="og:description"><meta content="http://localhost:4000/archive/1994/09/8f07f2b2a37bd7f1bdadfb81e1ef76667ef5858fff3e90f56b50726e44f33a82/" property="og:url"><meta content="2018-06-27T00:58:45+02:00" property="article:published_time"><meta content="http://localhost:4000/about/" property="article:author"><meta content="http://localhost:4000/static/img/avatar.jpg" property="og:image"><meta name="twitter:card" content="summary"><meta name="twitter:site" content="@_cryptoanarchy"><meta name="twitter:creator" content="@_cryptoanarchy"><meta name="twitter:title" content="8f07f2b2a37bd7f1bdadfb81e1ef76667ef5858fff3e90f56b50726e44f33a82"><meta name="twitter:url" content="http://localhost:4000/archive/1994/09/8f07f2b2a37bd7f1bdadfb81e1ef76667ef5858fff3e90f56b50726e44f33a82/"><meta name="twitter:description" content="Arise, you have nothing to lose but your barbed wire fences!"><link href="original-files/53ea6525-font-awesome.min.css" rel="stylesheet" integrity="sha384-T8Gy5hrqNKT+hzMclPo118YTQO6cYprQmhrYwIiQ/3axmI1hQomh7Ud2hPOy8SP1" crossorigin="anonymous"><link rel="stylesheet" href="original-files/syntax.css"><link href="original-files/bootstrap.min.css" rel="stylesheet"><link href="original-files/css.css" rel="stylesheet" type="text/css"><link rel="stylesheet" href="original-files/super-search.css"><link rel="stylesheet" href="original-files/thickbox.css"><link rel="stylesheet" href="original-files/projects.css"><link rel="stylesheet" href="original-files/12690a77-main.css"><body><div class="container"><div class="col-sm-3"><div class="fixed-condition"> <a href="https://mailing-list-archive.cryptoanarchy.wiki/"><img class="profile-avatar" src="original-files/avatar.jpg" height="75px" width="75px" /></a><h1 class="author-name"><a href="https://mailing-list-archive.cryptoanarchy.wiki/">cryptoanarchy.wiki</a></h1><div class="profile-about"> Arise, you have nothing to lose but your barbed wire fences!</div><div class="social"><ul><li><a href="https://twitter.com/_cryptoanarchy" target="_blank"><i class="fa fa-twitter"></i></a><li><a href="https://www.facebook.com/cryptoanarchy.wiki" target="_blank"><i class="fa fa-facebook"></i></a><li><a href="https://github.com/cryptoanarchywiki" target="_blank"><i class="fa fa-github"></i></a></ul></div><hr /><ul class="sidebar-nav"> <strong>Navigation</strong><li><a href="https://cryptoanarchy.wiki/">Return to cryptoanarchy.wiki</a><li><a href="https://mailing-list-archive.cryptoanarchy.wiki/">Archive Home</a><li><a href="https://mailing-list-archive.cryptoanarchy.wiki/archive/">Posts by Year</a><li><a href="https://mailing-list-archive.cryptoanarchy.wiki/authors/by-posts/">Authors by Post Number</a><li><a href="https://mailing-list-archive.cryptoanarchy.wiki/authors/notable/">Notable Authors</a></ul><hr><ul class="sidebar-nav"> <strong>Similar Resources</strong><li><a class="about" href="https://lopp.net/bitcoin.html" target="_blank">Lopp's Bitcoin Resources</a><li><a class="about" href="https://nakamotoinstitute.org/" target="_blank">Satoshi Nakamoto Institute</a><li><a class="about" href="https://www.activism.net/cypherpunk/" target="_blank">Activism.net: Cypherpunks</a></ul></div></div><div class="col-sm-8 col-offset-1 main-layout"><h1 id="1994-09-11---announcement-cyphernomicon-faq-available">1994-09-11 - Announcement: “CYPHERNOMICON” FAQ available</h1><h2 id="header-data">Header Data</h2><p>From: tcmay<span>@</span>netcom.com (Timothy C. May)<br /> To: cypherpunks@toad.com<br /> Message Hash: 8f07f2b2a37bd7f1bdadfb81e1ef76667ef5858fff3e90f56b50726e44f33a82<br /> Message ID: &lt;199409112025.NAA08719@netcom15.netcom.com&gt;<br /> Reply To: <em>N/A</em><br /> UTC Datetime: 1994-09-11 20:26:13 UTC<br /> Raw Date: Sun, 11 Sep 94 13:26:13 PDT<br /><h2 id="raw-message">Raw message</h2><div class="highlighter-rouge"><div class="highlight"><pre class="highlight"><code>From: tcmay@netcom.com (Timothy C. May)
 Date: Sun, 11 Sep 94 13:26:13 PDT
 To: cypherpunks@toad.com
 Subject: Announcement: "CYPHERNOMICON" FAQ available
@@ -187,9 +149,8 @@ tcmay@netcom.com       | anonymous networks, digital pseudonyms, zero
 W.A.S.T.E.: Aptos, CA  | black markets, collapse of governments.
 Higher Power: 2^859433 | Public Key: PGP and MailSafe available.
 "National borders are just speed bumps on the information superhighway."
-</div>
 
-  <div class="cite">SOURCE — Timothy C. May, message to cypherpunks@toad.com, 11 September 1994. Archived at mailing-list-archive.cryptoanarchy.wiki.<br>Archived by Modulo 59 · Project B59 for permanent preservation. SHA-256 of the source snapshot is recorded in the archive entry for B59-302.009.</div>
-</main>
-</body>
-</html>
+
+
+
+</code></pre></div></div><h2 id="thread">Thread</h2><ul><li><p>Return to <a href="https://mailing-list-archive.cryptoanarchy.wiki/archive/1994/09">September 1994</a><li><p>Return to “<a href="https://mailing-list-archive.cryptoanarchy.wiki/authors/tcmay_at_netcom_com_timothy_c_may_">tcmay<span>@</span>netcom.com (Timothy C. May)</a>”<li><p>1994-09-11 (Sun, 11 Sep 94 13:26:13 PDT) - Announcement: “CYPHERNOMICON” FAQ available - <em>tcmay@netcom.com (Timothy C. May)</em></ul><footer> - <a href="https://github.com/cryptoanarchywiki/mailing-list-archive">https://github.com/cryptoanarchywiki/mailing-list-archive</a></footer></div></div>     

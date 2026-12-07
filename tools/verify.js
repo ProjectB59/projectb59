@@ -14,7 +14,18 @@ const failures = [];
 function fail(msg) { failures.push(msg); }
 
 function sameChanges(a, b) {
-  return JSON.stringify(a || []) === JSON.stringify(b || []);
+  const left = a || [];
+  const right = b || [];
+  if (left.length !== right.length) return false;
+  for (let i = 0; i < left.length; i++) {
+    if ((left[i].what || '') !== (right[i].what || '')) return false;
+    if ((left[i].why || '') !== (right[i].why || '')) return false;
+    // A squash merge replaces branch SHAs. When both sides name the same
+    // commit, the date has to match too. A null commit is the branch diff,
+    // and it still matches the squash commit's description.
+    if (left[i].commit && left[i].commit === right[i].commit && (left[i].date || '') !== (right[i].date || '')) return false;
+  }
+  return true;
 }
 
 const records = lib.loadRecords();
@@ -137,7 +148,7 @@ function walk(dir) {
       return;
     }
     if (known.has(rel)) return;
-    const head = fs.readFileSync(abs).slice(0, 400).toString('utf8');
+    const head = fs.readFileSync(abs).slice(0, 2500).toString('utf8');
     if (/http-equiv="refresh"|This record was reclassif/i.test(head)) return;
     const oldId = rel.split('/')[1];
     const target = redirect[oldId];
@@ -149,6 +160,16 @@ function walk(dir) {
   });
 }
 walk(path.join(lib.ROOT, 'content'));
+
+records.forEach(function (record) {
+  const share = path.join(lib.ROOT, 'record', record.id);
+  if (!fs.existsSync(share)) fail('missing share page record/' + record.id);
+  else {
+    const page = fs.readFileSync(share, 'utf8');
+    if (page.indexOf('https://projectb59.com/record/' + record.id) < 0) fail('share page record/' + record.id + ' has no canonical card url');
+    if (page.indexOf('property="og:image"') < 0) fail('share page record/' + record.id + ' has no card image');
+  }
+});
 
 const indexOut = path.join(lib.ROOT, 'vault-app/fulltext-index.json');
 const indexTmp = path.join(lib.ROOT, '.fulltext-index-check.json');
@@ -170,6 +191,36 @@ records.forEach(function (record) {
 });
 if (FULL_COPY_WITHOUT_RIGHTS === 'fail') rightsWarnings.forEach(fail);
 else if (rightsWarnings.length) console.log('rights warning (' + rightsWarnings.length + ', not blocking): ' + FULL_COPY_WITHOUT_RIGHTS);
+
+const offsite = require('./offsite');
+const servedPages = offsite.listTargets();
+servedPages.targets.forEach(function (target) {
+  const html = fs.readFileSync(path.join(lib.ROOT, target.rel), 'utf8');
+  offsite.problemsIn(html, { appScripts: target.appScripts }).forEach(function (problem) {
+    fail(target.rel + ' off-site load: ' + problem);
+  });
+});
+console.log('served html checked for off-site scripts, frames, stylesheets, fonts, images, and trackers: ' + servedPages.targets.length);
+servedPages.targets.forEach(function (target) {
+  const html = fs.readFileSync(path.join(lib.ROOT, target.rel), 'utf8');
+  const found = html.match(/Content-Security-Policy" content="([^"]+)"/);
+  if (found && found[1] !== offsite.CSP) fail(target.rel + ' content security policy is not the site policy');
+});
+const radioSrc = fs.readFileSync(path.join(lib.ROOT, 'vault-app/radio.js'), 'utf8');
+const radioHosts = [];
+const radioRe = /https?:\/\/([^\/'")\s]+)/g;
+let radioMatch;
+while ((radioMatch = radioRe.exec(radioSrc))) {
+  if (radioHosts.indexOf(radioMatch[1]) < 0) radioHosts.push(radioMatch[1]);
+}
+const firstPartyRadio = /^(.*\.)?(nodeb59\.com|projectb59\.com)$/i;
+radioHosts.forEach(function (host) {
+  if (firstPartyRadio.test(host)) return;
+  if (offsite.CSP.indexOf(host) !== -1) fail('content security policy allows third-party radio host ' + host);
+});
+if (offsite.CSP.indexOf('https://stream.nodeb59.com') < 0) fail('content security policy does not allow the Channel 59 player');
+if (offsite.CSP.indexOf('https://node.nodeb59.com') < 0 || offsite.CSP.indexOf('wss://node.nodeb59.com') < 0) fail('content security policy does not allow the node status poll and live IRC');
+console.log('radio hosts: ' + radioHosts.join(', '));
 
 if (failures.length) {
   console.error('\n' + failures.length + ' mismatch' + (failures.length === 1 ? '' : 'es') + ':');

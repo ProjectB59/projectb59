@@ -23,8 +23,8 @@
   msg.style.cssText = 'flex:1 1 320px;min-width:260px;';
   msg.innerHTML =
     '🔒 The Archive keeps only <b>essential local storage</b> for your preferences ' +
-    '(radio, settings). It loads Google Fonts and, if you open them, third-party embeds ' +
-    '(the Channel 59 stream and live IRC) that may set their own cookies. ' +
+    '(radio, settings). Typefaces are files on this site, not a request to Google. ' +
+    'Live IRC, if you open it, connects to our own server. ' +
     '<b>No tracking, no analytics, and we never sell your data.</b> ' +
     '<a href="privacy.html" style="color:#AEC44E;text-decoration:underline;">Privacy &amp; Cookie Policy</a>.';
   bar.appendChild(msg);
