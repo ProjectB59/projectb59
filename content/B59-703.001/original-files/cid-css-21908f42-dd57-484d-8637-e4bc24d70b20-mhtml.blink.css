@@ -1,0 +1,47 @@
+@charset "utf-8";
+
+.FixedPositionToC-root { top: 0px; left: 0px; height: 100%; display: flex; max-height: 100vh; transition: opacity 0.25s ease-in-out 0.5s, transform 0.5s ease-in-out 0.5s, height 0.4s ease-in-out, max-height 0.4s ease-in-out; word-break: break-word; padding-top: 22px; flex-direction: column; }
+
+.FixedPositionToC-root .TableOfContentsRow-title { border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor; }
+
+.FixedPositionToC-hover .FixedPositionToC-rowOpacity { opacity: 1; }
+
+.FixedPositionToC-hover .FixedPositionToC-headingOpacity { opacity: 1; }
+
+.FixedPositionToC-hover .FixedPositionToC-tocTitle { opacity: 1; }
+
+.FixedPositionToC-rowWrapper { display: flex; z-index: 1; position: relative; flex-direction: column; }
+
+.FixedPositionToC-rowOpacity { opacity: 0; transition: 0.25s; }
+
+.FixedPositionToC-headingOpacity { opacity: 0; transition: 0.25s; }
+
+.FixedPositionToC-rowDotContainer { display: flex; align-items: center; }
+
+.FixedPositionToC-rowDot { color: light-dark(rgb(97, 97, 97), rgb(213, 213, 213)); height: 9px; z-index: 1; font-size: 9px; background: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)); line-height: 9px; margin-left: 2px; margin-right: 8px; }
+
+.FixedPositionToC-tocWrapper { margin-left: 13px; }
+
+.FixedPositionToC-tocTitle { font-size: 1.3rem; font-family: warnock-pro, Palatino, "Palatino Linotype", "Palatino LT STD", "Book Antiqua", Georgia, serif; font-variant: small-caps; }
+
+.FixedPositionToC-wrapper { display: flex; flex-grow: 1; flex-direction: row; justify-content: space-evenly; }
+
+.FixedPositionToC-progressBarContainer { width: 1px; display: flex; background: light-dark(rgb(189, 189, 189), rgb(129, 129, 129)); overflow-y: clip; margin-right: -4px; margin-bottom: 0px; --scrollAmount: 0%; flex-direction: column; justify-content: space-evenly; }
+
+.FixedPositionToC-progressBar { flex: var(--scrollAmount); display: flex; }
+
+@media (max-width: 959.95px) {
+  .FixedPositionToC-progressBar { margin-left: -8px; margin-right: -8px; }
+}
+
+.FixedPositionToC-progressBar::after { height: var(--windowHeight); content: ""; align-self: end; background: light-dark(rgb(117, 117, 117), rgb(198, 198, 198)); margin-left: -0.5px; padding-left: 2px; }
+
+.FixedPositionToC-unfilledProgressBar { flex: calc(100% - var(--scrollAmount)); width: 1px; }
+
+@media (max-width: 959.95px) {
+  .FixedPositionToC-unfilledProgressBar { margin-left: -8px; margin-right: -8px; }
+}
+
+.FixedPositionToC-rows { display: flex; flex-grow: 1; flex-direction: column; }
+
+.FixedPositionToC-rows .TableOfContentsDivider-divider { margin-left: 4px; }

@@ -1,0 +1,21 @@
+@charset "utf-8";
+
+::highlight(code-hl-comment) { color: light-dark(slategray, rgb(139, 148, 158)); }
+
+::highlight(code-hl-punctuation) { color: light-dark(rgb(153, 153, 153), rgb(139, 148, 158)); }
+
+::highlight(code-hl-property) { color: light-dark(rgb(153, 0, 85), rgb(255, 123, 114)); }
+
+::highlight(code-hl-selector) { color: light-dark(rgb(102, 153, 0), rgb(126, 231, 135)); }
+
+::highlight(code-hl-operator) { color: light-dark(rgb(154, 110, 58), rgb(210, 168, 255)); }
+
+::highlight(code-hl-attr) { color: light-dark(rgb(0, 119, 170), rgb(121, 192, 255)); }
+
+::highlight(code-hl-variable) { color: light-dark(rgb(238, 153, 0), rgb(255, 166, 87)); }
+
+::highlight(code-hl-function) { color: light-dark(rgb(221, 74, 104), rgb(210, 168, 255)); }
+
+::highlight(code-hl-deleted) { background-color: light-dark(rgb(255, 206, 203), rgb(61, 18, 20)); }
+
+::highlight(code-hl-inserted) { background-color: light-dark(rgb(172, 238, 187), rgb(26, 53, 36)); }

@@ -1,0 +1,9 @@
+@charset "utf-8";
+
+.AudioToggle-togglePodcastContainer { color: light-dark(rgb(117, 117, 117), rgb(198, 198, 198)); height: 24px; align-self: center; }
+
+.AudioToggle-audioIcon { width: 28px; height: 28px; padding: 2px; transform: translateY(-2px); }
+
+.AudioToggle-audioIconOn { background: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.08)); border-radius: 3px; }
+
+.AudioToggle-audioIconDisabled { cursor: not-allowed; opacity: 0.5; }

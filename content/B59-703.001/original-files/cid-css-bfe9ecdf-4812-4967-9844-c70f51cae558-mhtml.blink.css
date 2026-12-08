@@ -1,0 +1,5 @@
+@charset "utf-8";
+
+.SideItems-sideItem { width: 100%; position: absolute; transition: top 0.25s ease-in-out; }
+
+.SideItems-sidebar { height: 100%; position: relative; }

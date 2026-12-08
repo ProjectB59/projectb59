@@ -1,0 +1,33 @@
+@charset "utf-8";
+
+.aspectRatioBase { position: relative; display: block; }
+
+.aspectRatioBase::before { content: ""; position: relative; display: block; }
+
+.aspectRatioBase > * { position: absolute; }
+
+storefront-search-field, .pxp-search-field { display: block; position: relative; box-sizing: border-box; font-size: var(--searchFieldFontSize); }
+
+storefront-search-field *, .pxp-search-field * { font-size: inherit; }
+
+storefront-search-field .search-field-container, .pxp-search-field .search-field-container { position: relative; }
+
+storefront-search-field .search-field-container input, .pxp-search-field .search-field-container input { width: 100%; padding: var(--gutter); }
+
+storefront-search-field .search-field-container .search-field-buttons, .pxp-search-field .search-field-container .search-field-buttons { position: absolute; top: 0px; right: 0px; display: flex; align-items: center; height: 100%; z-index: 1; }
+
+storefront-search-field .search-field-container .search-field-buttons button, .pxp-search-field .search-field-container .search-field-buttons button { cursor: pointer; padding: var(--gutter); }
+
+storefront-search-field .search-field-container .search-field-buttons button.search-btn, .pxp-search-field .search-field-container .search-field-buttons button.search-btn { display: block; }
+
+storefront-search-field .search-field-container .search-field-buttons button.reset-btn, .pxp-search-field .search-field-container .search-field-buttons button.reset-btn { display: none; font-size: 10px; }
+
+storefront-search-field .search-field-container .search-field-suggestions, .pxp-search-field .search-field-container .search-field-suggestions { display: none; position: absolute; width: 100%; }
+
+storefront-search-field .search-field-container .search-field-suggestions .search-field-suggestion, .pxp-search-field .search-field-container .search-field-suggestions .search-field-suggestion { padding: var(--gutter); }
+
+storefront-search-field.searched .search-field-buttons button.search-btn, .pxp-search-field.searched .search-field-buttons button.search-btn { display: none; }
+
+storefront-search-field.searched .search-field-buttons button.reset-btn, .pxp-search-field.searched .search-field-buttons button.reset-btn { display: block; }
+
+storefront-search-field.focus .search-field-suggestions, .pxp-search-field.focus .search-field-suggestions { display: block; }

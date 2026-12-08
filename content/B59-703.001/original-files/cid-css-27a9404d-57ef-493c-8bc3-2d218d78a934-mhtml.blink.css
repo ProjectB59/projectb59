@@ -1,0 +1,15 @@
+@charset "utf-8";
+
+.FlashMessages-paper { display: flex; padding: 6px 24px; flex-wrap: wrap; align-items: center; background-color: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)); }
+
+@media (min-width: 960px) {
+  .FlashMessages-paper { max-width: 568px; min-width: 288px; border-radius: 4px; }
+}
+
+@media (max-width: 959.95px) {
+  .FlashMessages-paper { flex-grow: 1; }
+}
+
+.FlashMessages-message { color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); padding: 8px 0px; }
+
+.FlashMessages-action { display: flex; align-items: center; margin-left: auto; margin-right: -8px; padding-left: 24px; }

@@ -1,0 +1,7 @@
+@charset "utf-8";
+
+.PostsPageDate-date { color: inherit; cursor: default; font-size: inherit; }
+
+@media (min-width: 960px) {
+  .PostsPageDate-mobileDate { display: none; }
+}

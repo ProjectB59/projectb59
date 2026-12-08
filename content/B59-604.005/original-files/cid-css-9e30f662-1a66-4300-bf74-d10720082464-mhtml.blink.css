@@ -1,0 +1,7 @@
+@charset "utf-8";
+
+storefront-embeddable-view, .pxp-embeddable-view { display: block; height: 100%; }
+
+storefront-embeddable-view .content, .pxp-embeddable-view .content { height: 100%; overflow-y: auto; }
+
+storefront-embeddable-view .sticky-elements, .pxp-embeddable-view .sticky-elements { position: absolute; width: 100%; z-index: 19; }

@@ -1,0 +1,5 @@
+@charset "utf-8";
+
+.TooltipRef-tooltip { color: rgb(255, 255, 255); padding: 9.1px; z-index: 10000000; font-size: 13px; max-width: 300px; background-color: rgba(75, 75, 75, 0.94); }
+
+.TooltipRef-tooltip img { max-width: 100%; }

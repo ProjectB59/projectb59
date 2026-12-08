@@ -1,0 +1,11 @@
+@charset "utf-8";
+
+.PostActionsButton-root { cursor: pointer; }
+
+@media print {
+  .PostActionsButton-root { display: none; }
+}
+
+.PostActionsButton-icon { cursor: pointer; vertical-align: middle; }
+
+.PostActionsButton-popper { z-index: 1050; position: relative; }

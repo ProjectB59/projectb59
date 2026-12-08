@@ -1,0 +1,21 @@
+@charset "utf-8";
+
+.PostsItemIcons-iconSet { line-height: 1rem; margin-left: 8px; margin-right: 8px; }
+
+.PostsItemIcons-iconSet:empty { display: none; }
+
+.PostsItemIcons-postIcon { margin-right: 4px; }
+
+.PostsItemIcons-icon.PostsItemIcons-icon { top: 3px; color: light-dark(rgb(158, 158, 158), rgb(163, 163, 163)); position: relative; font-size: 15.6px; --icon-size: 15.6px; }
+
+.PostsItemIcons-curatedIcon { top: 3px; color: light-dark(rgb(158, 158, 158), rgb(163, 163, 163)); position: relative; --icon-size: 15.6px; }
+
+.PostsItemIcons-question { color: light-dark(rgb(158, 158, 158), rgb(163, 163, 163)); --icon-size: 15.6px; font-weight: 600; }
+
+.PostsItemIcons-alignmentIcon.PostsItemIcons-alignmentIcon { top: 0px; }
+
+.PostsItemIcons-linkIcon { top: 3px; color: light-dark(rgb(158, 158, 158), rgb(163, 163, 163)); position: relative; --icon-size: 15.6px; }
+
+.PostsItemIcons-recommendationIcon { color: light-dark(rgb(158, 158, 158), rgb(163, 163, 163)); }
+
+.PostsItemIcons-recommendationIcon:hover { opacity: 0.5; }

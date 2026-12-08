@@ -1,0 +1,7 @@
+@charset "utf-8";
+
+.ReactionIcon-reactionSvg { margin-top: 1px; vertical-align: middle; }
+
+.ReactionIcon-invertIfDarkMode { filter: unset; }
+
+.ReactionIcon-invertUnlessDarkMode { filter: invert(1); }

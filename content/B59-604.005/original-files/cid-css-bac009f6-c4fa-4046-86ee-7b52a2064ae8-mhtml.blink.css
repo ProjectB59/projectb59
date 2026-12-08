@@ -1,0 +1,13 @@
+@charset "utf-8";
+
+.aspectRatioBase { position: relative; display: block; }
+
+.aspectRatioBase::before { content: ""; position: relative; display: block; }
+
+.aspectRatioBase > * { position: absolute; }
+
+storefront-content-featured-image { position: relative; display: block; height: 100%; width: 100%; }
+
+storefront-content-featured-image storefront-image { margin-top: var(--contentHeaderMarginTop); padding-bottom: var(--contentHeaderPaddingVert); padding-top: 75%; }
+
+storefront-content-featured-image.ghost > * { background-image: linear-gradient(90deg,var(--ghostColor) 0px,rgb(236,236,236) 40px,var(--ghostColor) 80px); background-size: 80vw; animation: 2s linear 0s infinite normal none running ghost-lines; background-color: var(--ghostColor); border-radius: var(--borderRadius); width: 90%; height: 1.2em; }

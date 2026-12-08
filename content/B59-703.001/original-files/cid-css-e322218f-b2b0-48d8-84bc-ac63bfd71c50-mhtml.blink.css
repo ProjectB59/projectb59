@@ -1,0 +1,7 @@
+@charset "utf-8";
+
+.ReadTime-root { cursor: default; font-size: 15.08px; }
+
+@media print {
+  .ReadTime-root { display: none; }
+}

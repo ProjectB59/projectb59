@@ -1,0 +1,89 @@
+@charset "utf-8";
+
+.LexicalPostEditor-editorContainer { position: relative; font-size: 1.1rem; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1.7; }
+
+.LexicalPostEditor-editorShell { --lexical-editor-min-height: 400px; }
+
+.LexicalPostEditor-editorInner { position: relative; background: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)); border-radius: 4px; }
+
+.LexicalPostEditor-editorInput { resize: none; outline: none; padding: 12px 16px; position: relative; font-size: 1.1rem; min-height: 400px; caret-color: light-dark(rgba(0, 0, 0, 0.87), rgba(255, 255, 255, 0.87)); }
+
+.LexicalPostEditor-editorInput:focus { outline: none; }
+
+.LexicalPostEditor-editorInput p { margin: 0px 0px 1em; }
+
+.LexicalPostEditor-editorInput h1 { font-size: 1.8rem; margin-top: 1em; font-weight: 600; margin-bottom: 0.5em; }
+
+.LexicalPostEditor-editorInput h2 { font-size: 1.5rem; margin-top: 1em; font-weight: 600; margin-bottom: 0.5em; }
+
+.LexicalPostEditor-editorInput h3 { font-size: 1.3rem; margin-top: 1em; font-weight: 600; margin-bottom: 0.5em; }
+
+.LexicalPostEditor-editorInput blockquote { color: light-dark(rgb(97, 97, 97), rgb(213, 213, 213)); margin: 1em 0px; padding: 0.5em 1em; border-left: 4px solid light-dark(rgb(224, 224, 224), rgb(80, 80, 80)); background-color: light-dark(rgb(245, 245, 245), rgb(38, 38, 38)); }
+
+.LexicalPostEditor-editorInput ul, .LexicalPostEditor-editorInput ol { margin: 0px 0px 1em; padding: 0px 0px 0px 1.5em; }
+
+.LexicalPostEditor-editorInput li { margin: 0.25em 0px; }
+
+.LexicalPostEditor-editorInput code { padding: 0.2em 0.4em; font-size: 0.9em; font-family: monospace; border-radius: 4px; background-color: light-dark(rgb(245, 245, 245), rgb(38, 38, 38)); }
+
+.LexicalPostEditor-editorInput pre { margin: 1em 0px; padding: 1em; overflow: auto; border-radius: 4px; background-color: light-dark(rgb(245, 245, 245), rgb(38, 38, 38)); }
+
+.LexicalPostEditor-editorInput a { color: rgb(95, 155, 101); text-decoration: underline; }
+
+.LexicalPostEditor-editorInput strong { font-weight: 600; }
+
+.LexicalPostEditor-editorInput em { font-style: italic; }
+
+.LexicalPostEditor-editorInput .footnote-section { padding: 1em 0px 0px; font-size: 0.9em; border-top: 1px solid light-dark(rgb(224, 224, 224), rgb(80, 80, 80)); list-style: none; margin-top: 2em; counter-reset: footnote-counter 0; }
+
+.LexicalPostEditor-editorInput .footnote-item { gap: 0.5em; display: flex; padding: 0.5em; align-items: flex-start; border-radius: 4px; margin-bottom: 0.5em; background-color: light-dark(rgb(250, 250, 250), rgb(24, 24, 24)); counter-increment: footnote-counter 1; }
+
+.LexicalPostEditor-editorInput .footnote-content { flex: 1 1 0%; }
+
+.LexicalPostEditor-editorInput .footnote-reference { cursor: pointer; }
+
+.LexicalPostEditor-editorInput .footnote-back-link { margin-right: 0.25em; }
+
+.LexicalPostEditor-editorInput .math-tex { cursor: pointer; }
+
+.LexicalPostEditor-editorInput .math-preview { font-family: inherit; }
+
+.LexicalPostEditor-editorInput .math-inline { display: inline-block; vertical-align: middle; }
+
+.LexicalPostEditor-editorInput .math-display { margin: 1em 0px; display: block; padding: 0.5em; text-align: center; }
+
+.LexicalPostEditor-editorInput .spoilers { border: 1px solid light-dark(rgb(224, 224, 224), rgb(80, 80, 80)); margin: 1em 0px; padding: 1em; position: relative; border-radius: 4px; background-color: light-dark(rgb(245, 245, 245), rgb(38, 38, 38)); }
+
+.LexicalPostEditor-editorInput .elicit-binary-prediction-wrapper { margin: 1em 0px; }
+
+.LexicalPostEditor-editorInput table { width: auto; border: 1px solid light-dark(rgb(224, 224, 224), rgb(80, 80, 80)); margin: 1em 0px; border-collapse: collapse; }
+
+.LexicalPostEditor-editorInput th, .LexicalPostEditor-editorInput td { border: 1px solid light-dark(rgb(224, 224, 224), rgb(80, 80, 80)); padding: 8px 12px; position: relative; min-width: 50px; vertical-align: top; }
+
+.LexicalPostEditor-editorInput th { text-align: left; font-weight: 600; background-color: light-dark(rgb(245, 245, 245), rgb(38, 38, 38)); }
+
+.LexicalPostEditor-editorInput td { background-color: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)); }
+
+.LexicalPostEditor-editorInput td.table-cell-selected, .LexicalPostEditor-editorInput th.table-cell-selected { background-color: rgb(127, 175, 131); }
+
+.LexicalPostEditor-editorInput .table-cell-resizer { top: 0px; right: -2px; width: 4px; bottom: 0px; cursor: col-resize; position: absolute; background-color: transparent; }
+
+.LexicalPostEditor-editorInput .table-cell-resizer:hover { background-color: rgb(95, 155, 101); }
+
+.LexicalPostEditor-editorInput .spoilers::before { top: -10px; left: 10px; color: light-dark(rgb(117, 117, 117), rgb(198, 198, 198)); content: "Spoiler"; padding: 0px 4px; position: absolute; font-size: 0.75em; font-weight: 500; background-color: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)); }
+
+.LexicalPostEditor-editorInput .footnote-back-link a { color: rgb(95, 155, 101); text-decoration: none; }
+
+.LexicalPostEditor-editorInput .footnote-back-link a:hover { text-decoration: underline; }
+
+.LexicalPostEditor-editorInput .footnote-reference a { color: rgb(95, 155, 101); text-decoration: none; }
+
+.LexicalPostEditor-editorInput .footnote-reference a:hover { text-decoration: underline; }
+
+.LexicalPostEditor-editorInput .footnote-item::before { content: counter(footnote-counter) ". "; min-width: 1.5em; text-align: right; flex-shrink: 0; }
+
+.LexicalPostEditor-editorInput pre code { padding: 0px; background-color: transparent; }
+
+.LexicalPostEditor-editorInputComment { min-height: 100px; }
+
+.LexicalPostEditor-editorPlaceholder { top: 12px; left: 16px; color: light-dark(rgb(158, 158, 158), rgb(163, 163, 163)); display: inline-block; overflow: hidden; position: absolute; font-size: 1.1rem; user-select: none; text-overflow: ellipsis; pointer-events: none; }

@@ -1,0 +1,45 @@
+@charset "utf-8";
+
+.CommentsItemMeta-root { color: light-dark(rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.5)); display: flex; row-gap: 6px; position: relative; flex-wrap: wrap; align-items: center; padding-top: 0.6em; margin-right: 20px; margin-bottom: 8px; }
+
+.CommentsItemMeta-root > div { margin-right: 5px; }
+
+.CommentsItemMeta-root a:hover, .CommentsItemMeta-root a:active { text-decoration: none; color: light-dark(rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.3)) !important; }
+
+.CommentsItemMeta-sideCommentMeta { display: flex; align-items: baseline; }
+
+.CommentsItemMeta-metaNotice { color: rgb(105, 136, 110); font-size: 1rem; font-style: italic; margin-left: 4px; }
+
+.CommentsItemMeta-collapse { display: flex; opacity: 0.8; font-size: 0.8rem; line-height: 1rem; margin-right: 5px; padding-bottom: 2px; vertical-align: middle; }
+
+.CommentsItemMeta-collapse span { font-family: monospace; }
+
+.CommentsItemMeta-collapseChevron { width: 15px; transition: transform 0.2s; }
+
+.CommentsItemMeta-collapseChevronOpen { transform: rotate(90deg); }
+
+.CommentsItemMeta-collapseCharacter { transform: translateY(0.75px); }
+
+.CommentsItemMeta-username { margin-right: 6px; }
+
+.CommentsItemMeta-sideCommentMeta .CommentsItemMeta-username { display: inline-block; flex-grow: 1; overflow-x: hidden; flex-shrink: 1; white-space: nowrap; text-overflow: ellipsis; }
+
+.CommentsItemMeta-userMarkers { margin-right: 6px; }
+
+.CommentsItemMeta-moderatorHat { margin-right: 8px; }
+
+.CommentsItemMeta-relevantTags { top: -2px; position: relative; margin-left: 12px; }
+
+.CommentsItemMeta-relevantTags .FooterTag-root:nth-child(n+4) { margin-top: 8px; }
+
+.CommentsItemMeta-relevantTag { margin-top: 4px; }
+
+.CommentsItemMeta-showMoreTags { top: 1px; color: light-dark(rgb(158, 158, 158), rgb(163, 163, 163)); position: relative; font-size: 12px; margin-left: 8px; }
+
+.CommentsItemMeta-rightSection { top: 12px; right: -26px; display: flex; position: absolute; }
+
+.CommentsItemMeta-linkIcon { top: 1px; color: light-dark(rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.5)); margin: 0px 4px; position: relative; --icon-size: 15.6px; vertical-align: top; }
+
+.CommentsItemMeta-linkIconHighlighted { color: rgb(95, 155, 101); stroke: currentcolor; stroke-width: 0.7px; }
+
+.CommentsItemMeta-menu { opacity: 0.35; }

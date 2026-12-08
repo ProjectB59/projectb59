@@ -1,0 +1,5 @@
+@charset "utf-8";
+
+.T3AudioPlayer-embeddedPlayer { margin-bottom: 30px; }
+
+.T3AudioPlayer-hideEmbeddedPlayer { display: none; }

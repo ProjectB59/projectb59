@@ -1,0 +1,23 @@
+@charset "utf-8";
+
+.LexicalComponentPicker-popover { width: 200px; z-index: 9999; position: relative; background: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)); box-shadow: light-dark(rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.3)) 0px 5px 10px; border-radius: 8px; }
+
+.LexicalComponentPicker-list { margin: 0px; padding: 0px; list-style: none; max-height: 400px; overflow-y: scroll; border-radius: 8px; scrollbar-width: none; }
+
+.LexicalComponentPicker-list::-webkit-scrollbar { display: none; }
+
+.LexicalComponentPicker-listItem { cursor: pointer; margin: 0px; outline: none; font-size: 14px; min-width: 180px; border-radius: 8px; }
+
+.LexicalComponentPicker-listItem.selected { background: light-dark(rgb(238, 238, 238), rgb(54, 54, 54)); }
+
+.LexicalComponentPicker-item { color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); border: 0px; cursor: pointer; margin: 0px; display: flex; padding: 8px; font-size: 15px; flex-shrink: 0; line-height: 16px; align-content: center; border-radius: 8px; flex-direction: row; background-color: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)); }
+
+.LexicalComponentPicker-item:first-child { border-radius: 8px 8px 0px 0px; }
+
+.LexicalComponentPicker-item:last-child { border-radius: 0px 0px 8px 8px; }
+
+.LexicalComponentPicker-item:hover { background-color: light-dark(rgb(238, 238, 238), rgb(54, 54, 54)); }
+
+.LexicalComponentPicker-text { display: flex; flex-grow: 1; min-width: 150px; line-height: 20px; }
+
+.LexicalComponentPicker-icon { width: 18px; height: 18px; display: flex; margin-top: 2px; line-height: 16px; user-select: none; margin-right: 8px; background-size: contain; background-repeat: no-repeat; background-position: center center; }

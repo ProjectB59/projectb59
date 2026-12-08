@@ -1,0 +1,9 @@
+@charset "utf-8";
+
+.intercom-launcher { background-color: light-dark(rgb(245, 245, 245), rgb(66, 66, 66)) !important; }
+
+.intercom-lightweight-app { z-index: 1030 !important; }
+
+@media (max-width: 959.95px) {
+  #intercom-container, .intercom-lightweight-app { display: none; }
+}

@@ -1,0 +1,25 @@
+@charset "utf-8";
+
+.AutoEmailSubscribeCheckbox-root { display: flex; align-items: center; }
+
+.AutoEmailSubscribeCheckbox-switchWrapper { color: light-dark(rgba(0, 0, 0, 0.87), rgba(255, 255, 255, 0.87)); cursor: pointer; display: flex; font-size: 15.08px; align-items: center; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; line-height: 18px; }
+
+.AutoEmailSubscribeCheckbox-switchWrapper b, .AutoEmailSubscribeCheckbox-switchWrapper strong { font-weight: 600; }
+
+.AutoEmailSubscribeCheckbox-switchWrapper .ToggleSwitch-root { width: 26px !important; height: 16px !important; min-width: 26px !important; }
+
+.AutoEmailSubscribeCheckbox-switchWrapper .ToggleSwitch-switchOn { left: -4px; }
+
+.AutoEmailSubscribeCheckbox-switch { opacity: 0.75; margin-right: 8px; }
+
+.AutoEmailSubscribeCheckbox-switch .ToggleSwitch-handle { width: 12px; height: 12px; }
+
+.AutoEmailSubscribeCheckbox-label { color: rgb(105, 136, 110); font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+
+.AutoEmailSubscribeCheckbox-label b, .AutoEmailSubscribeCheckbox-label strong { font-weight: 600; }
+
+.AutoEmailSubscribeCheckbox-disabled { filter: grayscale(100%); opacity: 0.7; }
+
+@media (max-width: 599.95px) {
+  .AutoEmailSubscribeCheckbox-hideOnMobile { display: none; }
+}

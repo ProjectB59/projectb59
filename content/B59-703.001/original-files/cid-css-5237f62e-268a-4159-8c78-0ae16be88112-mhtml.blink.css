@@ -1,0 +1,29 @@
+@charset "utf-8";
+
+.LexicalFloatingLinkEditorPlugin-linkEditor { top: 0px; left: 0px; width: 100%; display: flex; opacity: 0; z-index: 10; position: absolute; max-width: 400px; box-shadow: light-dark(rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.3)) 0px 5px 10px; transition: opacity 0.5s; will-change: transform; border-radius: 0px 0px 8px 8px; background-color: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)); }
+
+.LexicalFloatingLinkEditorPlugin-button { width: 20px; cursor: pointer; height: 20px; margin: 0px 2px; display: inline-block; padding: 6px; border-radius: 8px; }
+
+.LexicalFloatingLinkEditorPlugin-button.hovered { background-color: light-dark(rgb(238, 238, 238), rgb(54, 54, 54)); }
+
+.LexicalFloatingLinkEditorPlugin-button i { width: 20px; height: 20px; display: inline-block; vertical-align: -0.25em; background-size: contain; }
+
+.LexicalFloatingLinkEditorPlugin-linkInput { color: light-dark(rgb(97, 97, 97), rgb(213, 213, 213)); width: calc(100% - 24px); border: 0px; margin: 8px 12px; display: block; outline: 0px; padding: 8px 12px; position: relative; font-size: 15px; box-sizing: border-box; font-family: inherit; border-radius: 15px; background-color: light-dark(rgb(238, 238, 238), rgb(54, 54, 54)); }
+
+.LexicalFloatingLinkEditorPlugin-linkView { width: 100%; display: flex; padding: 8px 12px; align-items: center; }
+
+.LexicalFloatingLinkEditorPlugin-linkView a { flex: 1 1 0%; color: rgb(95, 155, 101); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-decoration: none; }
+
+.LexicalFloatingLinkEditorPlugin-linkView a:hover { text-decoration: underline; }
+
+.LexicalFloatingLinkEditorPlugin-linkAction { width: 28px; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; cursor: pointer; height: 28px; display: inline-flex; padding: 4px; background: transparent; align-items: center; margin-left: 4px; border-radius: 4px; justify-content: center; }
+
+.LexicalFloatingLinkEditorPlugin-linkAction:hover { background-color: light-dark(rgb(238, 238, 238), rgb(54, 54, 54)); }
+
+.LexicalFloatingLinkEditorPlugin-linkIcon { width: 16px; height: 16px; display: block; }
+
+.LexicalFloatingLinkEditorPlugin-editContainer { width: 100%; }
+
+.LexicalFloatingLinkEditorPlugin-editUrlRow { display: flex; align-items: center; }
+
+.LexicalFloatingLinkEditorPlugin-linkUrlInput { flex: 1 1 0%; color: light-dark(rgb(97, 97, 97), rgb(213, 213, 213)); border: 0px; margin: 8px 12px; outline: 0px; padding: 8px 12px; font-size: 15px; min-width: 0px; box-sizing: border-box; font-family: inherit; border-radius: 15px; background-color: light-dark(rgb(238, 238, 238), rgb(54, 54, 54)); }

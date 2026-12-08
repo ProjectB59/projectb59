@@ -1,0 +1,5 @@
+@charset "utf-8";
+
+.UserTooltip-root { padding: 0px; background: unset; }
+
+.UserTooltip-overrideTooltip { padding: 0px; max-width: none; }

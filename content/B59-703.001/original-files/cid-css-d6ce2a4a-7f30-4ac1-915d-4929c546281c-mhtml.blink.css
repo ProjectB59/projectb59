@@ -1,0 +1,15 @@
+@charset "utf-8";
+
+.LWPopper-popper { z-index: 10000; position: absolute; }
+
+.LWPopper-default { z-index: 10001; position: relative; }
+
+.LWPopper-tooltip { color: rgb(255, 255, 255); padding: 8px; z-index: 10001; position: relative; font-size: 1rem; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; line-height: 19.8px; border-radius: 3px; background-color: rgba(75, 75, 75, 0.94); }
+
+.LWPopper-tooltip b, .LWPopper-tooltip strong { font-weight: 600; }
+
+.LWPopper-noMouseEvents { pointer-events: none; }
+
+@media (pointer: coarse) {
+  .LWPopper-hideOnTouchScreens { display: none; }
+}

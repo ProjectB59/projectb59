@@ -1,0 +1,117 @@
+@charset "utf-8";
+
+.Header-appBar { color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); width: 100%; display: flex; z-index: 1100; position: static; box-shadow: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.05)) 0px 1px 1px, light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.05)) 0px 1px 1px; box-sizing: border-box; flex-shrink: 0; flex-direction: column; backdrop-filter: blur(4px); background-color: light-dark(rgba(255, 255, 255, 0.65), rgba(0, 0, 0, 0.65)); }
+
+.Header-appBar.Header-blackBackgroundAppBar { background: light-dark(rgba(255, 255, 255, 0.65), rgba(0, 0, 0, 0.65)); box-shadow: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.05)) 0px 1px 1px, light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.05)) 0px 1px 1px; }
+
+.Header-toolbar { display: flex; position: relative; min-height: var(--header-height); align-items: center; padding-left: 16px; padding-right: 16px; }
+
+@media (min-width: 600px) {
+  .Header-toolbar { padding-left: 24px; padding-right: 24px; }
+}
+
+.Header-appBarDarkBackground { color: var(--header-text-color); box-shadow: none; --header-text-color: #fff; --header-contrast-color: #000; }
+
+.Header-appBarDarkBackground .Header-titleLink { color: var(--header-text-color); }
+
+.Header-appBarDarkBackground .HeaderSubtitle-subtitle { color: var(--header-text-color); }
+
+.Header-appBarDarkBackground .SearchBar-searchIcon { color: var(--header-text-color); }
+
+.Header-appBarDarkBackground .ais-SearchBox-input { color: var(--header-text-color); }
+
+.Header-appBarDarkBackground .ais-SearchBox-input::placeholder { color: var(--header-text-color); }
+
+.Header-appBarDarkBackground .KarmaChangeNotifier-starIcon { color: var(--header-text-color); }
+
+.Header-appBarDarkBackground .ColoredNumber-gainedPoints { color: var(--header-text-color); }
+
+.Header-appBarDarkBackground .NotificationsMenuButton-badge { color: var(--header-text-color); }
+
+.Header-appBarDarkBackground .NotificationsMenuButton-buttonClosed { color: var(--header-text-color); }
+
+.Header-appBarDarkBackground .MessagesMenuButton-buttonClosed { color: var(--header-text-color); }
+
+.Header-appBarDarkBackground .UsersMenu-arrowIcon { color: var(--header-text-color); }
+
+.Header-appBarDarkBackground .EAButton-variantContained { color: var(--header-contrast-color); background-color: var(--header-text-color); }
+
+.Header-appBarDarkBackground .EAButton-greyContained { color: var(--header-text-color); background-color: color-mix(in oklab, var(--header-text-color) 15%, var(--header-contrast-color)); }
+
+.Header-appBarDarkBackground .EAButton-greyContained:hover { background-color: color-mix(in oklab, var(--header-text-color) 10%, light-dark(rgba(255,255,255,0),rgba(0,0,0,0))) !important; }
+
+.Header-appBarDarkBackground .EAButton-variantContained:hover { background-color: color-mix(in oklab, var(--header-text-color) 90%, var(--header-contrast-color)); }
+
+.Header-root { height: var(--header-height); }
+
+@media print {
+  .Header-root { display: none; }
+}
+
+.Header-title { top: 3px; color: light-dark(rgba(0, 0, 0, 0.54), rgba(255, 255, 255, 0.54)); display: flex; overflow: hidden; position: relative; flex-grow: 1; flex-shrink: 1; }
+
+.Header-titleLink { color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); height: 19px; display: flex; font-size: 19px; align-items: center; }
+
+.Header-titleLink:hover, .Header-titleLink:active { opacity: 0.7; text-decoration: none; }
+
+.Header-menuButton { margin-left: -8px; margin-right: 8px; }
+
+.Header-icon { width: 24px; height: 24px; }
+
+@media (min-width: 1424px) {
+  .Header-hideLgUp { display: none !important; }
+}
+
+@media (max-width: 1423.95px) {
+  .Header-hideMdDown { display: none !important; }
+}
+
+@media (max-width: 959.95px) {
+  .Header-hideSmDown { display: none !important; }
+}
+
+@media (max-width: 599.95px) {
+  .Header-hideXsDown { display: none !important; }
+}
+
+@media (min-width: 600px) {
+  .Header-hideSmUp { display: none !important; }
+}
+
+@media (min-width: 960px) {
+  .Header-hideMdUp { display: none !important; }
+}
+
+.Header-rightHeaderItems { display: flex; margin-left: auto; margin-right: -8px; }
+
+.Header-searchSSRStandin { min-width: 48px; }
+
+.Header-headroom .headroom { top: unset; left: 0px; right: 0px; z-index: 1300; }
+
+.Header-headroom .headroom--unfixed { position: relative; transform: translateY(0px); }
+
+.Header-headroom .headroom--scrolled { transition: transform 200ms ease-in-out; }
+
+.Header-headroom .headroom--unpinned { position: fixed; transform: translateY(-100%); }
+
+.Header-headroom .headroom--pinned { position: fixed; transform: translateY(0%); }
+
+.Header-headroomPinnedOpen .headroom--unpinned { transform: none !important; }
+
+.Header-headroomPinnedOpen .headroom--unfixed { position: fixed !important; }
+
+@media (min-width: 1280px) {
+  .Header-reserveSpaceForLlmChatSidebar .headroom { width: calc(100% - 500px); }
+}
+
+.Header-headerHeight { --header-height: 64px; }
+
+@media (max-width: 599.95px) {
+  .Header-headerHeight { --header-height: 56px; }
+}
+
+.Header-headerHeightWithBanner { --header-height: 98px; }
+
+@media (max-width: 599.95px) {
+  .Header-headerHeightWithBanner { --header-height: 88px; }
+}

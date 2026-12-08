@@ -1,0 +1,25 @@
+@charset "utf-8";
+
+.CommentSubmit-submit { display: flex; align-items: center; justify-content: end; }
+
+.CommentSubmit-submitQuickTakesNewForm { background: light-dark(rgb(245, 245, 245), rgb(38, 38, 38)); }
+
+.CommentSubmit-formButton { color: rgb(105, 136, 110); font-size: 16px; margin-left: 5px; }
+
+.CommentSubmit-formButton:hover { opacity: 0.5; }
+
+.CommentSubmit-cancelButton { color: light-dark(rgb(189, 189, 189), rgb(129, 129, 129)); }
+
+.CommentSubmit-submitButton { padding: 8px; }
+
+.CommentSubmit-submitMinimalist { height: fit-content; margin-top: auto; margin-bottom: 4px; }
+
+.CommentSubmit-formButtonMinimalist { color: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)); padding: 2px; font-size: 16px; min-width: 28px; min-height: 28px; overflow-x: hidden; margin-left: 5px; background-color: rgb(105, 136, 110); }
+
+.CommentSubmit-formButtonMinimalist:hover { opacity: 0.8; background-color: rgb(105, 136, 110); }
+
+.CommentSubmit-submitSegmented { border-top-right-radius: 0px; border-bottom-right-radius: 0px; }
+
+.CommentSubmit-submitWrapper { display: flex; }
+
+.CommentSubmit-autoEmailSubscribe { margin-left: 4px; margin-right: auto; }

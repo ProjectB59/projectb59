@@ -1,0 +1,11 @@
+@charset "utf-8";
+
+.CommentsList-button { color: rgb(105, 136, 110); }
+
+.CommentsList-commentsListLoadingSpacer { min-height: 100vh; }
+
+.CommentsList-expandOptions { clear: both; color: light-dark(rgb(117, 117, 117), rgb(198, 198, 198)); display: flex; font-size: 14px; margin-top: 24px; align-items: center; margin-bottom: 10px; justify-content: space-between; }
+
+@media (max-width: 599.95px) {
+  .CommentsList-settingsLabel { display: none; }
+}

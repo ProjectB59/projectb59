@@ -1,0 +1,17 @@
+@charset "utf-8";
+
+.CommentsSubmitDropdown-buttonWrapper { display: flex; border-top-right-radius: 0px; border-bottom-right-radius: 0px; }
+
+.CommentsSubmitDropdown-divider { flex: 1 1 0%; height: calc(100% - 12px); opacity: 0.9; margin-top: auto; margin-bottom: auto; }
+
+.CommentsSubmitDropdown-button { color: rgb(105, 136, 110); padding: 6px 2px; min-width: 0px; box-shadow: none; border-radius: 0px; }
+
+.CommentsSubmitDropdown-button:hover { opacity: 0.5; }
+
+.CommentsSubmitDropdown-dropdownIcon { transform: translateY(1px); }
+
+.CommentsSubmitDropdown-popper { margin-top: 6px; }
+
+.CommentsSubmitDropdown-dropdownMenu { border-radius: 3px; background-color: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)); }
+
+.CommentsSubmitDropdown-dropdownItem { padding: 4px 8px; }

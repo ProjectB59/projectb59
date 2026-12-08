@@ -1,0 +1,19 @@
+@charset "utf-8";
+
+.RouteRootClient-main { max-width: 100%; overflow-x: clip; }
+
+.RouteRootClient-mainFullscreen { flex: 1 1 0%; display: flex; min-height: 0px; flex-direction: column; }
+
+.RouteRootClient-centralColumn { grid-area: main; min-height: calc(100vh - var(--header-height)); margin-left: auto; padding-top: 50px; margin-right: auto; }
+
+@media (max-width: 1279.95px) {
+  .RouteRootClient-centralColumn { padding-top: 50px; }
+}
+
+@media (max-width: 959.95px) {
+  .RouteRootClient-centralColumn { padding-top: 10px; padding-left: 8px; padding-right: 8px; }
+}
+
+.RouteRootClient-fullscreen { height: 100%; padding: 0px; }
+
+.RouteRootClient-rightSidebar { grid-area: rightSidebar; }

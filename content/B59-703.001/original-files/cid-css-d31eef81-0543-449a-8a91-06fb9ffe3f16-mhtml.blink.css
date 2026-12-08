@@ -1,0 +1,5 @@
+@charset "utf-8";
+
+.PageBackgroundWrapper-wrapper { position: relative; }
+
+.PageBackgroundWrapper-fullscreen { height: max(100vh, 600px); display: flex; flex-direction: column; }

@@ -1,0 +1,13 @@
+@charset "utf-8";
+
+.CommentBody-commentStyling { max-width: 100%; overflow: hidden; }
+
+.CommentBody-answerStyling { max-width: 100%; overflow: hidden; margin-bottom: 0.5em; }
+
+.CommentBody-answerStyling .read-more-button a, .CommentBody-answerStyling .read-more-button a:hover { text-shadow: none; background-image: none; }
+
+.CommentBody-root { position: relative; }
+
+.CommentBody-root .read-more-button { color: light-dark(rgb(117, 117, 117), rgb(198, 198, 198)); font-size: 0.85em; }
+
+.CommentBody-retracted { text-decoration: line-through; }

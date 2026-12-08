@@ -1,0 +1,18 @@
+@charset "utf-8";
+
+.DelayedLoading-spinner { height: 10px; display: block; max-width: 100px; text-align: center; margin-left: auto; margin-right: auto; }
+
+.DelayedLoading-spinner div { width: 10px; height: 10px; display: inline-block; border-radius: 100%; background-color: light-dark(rgba(0, 0, 0, 0.55), rgba(255, 255, 255, 0.55)); animation: 1.4s ease-in-out 0s infinite normal both running sk-bouncedelay; }
+
+.DelayedLoading-whiteSpinner div { background-color: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)); }
+
+.DelayedLoading-bounce1 { margin-right: 5px; animation-delay: 0.68s !important; }
+
+.DelayedLoading-bounce2 { margin-right: 5px; animation-delay: 0.84s !important; }
+
+.DelayedLoading-bounce3 { margin-right: 0px; animation-delay: 1s !important; }
+
+@-webkit-keyframes sk-bouncedelay { 
+  0%, 80%, 100% { transform: scale(0); }
+  40% { transform: scale(1); }
+}

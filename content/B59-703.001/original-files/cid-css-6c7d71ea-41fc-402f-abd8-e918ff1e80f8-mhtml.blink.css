@@ -1,0 +1,5 @@
+@charset "utf-8";
+
+.CommentBottomCaveats-caveatText { flex-grow: 1; }
+
+.CommentBottomCaveats-blockedReplies { padding: 5px 0px; }

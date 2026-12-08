@@ -1,0 +1,23 @@
+@charset "utf-8";
+
+.FooterTag-root { color: light-dark(rgba(0, 0, 0, 0.9), rgba(255, 255, 255, 0.9)); border: 1px solid light-dark(rgb(238, 238, 238), rgb(54, 54, 54)); cursor: pointer; display: inline-block; padding: 5px 6px; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; border-radius: 3px; background-color: light-dark(rgb(238, 238, 238), rgb(54, 54, 54)); }
+
+.FooterTag-root b, .FooterTag-root strong { font-weight: 600; }
+
+.FooterTag-root:hover { opacity: 1; }
+
+.FooterTag-core { color: light-dark(rgb(117, 117, 117), rgb(198, 198, 198)); border: 1px solid light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.15)); background-color: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)); }
+
+.FooterTag-coreIcon { display: inline-block; position: relative; min-width: 20px; }
+
+.FooterTag-coreIcon svg { top: -13px; fill: light-dark(rgb(117, 117, 117), rgb(198, 198, 198)); left: -4px; width: 20px; height: 18px; position: absolute; }
+
+.FooterTag-score { color: light-dark(rgba(0, 0, 0, 0.7), rgba(255, 255, 255, 0.7)); padding-left: 5px; }
+
+.FooterTag-name { display: inline-block; }
+
+.FooterTag-smallText { font-size: 12px; font-weight: 400; padding-top: 1px; margin-bottom: 0px; padding-bottom: 2px; }
+
+.FooterTag-robotIcon svg { height: 12px; opacity: 0.7; margin-left: 4px; }
+
+.FooterTag-noBackground { border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; padding-top: 3px; padding-bottom: 3px; background-color: transparent; }

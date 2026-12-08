@@ -1,0 +1,26 @@
+@charset "utf-8";
+
+.VoteButton-root { flex: 0 0 auto; color: light-dark(rgb(189, 189, 189), rgb(129, 129, 129)); width: initial; border: 0px; cursor: pointer; height: initial; margin: 0px; display: inline-flex; outline: none; padding: 0px; overflow: visible; position: relative; font-size: inherit; text-align: center; transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); align-items: center; user-select: none; border-radius: 50%; vertical-align: middle; justify-content: center; text-decoration: none; background-color: transparent; appearance: none; -webkit-tap-highlight-color: transparent; }
+
+.VoteButton-root:hover { background-color: transparent; }
+
+.VoteButton-inner { width: 100%; display: flex; align-items: inherit; justify-content: inherit; }
+
+.VoteButton-colorMainPrimary { color: rgb(95, 155, 101); }
+
+.VoteButton-colorMainSecondary { color: rgb(95, 155, 101); }
+
+.VoteButton-colorMainError { color: rgb(191, 54, 12); }
+
+.VoteButton-colorLightPrimary { color: rgb(127, 175, 131); }
+
+.VoteButton-colorLightSecondary { color: rgb(127, 175, 131); }
+
+.VoteButton-colorLightError { color: rgb(203, 94, 60); }
+
+.VoteButton-entering { animation: 1000ms ease 0s 1 normal none running strongVote; transition: opacity 1000ms cubic-bezier(0.74, -0.01, 1, 1); }
+
+@keyframes strongVote { 
+  0% { opacity: 0; }
+  100% { opacity: 0.7; }
+}

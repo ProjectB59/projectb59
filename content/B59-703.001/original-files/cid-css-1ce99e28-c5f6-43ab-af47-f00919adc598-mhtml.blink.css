@@ -1,0 +1,19 @@
+@charset "utf-8";
+
+.PostsUserAndCoauthors-lengthLimited { max-width: 310px; overflow: clip; text-align: right; text-overflow: ellipsis; }
+
+@media (max-width: 599.95px) {
+  .PostsUserAndCoauthors-lengthLimited { max-width: 160px; }
+}
+
+.PostsUserAndCoauthors-lengthLimitedCompact { max-width: 200px; }
+
+.PostsUserAndCoauthors-userMarkers { margin-left: 4px; }
+
+.PostsUserAndCoauthors-lengthUnlimited { display: inline; }
+
+.PostsUserAndCoauthors-topCommentAuthor { color: light-dark(rgb(158, 158, 158), rgb(163, 163, 163)); font-size: 0.95rem; }
+
+.PostsUserAndCoauthors-topAuthorIcon { top: 2px; color: light-dark(rgb(208, 208, 208), rgb(104, 104, 104)); width: 12px; height: 12px; position: relative; margin-left: 2px; margin-right: 4px; }
+
+.PostsUserAndCoauthors-new { color: rgb(95, 155, 101); }

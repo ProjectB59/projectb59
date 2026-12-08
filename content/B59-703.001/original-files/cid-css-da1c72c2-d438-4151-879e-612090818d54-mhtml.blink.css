@@ -1,0 +1,21 @@
+@charset "utf-8";
+
+.CommentsNewForm-rootMinimalist .form-input { width: 100%; margin: 4px 0px 0px; }
+
+.CommentsNewForm-rootMinimalist form { display: flex; flex-direction: row; }
+
+.CommentsNewForm-rootQuickTakes .form-component-EditorFormComponent { padding: 10px; background: light-dark(rgb(245, 245, 245), rgb(38, 38, 38)); border-top-left-radius: 3px; border-top-right-radius: 3px; }
+
+.CommentsNewForm-loadingRoot { opacity: 0.5; }
+
+.CommentsNewForm-form { padding: 10px; }
+
+.CommentsNewForm-formMinimalist { padding: 12px 10px 8px; }
+
+.CommentsNewForm-quickTakesForm { display: flex; flex-direction: column; }
+
+.CommentsNewForm-rateLimitNote { color: light-dark(rgb(66, 66, 66), rgb(232, 232, 232)); padding-top: 4px; }
+
+.CommentsNewForm-modNote { color: light-dark(rgb(66, 66, 66), rgb(232, 232, 232)); padding-top: 4px; }
+
+.CommentsNewForm-moderationGuidelinesWrapper { background-color: light-dark(rgba(0, 0, 0, 0.07), rgba(255, 255, 255, 0.07)); }

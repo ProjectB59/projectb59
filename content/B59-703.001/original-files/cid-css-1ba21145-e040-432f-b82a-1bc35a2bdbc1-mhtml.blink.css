@@ -1,0 +1,23 @@
+@charset "utf-8";
+
+.OverallVoteAxis-overallSection { height: 24px; display: inline-block; padding-top: 0px; }
+
+.OverallVoteAxis-overallSectionBox { outline: light-dark(rgba(72, 94, 144, 0.16), rgba(255, 255, 255, 0.2)) solid 1px; min-width: 60px; text-align: center; margin-left: 8px; border-radius: 2px; }
+
+.OverallVoteAxis-vote { display: inline-block; font-size: 25px; line-height: 0.6; white-space: nowrap; }
+
+.OverallVoteAxis-voteScore { margin: 0px 4px; font-size: 1.1rem; line-height: 1; vertical-align: baseline; }
+
+.OverallVoteAxis-secondarySymbol { font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+
+.OverallVoteAxis-secondaryScore { display: initial; font-size: 1.1rem; margin-left: 2px; margin-right: 14px; }
+
+.OverallVoteAxis-secondaryScoreNumber { margin-left: 3px; }
+
+.OverallVoteAxis-tooltipHelp { font-size: 1rem; font-style: italic; }
+
+.OverallVoteAxis-tooltip { transform: translateY(-10px); }
+
+.OverallVoteAxis-lwTooltip { transform: translateY(-3px); }
+
+.OverallVoteAxis-verticalArrows .OverallVoteAxis-voteScore { display: block; }

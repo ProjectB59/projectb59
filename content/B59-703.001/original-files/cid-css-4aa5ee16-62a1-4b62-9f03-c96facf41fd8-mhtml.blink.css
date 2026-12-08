@@ -1,0 +1,59 @@
+@charset "utf-8";
+
+.LexicalToolbarPlugin-toolbar { top: 0px; height: 36px; display: flex; padding: 4px; z-index: 2; overflow: auto hidden; position: sticky; background: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)); margin-bottom: 1px; vertical-align: middle; border-top-left-radius: 10px; border-top-right-radius: 10px; }
+
+.LexicalToolbarPlugin-toolbarHidden { display: none; }
+
+.LexicalToolbarPlugin-toolbarItem { border: 0px; cursor: pointer; display: flex; padding: 8px; background: none; align-items: center; flex-shrink: 0; border-radius: 10px; vertical-align: middle; justify-content: space-between; }
+
+.LexicalToolbarPlugin-toolbarItem:disabled { cursor: not-allowed; }
+
+.LexicalToolbarPlugin-toolbarItem:hover:not(:disabled) { background-color: light-dark(rgb(238, 238, 238), rgb(54, 54, 54)); }
+
+.LexicalToolbarPlugin-toolbarItem:focus { outline: rgb(95, 155, 101) solid 2px; }
+
+.LexicalToolbarPlugin-toolbarItemSpaced { border: 0px; cursor: pointer; display: flex; padding: 8px; background: none; align-items: center; flex-shrink: 0; margin-right: 2px; border-radius: 10px; vertical-align: middle; justify-content: space-between; }
+
+.LexicalToolbarPlugin-toolbarItemSpaced:disabled { cursor: not-allowed; }
+
+.LexicalToolbarPlugin-toolbarItemSpaced:hover:not(:disabled) { background-color: light-dark(rgb(238, 238, 238), rgb(54, 54, 54)); }
+
+.LexicalToolbarPlugin-toolbarItemSpaced:focus { outline: rgb(95, 155, 101) solid 2px; }
+
+.LexicalToolbarPlugin-toolbarItemActive { background-color: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.1)); }
+
+.LexicalToolbarPlugin-toolbarItemActive i { opacity: 1; }
+
+.LexicalToolbarPlugin-toolbarItemText { color: light-dark(rgb(117, 117, 117), rgb(198, 198, 198)); height: 20px; display: flex; overflow: hidden; font-size: 14px; text-align: left; line-height: 20px; padding-right: 10px; text-overflow: ellipsis; vertical-align: middle; }
+
+.LexicalToolbarPlugin-toolbarItemIcon { width: 20px; height: 20px; display: flex; line-height: 16px; user-select: none; margin-right: 8px; background-size: contain; }
+
+.LexicalToolbarPlugin-formatIcon { width: 18px; height: 18px; display: flex; opacity: 0.6; vertical-align: -0.25em; }
+
+.LexicalToolbarPlugin-toolbarDivider { width: 1px; margin: 0px 4px; background-color: light-dark(rgb(238, 238, 238), rgb(54, 54, 54)); }
+
+.LexicalToolbarPlugin-codeLanguage { width: 150px; border: 0px; cursor: pointer; display: flex; padding: 8px; background: none; align-items: center; flex-shrink: 0; border-radius: 10px; vertical-align: middle; justify-content: space-between; }
+
+.LexicalToolbarPlugin-codeLanguage:disabled { cursor: not-allowed; }
+
+.LexicalToolbarPlugin-codeLanguage:hover:not(:disabled) { background-color: light-dark(rgb(238, 238, 238), rgb(54, 54, 54)); }
+
+.LexicalToolbarPlugin-codeLanguage:focus { outline: rgb(95, 155, 101) solid 2px; }
+
+.LexicalToolbarPlugin-blockControls { border: 0px; cursor: pointer; display: flex; padding: 8px; background: none; align-items: center; flex-shrink: 0; border-radius: 10px; vertical-align: middle; justify-content: space-between; }
+
+.LexicalToolbarPlugin-blockControls:disabled { cursor: not-allowed; }
+
+.LexicalToolbarPlugin-blockControls:hover:not(:disabled) { background-color: light-dark(rgb(238, 238, 238), rgb(54, 54, 54)); }
+
+.LexicalToolbarPlugin-blockControls:focus { outline: rgb(95, 155, 101) solid 2px; }
+
+.LexicalToolbarPlugin-blockControlsDropdownText { width: 7em; display: inline-block; overflow: hidden; text-align: left; white-space: nowrap; text-overflow: ellipsis; }
+
+.LexicalToolbarPlugin-blockTypeIcon { width: 20px; height: 20px; display: flex; margin-right: 8px; background-size: contain; }
+
+.LexicalToolbarPlugin-dropdownIcon { width: 20px; height: 20px; display: flex; margin-right: 12px; background-size: contain; }
+
+.LexicalToolbarPlugin-activeIcon { opacity: 1; }
+
+.LexicalToolbarPlugin-disabledIcon { opacity: 0.2; }

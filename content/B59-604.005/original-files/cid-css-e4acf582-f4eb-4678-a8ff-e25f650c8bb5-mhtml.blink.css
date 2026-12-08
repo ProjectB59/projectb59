@@ -1,0 +1,15 @@
+@charset "utf-8";
+
+storefront-view, .pxp-view { display: block; padding-top: var(--appBarHeight); padding-bottom: var(--navigationHeight); transition: 0.15s; min-height: 100vh; background-color: var(--backgroundColor); }
+
+storefront-view .content, .pxp-view .content { position: relative; }
+
+storefront-view .sticky-elements, .pxp-view .sticky-elements { position: fixed; width: 100%; z-index: 19; }
+
+storefront-view .view-error, .pxp-view .view-error { display: flex; flex-direction: column; align-items: flex-start; padding: var(--gutter); }
+
+storefront-view .view-error > .action-button, .pxp-view .view-error > .action-button { background-color: var(--secondaryColor); color: rgb(255, 255, 255); }
+
+body.scrolled storefront-tab-navigation.scroll-hide ~ storefront-view, body.scrolled storefront-tab-navigation.scroll-hide ~ .pxp-view, body.scrolled .pxp-tab-navigation.scroll-hide ~ storefront-view, body.scrolled .pxp-tab-navigation.scroll-hide ~ .pxp-view { padding-bottom: 0px; }
+
+body.scrolled storefront-tab-navigation.scroll-shrink ~ storefront-view, body.scrolled storefront-tab-navigation.scroll-shrink ~ .pxp-view, body.scrolled .pxp-tab-navigation.scroll-shrink ~ storefront-view, body.scrolled .pxp-tab-navigation.scroll-shrink ~ .pxp-view { padding-bottom: var(--navigationShrinkHeight); }

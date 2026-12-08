@@ -1,0 +1,19 @@
+@charset "utf-8";
+
+.LWCommentCount-root { color: light-dark(rgb(117, 117, 117), rgb(198, 198, 198)); display: flex; align-items: center; }
+
+.LWCommentCount-comments { color: light-dark(rgb(158, 158, 158), rgb(163, 163, 163)); display: flex; font-size: 15.08px; align-items: center; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; line-height: 19.8px; margin-right: 16px; }
+
+.LWCommentCount-comments b, .LWCommentCount-comments strong { font-weight: 600; }
+
+.LWCommentCount-commentsIcon { top: 1px; color: light-dark(rgb(158, 158, 158), rgb(163, 163, 163)); position: relative; font-size: 20px; margin-right: 8px; }
+
+@font-face { font-family: ETBookBold; src: url("et-book-bold-line-figures_piiabg.woff") format("woff"); }
+
+.LWCommentCount-answerIcon { color: light-dark(rgb(117, 117, 117), rgb(198, 198, 198)); font-size: 24px; font-family: ETBookBold; font-weight: 900; margin-right: 7px; }
+
+.LWCommentCount-commentsLabel { margin-left: 6px; }
+
+.LWCommentCount-wideClickTarget { width: 100%; }
+
+.LWCommentCount-rowOpacity { opacity: 0; transition: opacity 0.3s ease-in-out; }

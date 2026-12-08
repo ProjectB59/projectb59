@@ -1,0 +1,15 @@
+@charset "utf-8";
+
+.PostBottomRecommendations-root { padding: 60px 0px 80px; background: transparent; margin-top: 60px; }
+
+@media (max-width: 959.95px) {
+  .PostBottomRecommendations-root { margin-left: -8px; margin-right: -8px; padding-left: 8px; padding-right: 8px; }
+}
+
+.PostBottomRecommendations-section { margin: 0px auto 60px; max-width: 720px; }
+
+.PostBottomRecommendations-sectionHeading { color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); font-size: 20px; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 600; margin-bottom: 16px; }
+
+.PostBottomRecommendations-largePostItem { margin-top: 8px; }
+
+.PostBottomRecommendations-viewMore { color: light-dark(rgb(117, 117, 117), rgb(198, 198, 198)); font-size: 14px; margin-top: 12px; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 600; }

@@ -1,0 +1,9 @@
+@charset "utf-8";
+
+.UsersNameDisplay-color { color: rgb(95, 155, 101); }
+
+.UsersNameDisplay-noColor { color: inherit !important; }
+
+.UsersNameDisplay-noKibitz { min-width: 55px; }
+
+.UsersNameDisplay-nowrap { white-space: nowrap; }

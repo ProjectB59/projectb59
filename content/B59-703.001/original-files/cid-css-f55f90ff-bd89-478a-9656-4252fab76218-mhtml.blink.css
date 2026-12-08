@@ -1,0 +1,37 @@
+@charset "utf-8";
+
+.TableOfContentsRow-root { color: light-dark(rgba(0, 0, 0, 0.87), rgba(255, 255, 255, 0.87)); position: relative; font-size: 15.08px; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; line-height: 19.8px; }
+
+.TableOfContentsRow-root b, .TableOfContentsRow-root strong { font-weight: 600; }
+
+.TableOfContentsRow-highlighted .TableOfContentsRow-link { color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); }
+
+.TableOfContentsRow-highlighted .TableOfContentsRow-highlightDot::after { top: 1px; position: relative; margin-left: 3px; }
+
+.TableOfContentsRow-highlighted a:focus, .TableOfContentsRow-highlighted a:hover { opacity: initial; }
+
+.TableOfContentsRow-dense { font-size: 12px; padding-top: 0px !important; padding-bottom: 4px !important; }
+
+.TableOfContentsRow-link { color: light-dark(rgb(117, 117, 117), rgb(198, 198, 198)); display: block; line-height: 1em; padding-top: 6px; padding-bottom: 6px; }
+
+.TableOfContentsRow-link:hover { color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); }
+
+.TableOfContentsRow-title { padding-top: 3px; border-bottom: 1px solid light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.1)); padding-bottom: 12px; }
+
+.TableOfContentsRow-title:hover { opacity: unset; }
+
+.TableOfContentsRow-level0 { display: flex; max-width: 100%; margin-right: 8px; margin-bottom: 8px; flex-direction: column-reverse; }
+
+.TableOfContentsRow-level0 .TableOfContentsRow-link { white-space: normal; }
+
+.TableOfContentsRow-level0 .TableOfContentsRow-link::after { display: none; }
+
+.TableOfContentsRow-level1 { display: flex; padding-left: 0px; flex-direction: column-reverse; }
+
+.TableOfContentsRow-level2 { display: flex; font-size: 1.1rem; padding-left: 12px; flex-direction: column-reverse; }
+
+.TableOfContentsRow-level3 { color: light-dark(rgb(97, 97, 97), rgb(213, 213, 213)); display: flex; font-size: 1.1rem; padding-left: 24px; flex-direction: column-reverse; }
+
+.TableOfContentsRow-level4 { color: light-dark(rgb(97, 97, 97), rgb(213, 213, 213)); display: flex; font-size: 1.1rem; padding-left: 36px; flex-direction: column-reverse; }
+
+.TableOfContentsRow-titleContainer { height: 100%; display: flex; max-height: 200px; transition: opacity 0.4s ease-in-out, height 0.4s ease-in-out, max-height 0.4s ease-in-out, margin-top 0.4s ease-in-out; flex-direction: column-reverse; }

@@ -1,0 +1,5 @@
+@charset "utf-8";
+
+.UsersAccountMenu-root { margin-top: 5px; }
+
+.UsersAccountMenu-userButton { color: light-dark(rgba(0, 0, 0, 0.87), rgba(255, 255, 255, 0.87)); opacity: 0.8; font-size: 14px; font-weight: 400; }
