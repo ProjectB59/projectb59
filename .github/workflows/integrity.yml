@@ -17,6 +17,8 @@ jobs:
           node-version: '22'
       - name: Check hashes, sizes, orphans, and the search index
         run: node tools/verify.js
+      - name: Check served HTML for off-site scripts, stylesheets, fonts, and images
+        run: node tools/check-served-offsite.js
       - name: Check internal links and the sitemap
         run: node tools/check-internal-links.js
       - name: Rebuild the sitemap and fail if it drifted
