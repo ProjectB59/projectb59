@@ -2380,7 +2380,19 @@
     <loc>https://projectb59.com/content/B59-001.003/key-historical-milestones.ods</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-001.003/key-historical-milestones.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://projectb59.com/content/B59-001.003/original-files/spreadsheet-thumbnail.png</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-001.004/phil-salin-agoric-computing.pdf</loc>
@@ -3574,13 +3586,13 @@
     <loc>https://projectb59.com/content/B59-201.004/chaum-patents.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-201.004/chaum-patents.mht</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-201.004/chaum-patents-display.html</loc>
@@ -4354,13 +4366,13 @@
     <loc>https://projectb59.com/content/B59-203.004/is-a-person-credentials.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-203.004/is-a-person-credentials.mht</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-203.004/is-a-person-credentials-display.html</loc>
@@ -5716,13 +5728,13 @@
     <loc>https://projectb59.com/content/B59-302.006/democracy-vs-libertarianism.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-302.006/democracy-vs-libertarianism.mht</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-302.006/democracy-vs-libertarianism-display.html</loc>
@@ -5734,13 +5746,13 @@
     <loc>https://projectb59.com/content/B59-302.007/politics-vs-technology.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-302.007/politics-vs-technology.mht</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-302.007/politics-vs-technology-display.html</loc>
@@ -6454,13 +6466,13 @@
     <loc>https://projectb59.com/content/B59-303.004/why-remailers-i.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-303.004/why-remailers-i.mht</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-303.004/why-remailers-i-display.html</loc>
@@ -6472,13 +6484,13 @@
     <loc>https://projectb59.com/content/B59-303.005/why-remailers-ii.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-303.005/why-remailers-ii.mht</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-303.005/why-remailers-ii-display.html</loc>
@@ -6490,13 +6502,13 @@
     <loc>https://projectb59.com/content/B59-303.006/steganography-no-solution.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-303.006/steganography-no-solution.mht</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-303.006/steganography-no-solution-display.html</loc>
@@ -6802,13 +6814,13 @@
     <loc>https://projectb59.com/content/B59-303.008/remailer-abuse-prevention.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-303.008/remailer-abuse-prevention.mht</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-303.008/remailer-abuse-prevention-display.html</loc>
@@ -6820,13 +6832,13 @@
     <loc>https://projectb59.com/content/B59-303.009/for-pay-remailers.html</loc>
     <lastmod>2026-12-07</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.4</priority>
+    <priority>0.6</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-303.009/for-pay-remailers.mht</loc>
     <lastmod>2026-09-01</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.4</priority>
   </url>
   <url>
     <loc>https://projectb59.com/content/B59-303.009/for-pay-remailers-display.html</loc>
