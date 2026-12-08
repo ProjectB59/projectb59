@@ -43,7 +43,7 @@
   ::selection{background:var(--lime);color:var(--lime-ink)}
   a{color:inherit;text-decoration:none}
   .mono{font-family:var(--mono)}
-  .wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+  .wrap{max-width:1680px;margin:0 auto;padding:0 40px}
   :focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 
   /* site-wide CRT texture, same technique as the reference build */
@@ -202,7 +202,7 @@
   .gterm-line{display:grid;gap:32px;max-width:1080px}
   .gterm-line dt{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--lime)}
   .gterm-line dd{margin-top:8px;color:var(--paper-dim);line-height:1.5}
-  .stats-grid{margin-top:10px;max-width:1080px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;border-top:1px solid var(--hair);padding-top:32px}
+  .stats-grid{margin-top:10px;max-width:1080px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-top:1px solid var(--hair);padding-top:32px}
   .stats-grid .n{font-family:var(--mono);font-size:26px;color:var(--paper)}
   .stats-grid .l{margin-top:4px;font-family:var(--mono);font-size:11px;color:var(--paper-mute)}
   .net-line{margin-top:22px;font-family:var(--mono);font-size:11px;color:#5a6172}
@@ -295,7 +295,6 @@
   .btn-lime:hover{box-shadow:0 0 18px color-mix(in oklab, var(--lime) 40%25, transparent)}
   .btn-ghost{font-family:var(--mono);font-size:12px;color:var(--paper);border:1px solid var(--hair);padding:10px 18px;border-radius:2px}
   .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
-  .d-sia{display:block;margin-top:18px;font-family:var(--mono);font-size:clamp(11px, 0.8vw, 15px);color:var(--amber);letter-spacing:.04em}
   .d-actions button{font-family:var(--mono);font-size:12px;color:var(--paper);border:1px solid var(--hair);background:none;padding:10px 18px;border-radius:2px;cursor:pointer;transition:.2s}
   .d-actions button:hover{border-color:var(--cyan);color:var(--cyan)}
   .d-cite{margin-top:20px;border:none;border-top:1px solid var(--hair);background:none;padding:16px 0 0;font-family:var(--mono);font-size:12px;color:var(--paper-dim);line-height:1.7}
@@ -363,6 +362,14 @@
   .cw-card .call{font-family:var(--mono);font-size:11px;color:var(--cyan);flex-shrink:0}
   .cw-card .t{font-size:17px;font-weight:500;line-height:1.25;flex:1;transition:color .18s}
   .cw-card .a{font-family:var(--mono);font-size:11px;color:#5a6172;flex-shrink:0}
+  @media(max-width:640px){
+    .cw-rechead{flex-wrap:wrap;gap:6px 12px}
+    .cw-cards,.cw-card{max-width:100%;min-width:0}
+    .cw-card{flex-wrap:wrap;align-items:flex-start;row-gap:4px}
+    .cw-card .t{flex:1 1 140px;min-width:0;overflow-wrap:anywhere}
+    .cw-card .a{flex-basis:100%;min-width:0;overflow-wrap:anywhere}
+    #view-cryptowars .wrap{padding-left:16px;padding-right:16px}
+  }
 
   /* boards: a plain transcript panel, not a simulated OS window */
   .irc-shell{margin:10px 0 90px;border:1px solid var(--hair);background:var(--navy2);font-family:var(--mono)}
@@ -423,8 +430,6 @@
   .net-card h3{font-size:22px;font-weight:500;transition:color .18s}
   .net-card p{color:var(--paper-dim);font-size:14.5px;line-height:1.5;max-width:64ch}
   .net-card .go{margin-top:4px;font-family:var(--mono);font-size:12px;color:var(--lime)}
-  .offline-note{border:none;border-left:2px solid var(--amber);background:none;padding:4px 0 4px 24px;margin-bottom:60px;font-family:var(--mono);font-size:12.5px;color:var(--paper-dim);line-height:1.7}
-  .offline-note b{color:var(--amber)}
 
   /* ask panel */
   #ask-panel{position:fixed;top:0;right:0;bottom:0;width:min(480px,100vw);z-index:70;background:var(--navy2);border-left:1px solid var(--hair);transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column}
@@ -670,7 +675,7 @@
       <a href="node.html">The Node</a>
       <a href="javascript:void(0)" id="support-nav-link">Support</a>
     </nav>
-    <div class="node"><span class="dot"></span>archive online · offline-ready</div>
+    <div class="node"><span class="dot"></span>archive online</div>
   </div>
 </header>
 
@@ -736,32 +741,32 @@
         <div class="threads-line"></div>
         <div class="threads">
           <a class="thread-node" href="#/thread/cypherpunks">
-            <span class="vault-projection"><span class="signal">signal acquired</span><strong>Cypherpunks · 1992+</strong><p>Mailing lists, privacy tools, digital cash, and network freedom.</p><span class="open">enter thread →</span></span>
+            <span class="vault-projection"><strong>Cypherpunks · 1992+</strong><p>Mailing lists, privacy tools, digital cash, and network freedom.</p><span class="open">enter thread →</span></span>
             <span class="badge"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 14c-5 0-9 4-9 9v5h-3v22h24V28h-3v-5c0-5-4-9-9-9zm0 3c3.3 0 6 2.7 6 6v5H26v-5c0-3.3 2.7-6 6-6z"/></svg></span>
             <span class="subdot"></span><span class="lbl">Cypherpunks</span><span class="yrs">1992+</span>
           </a>
           <a class="thread-node extropy" href="#/thread/extropians">
-            <span class="vault-projection"><span class="signal">signal acquired</span><strong>Extropians · 1988+</strong><p>Radical futures, self-transformation, cryptography, and digital markets.</p><span class="open">enter thread →</span></span>
+            <span class="vault-projection"><strong>Extropians · 1988+</strong><p>Radical futures, self-transformation, cryptography, and digital markets.</p><span class="open">enter thread →</span></span>
             <span class="badge"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 30a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm0-16c8 0 16 7.2 16 16s-8 16-16 16S16 39.8 16 30 24 14 32 14zm14 16c0-3.6-1.8-7.1-5-10.2M21 19.8C17.8 22.9 16 26.4 16 30m5 10.2C21.8 43.1 26.6 46 32 46s10.2-2.9 11-5.8"/></svg></span>
             <span class="subdot"></span><span class="lbl">Extropians</span><span class="yrs">1988+</span>
           </a>
           <a class="thread-node cash" href="#/thread/digital-cash">
-            <span class="vault-projection"><span class="signal">signal acquired</span><strong>Digital Cash · 1982–2008</strong><p>Ecash, b-money, bit gold, hashcash, RPOW, and electronic money experiments.</p><span class="open">enter thread →</span></span>
+            <span class="vault-projection"><strong>Digital Cash · 1982–2008</strong><p>Ecash, b-money, bit gold, hashcash, RPOW, and electronic money experiments.</p><span class="open">enter thread →</span></span>
             <span class="badge"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 12c11 0 20 8 20 18s-9 18-20 18S12 40 12 30s9-18 20-18zm-6 18c0 4 2.7 7 6 7s6-3 6-7-2.7-7-6-7-6 3-6 7z"/></svg></span>
             <span class="subdot"></span><span class="lbl">Digital Cash</span><span class="yrs">1982-2008</span>
           </a>
           <a class="thread-node wars" href="#/thread/crypto-wars">
-            <span class="vault-projection"><span class="signal">signal acquired</span><strong>Crypto Wars · 1991–2000</strong><p>Encryption policy, export controls, Clipper, ITAR, and civil-liberties battles.</p><span class="open">enter thread →</span></span>
+            <span class="vault-projection"><strong>Crypto Wars · 1991–2000</strong><p>Encryption policy, export controls, Clipper, ITAR, and civil-liberties battles.</p><span class="open">enter thread →</span></span>
             <span class="badge"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M32 10l18 6v14c0 10-7.5 18.5-18 22-10.5-3.5-18-12-18-22V16l18-6z"/></svg></span>
             <span class="subdot"></span><span class="lbl">Crypto Wars</span><span class="yrs">1991-2000</span>
           </a>
           <a class="thread-node gaming-thread" href="gaming/">
-            <span class="vault-projection"><span class="signal">signal acquired</span><strong>Gaming History · 1962+</strong><p>Games, companies, virtual worlds, digital economies, and preservation.</p><span class="open">open collection →</span></span>
+            <span class="vault-projection"><strong>Gaming History · 1962+</strong><p>Games, companies, virtual worlds, digital economies, and preservation.</p><span class="open">open collection →</span></span>
             <span class="badge"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M22 38c0-8 4.5-14 10-14s10 6 10 14v8H22v-8zm10-18a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM18 48h28v4H18z"/></svg></span>
             <span class="subdot"></span><span class="lbl">Gaming History</span><span class="yrs">1962+</span>
           </a>
           <a class="thread-node end" href="#/thread/bitcoin">
-            <span class="vault-projection"><span class="signal">signal acquired</span><strong>Bitcoin · 2008–2009</strong><p>The whitepaper, launch, early discussion, genesis block, and first correspondence.</p><span class="open">enter thread →</span></span>
+            <span class="vault-projection"><strong>Bitcoin · 2008–2009</strong><p>The whitepaper, launch, early discussion, genesis block, and first correspondence.</p><span class="open">enter thread →</span></span>
             <span class="badge"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M24 16h12c6 0 10 3.2 10 8.2 0 3.2-1.8 5.6-4.6 6.8 3.4 1 5.6 3.8 5.6 7.4 0 5.4-4.2 9.6-11.2 9.6H24V16zm6 4.8v8.4h5.4c2.8 0 4.4-1.4 4.4-4.2s-1.6-4.2-4.4-4.2H30zm0 13.2v10.2h6.2c3.2 0 5.2-1.8 5.2-5.1s-2-5.1-5.2-5.1H30z"/></svg></span>
             <span class="subdot"></span><span class="lbl">Bitcoin</span><span class="yrs">2008-2009</span>
           </a>
@@ -778,7 +783,6 @@
       <div class="stats-grid">
         <div><div class="n" id="stat-records">···</div><div class="l">records catalogued</div></div>
         <div><div class="n" id="stat-offline">···</div><div class="l">hosted copies in archive</div></div>
-        <div><div class="n" id="stat-offline2">···</div><div class="l">offline-ready</div></div>
         <div><div class="n" id="stat-threads">···</div><div class="l">months of boards linked</div></div>
       </div>
     </div>
@@ -992,24 +996,11 @@
           <p>This library. The historical &amp; archival engine of the network. You're in it.</p>
           <span class="go">enter the archive ▸</span>
         </a>
-        <a class="net-card" href="https://officialbuckazoids.com/" target="_blank" rel="noopener">
-          <span class="k">Currency</span><h3>Buckazoids Net</h3>
-          <p>The internal utility asset on Solana: tournament entry, service access, compute credits. Non-custodial; you hold your keys.</p>
-          <span class="go">officialbuckazoids.com ↗</span>
-        </a>
         <a class="net-card" href="https://github.com/ProjectB59/projectb59" target="_blank" rel="noopener">
           <span class="k">Source</span><h3>The Repository</h3>
           <p>Every record, scraper and reader in this archive is open source. Fork it, mirror it, keep it alive.</p>
           <span class="go">github.com/ProjectB59 ↗</span>
         </a>
-        <a class="net-card" href="https://linktr.ee/Buckazoids" target="_blank" rel="noopener">
-          <span class="k">Everything else</span><h3>Linktree</h3>
-          <p>Socials, listings, and whatever the node is up to this week.</p>
-          <span class="go">linktr.ee/Buckazoids ↗</span>
-        </a>
-      </div>
-      <div class="offline-note">
-        <b>OFFLINE GUARANTEE:</b> this entire site, including <span id="offline-doc-count">259</span> hosted records, runs from a folder with no internet connection. Keep a copy: download the single-file bundle, or clone the repository. Next step: pinning the archive to Sia network storage, uploads are queued.
       </div>
     </div>
   </section>
@@ -1023,10 +1014,9 @@
         <span><b id="foot-records">···</b> records catalogued</span>
         <span><b id="foot-hosted">···</b> hosted copies</span>
         <span><b id="foot-months">···</b> months of boards linked</span>
-        <span>Sia upload · queued</span>
       </p>
     </div>
-    <p class="foot-b">Part of the Modulo 59 network: <a href="node.html">The B59 Node</a> · <a href="https://nodeb59.com/" target="_blank" rel="noopener">nodeB59</a> · <a href="https://officialbuckazoids.com/" target="_blank" rel="noopener">Buckazoids</a> · <a href="https://modulo59.com/" target="_blank" rel="noopener">Modulo 59</a> · <a href="rights.html">Rights / takedown</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/ProjectB59/projectb59" target="_blank" rel="noopener">github</a></p>
+    <p class="foot-b">Part of the Modulo 59 network: <a href="node.html">The B59 Node</a> · <a href="https://nodeb59.com/" target="_blank" rel="noopener">nodeB59</a> · <a href="https://modulo59.com/" target="_blank" rel="noopener">Modulo 59</a> · <a href="rights.html">Rights / takedown</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/ProjectB59/projectb59" target="_blank" rel="noopener">github</a></p>
   </div>
 </footer>
 
@@ -1054,18 +1044,18 @@
 <script src="vault-app/records.js?v=5"></script>
 <script src="vault-app/extropy-index.js?v=3"></script>
 <script src="vault-app/feed.js?v=2"></script>
-<script src="vault-app/timeline.js?v=2"></script>
+<script src="vault-app/timeline.js?v=3"></script>
 <script src="vault-app/boards.js?v=3"></script>
 <script src="vault-app/people.js?v=3"></script>
 <script src="vault-app/reader.js?v=6"></script>
 <script src="vault-app/thread.js?v=2"></script>
-<script src="vault-app/app.js?v=11"></script>
+<script src="vault-app/app.js?v=12"></script>
 <script src="vault-app/m59irc.js?v=3"></script>
 <script src="vault-app/feed-view.js?v=2"></script>
 <script src="vault-app/archivist.js?v=2"></script>
 <script src="/vault-app/radio.js?v=20261010-2"></script>
 <script src="/vault-app/donate.js?v=20261010-6"></script>
-<script src="vault-app/cookie.js?v=3"></script>
+<script src="vault-app/cookie.js?v=4"></script>
 <script src="vault-app/mobile-nav.js?v=2"></script>
 </body>
 </html>

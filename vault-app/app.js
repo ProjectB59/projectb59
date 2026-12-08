@@ -440,7 +440,6 @@ function openRecord(id){
           (files?'<dt>Current files</dt><dd><ul class="d-files">'+files+'</ul></dd>':'')+
           changeHtml+
         '</dl>'+
-        '<p class="d-sia">Sia upload: queued</p>'+
         integrityNote+
         (raw&&raw.sha256?'<details class="d-verify"><summary>Verify this file yourself</summary><div class="body">'+
           'Download <span class="mono">'+esc(raw.path||raw)+'</span>, then run:'+
@@ -661,7 +660,12 @@ q.addEventListener('keydown', function(e){
   var hits = drop.querySelectorAll('.hit');
   if(e.key==='ArrowDown' && hits.length){ e.preventDefault(); dropSel=(dropSel+1)%hits.length; hits.forEach(function(h,i){h.classList.toggle('sel',i===dropSel);}); }
   else if(e.key==='ArrowUp' && hits.length){ e.preventDefault(); dropSel=(dropSel-1+hits.length)%hits.length; hits.forEach(function(h,i){h.classList.toggle('sel',i===dropSel);}); }
-  else if(e.key==='Enter' && dropSel>=0 && hits[dropSel]){ openRecord(hits[dropSel].getAttribute('data-id')); drop.classList.remove('open'); }
+  else if(e.key==='Enter'){
+    e.preventDefault();
+    state.q = q.value;
+    renderResults();
+    if(q.value.trim()) paintDrop();
+  }
   else if(e.key==='Escape'){ drop.classList.remove('open'); q.blur(); }
 });
 document.addEventListener('click', function(e){ if(!drop.contains(e.target) && e.target!==q) drop.classList.remove('open'); });
@@ -681,12 +685,10 @@ var hostedCount = R.filter(function(r){ return r.local; }).length;
 document.getElementById('stat-records').textContent = R.length;
 var ledgerCount = document.getElementById('ledger-count'); if(ledgerCount) ledgerCount.textContent = R.length;
 document.getElementById('stat-offline').textContent = hostedCount;
-var statOffline2 = document.getElementById('stat-offline2'); if(statOffline2) statOffline2.textContent = hostedCount;
 document.getElementById('stat-threads').textContent = ((window.B59_EXTROPY_INDEX||{}).months||[]).length;
 var footRecords = document.getElementById('foot-records'); if(footRecords) footRecords.textContent = R.length;
 var footHosted = document.getElementById('foot-hosted'); if(footHosted) footHosted.textContent = hostedCount;
 var footMonths = document.getElementById('foot-months'); if(footMonths) footMonths.textContent = ((window.B59_EXTROPY_INDEX||{}).months||[]).length;
-var offlineDocCount = document.getElementById('offline-doc-count'); if(offlineDocCount) offlineDocCount.textContent = hostedCount;
 
 // ── Reading room (homepage featured strip) ──────────────────
 (function(){

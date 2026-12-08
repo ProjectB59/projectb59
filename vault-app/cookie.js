@@ -8,7 +8,20 @@
   var KEY = 'b59_vault_consent';
   try { if (localStorage.getItem(KEY)) return; } catch (e) { return; }
 
+  var css = document.createElement('style');
+  css.textContent =
+    '@media(max-width:640px){' +
+    '#b59-consent{left:8px!important;right:8px!important;width:auto!important;transform:none!important;' +
+    'max-width:none!important;max-height:112px!important;padding:8px 10px!important;gap:8px!important;' +
+    'flex-wrap:nowrap!important;align-items:center!important;border-radius:8px!important;' +
+    'font-size:11px!important;line-height:1.35!important;justify-content:flex-start!important;}' +
+    '#b59-consent .b59-consent-msg{flex:1 1 auto!important;min-width:0!important;max-height:92px!important;overflow-y:auto!important;}' +
+    '#b59-consent button{padding:8px 12px!important;font-size:11px!important;letter-spacing:.04em!important;}' +
+    '}';
+  (document.head || document.documentElement).appendChild(css);
+
   var bar = document.createElement('div');
+  bar.id = 'b59-consent';
   bar.setAttribute('role', 'dialog');
   bar.setAttribute('aria-label', 'Cookie & privacy notice');
   bar.style.cssText =
@@ -20,6 +33,7 @@
     'box-shadow:0 10px 40px rgba(0,0,0,.6);';
 
   var msg = document.createElement('div');
+  msg.className = 'b59-consent-msg';
   msg.style.cssText = 'flex:1 1 320px;min-width:260px;';
   msg.innerHTML =
     '🔒 The Archive keeps only <b>essential local storage</b> for your preferences ' +
