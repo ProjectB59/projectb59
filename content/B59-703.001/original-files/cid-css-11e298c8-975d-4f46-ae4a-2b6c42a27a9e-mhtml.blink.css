@@ -1,0 +1,27 @@
+@charset "utf-8";
+
+.PostsItemComments-commentsIconSmall { top: 4px; width: 20px; height: 24px; position: relative; font-size: 11px; flex-shrink: 0; }
+
+.PostsItemComments-commentsIconSmall .MuiSvgIcon-root { height: 100%; }
+
+.PostsItemComments-commentsIconSmall div { margin-top: -2px; }
+
+.PostsItemComments-commentsIconLarge { top: 2px; width: 26px; cursor: pointer; height: 24px; position: relative; flex-shrink: 0; }
+
+.PostsItemComments-commentsIconLarge div { margin-top: -3px; }
+
+.PostsItemComments-commentCount { top: 50%; color: rgb(255, 255, 255); right: 50%; position: absolute; transform: translate(50%, -50%); font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; font-variant-numeric: lining-nums; }
+
+.PostsItemComments-commentCount b, .PostsItemComments-commentCount strong { font-weight: 600; }
+
+@media print {
+  .PostsItemComments-commentCount { color: light-dark(rgba(0, 0, 0, 0.87), rgba(255, 255, 255, 0.87)); }
+}
+
+.PostsItemComments-noUnreadComments { color: light-dark(rgba(0, 0, 0, 0.22), rgba(255, 255, 255, 0.22)); }
+
+.PostsItemComments-unreadComments { color: rgb(127, 175, 131); }
+
+.PostsItemComments-newPromotedComments { color: rgb(160, 225, 165); }
+
+.PostsItemComments-commentCountIcon { top: 50%; right: 50%; width: 30px; height: 30px; position: absolute; transform: translate(50%, -50%); }

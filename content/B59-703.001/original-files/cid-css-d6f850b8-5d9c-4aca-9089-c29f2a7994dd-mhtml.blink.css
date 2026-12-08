@@ -1,0 +1,21 @@
+@charset "utf-8";
+
+.Drawer-containerLeft { top: 0px; left: 0px; width: 0px; bottom: 0px; position: absolute; }
+
+.Drawer-containerRight { top: 0px; right: 0px; width: 0px; bottom: 0px; position: absolute; }
+
+.Drawer-docked { flex: 0 0 auto; }
+
+.Drawer-container { top: 0px; height: 100%; z-index: 1400; position: fixed; }
+
+.Drawer-paper { flex: 1 0 auto; height: 100%; display: flex; outline: none; position: absolute; overflow-y: auto; transition: transform 0.3s ease-out; flex-direction: column; }
+
+.Drawer-anchorLeft { right: 100%; transform: translateX(0px); }
+
+.Drawer-anchorRight { left: 100%; transform: translateX(0px); }
+
+.Drawer-open { margin-left: 0px !important; margin-right: 0px !important; }
+
+.Drawer-paperAnchorDockedLeft { border-right: 1px solid light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.12)); }
+
+.Drawer-paperAnchorDockedRight { border-left: 1px solid light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.12)); }

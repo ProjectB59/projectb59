@@ -1,0 +1,19 @@
+@charset "utf-8";
+
+.ReviewPillContainer-root { gap: 8px; color: light-dark(rgba(0, 0, 0, 0.87), rgba(255, 255, 255, 0.87)); display: flex; flex-wrap: wrap; font-size: 1.1rem; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; line-height: 19.8px; padding-top: 24px; }
+
+.ReviewPillContainer-review { gap: 7px; color: rgb(255, 255, 255); cursor: pointer; display: flex; padding: 3px 10px 4px; z-index: 1; overflow: hidden; position: relative; white-space: nowrap; border-radius: 3px; background-color: lch(68 34.48 85.39 / 0.76); }
+
+.ReviewPillContainer-reviewPreviewContainer { min-height: 0px; padding-top: 8px; }
+
+.ReviewPillContainer-reviewPreview { width: 650px; border: 1px solid lch(68 34.48 85.39 / 0.76); padding: 8px; max-width: 70vw; max-height: 100%; overflow-y: scroll; text-align: left; transition: opacity 0.2s ease-in-out; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; margin-left: auto; white-space: normal; margin-right: auto; border-radius: 3px; scrollbar-width: none; background-color: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)); }
+
+.ReviewPillContainer-reviewPreview b, .ReviewPillContainer-reviewPreview strong { font-weight: 600; }
+
+.ReviewPillContainer-reviewPreview::-webkit-scrollbar { display: none; }
+
+.ReviewPillContainer-reviewMeta { gap: 8px; color: light-dark(rgba(0, 0, 0, 0.87), rgba(255, 255, 255, 0.87)); display: flex; font-size: 15.08px; align-items: center; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; line-height: 19.8px; }
+
+.ReviewPillContainer-reviewPreviewYear { color: rgb(66, 108, 70); font-size: 1rem; font-style: italic; }
+
+.ReviewPillContainer-reviewerName { margin-left: -3px; }

@@ -1,0 +1,55 @@
+@charset "utf-8";
+
+.MultiToCLayout-root:has(.MultiToCLayout-gap1:hover) .ToCRowHover, .MultiToCLayout-root:has(.MultiToCLayout-toc:hover) .ToCRowHover, .MultiToCLayout-root:has(.MultiToCLayout-tocFooter:hover) .ToCRowHover { opacity: 1; }
+
+.MultiToCLayout-tableOfContents { display: grid; position: relative; grid-template-columns: 0px minmax(200px, 270px) minmax(35px, 0.5fr) minmax(min-content, 720px) minmax(10px, 30px) 50px minmax(0px, 0.5fr); }
+
+@media (max-width: 959.95px) {
+  .MultiToCLayout-tableOfContents { grid-template-columns: 0px 0px 1fr minmax(0px, 720px) minmax(5px, 1fr) min-content 0px; }
+}
+
+@media (min-width: 1280px) {
+  .MultiToCLayout-tableOfContents { grid-template-columns: 0px minmax(200px, 270px) minmax(35px, 0.5fr) minmax(min-content, 720px) minmax(10px, 30px) min-content minmax(0px, 0.5fr); }
+}
+
+.MultiToCLayout-onEmbeddedPostPage { grid-template-columns: 0px 0px 1fr minmax(0px, 720px) minmax(5px, 1fr) 0px 0px; }
+
+.MultiToCLayout-gap1 { grid-area: gap1; }
+
+.MultiToCLayout-toc { width: unset; position: unset; margin-top: -50px; }
+
+@media (max-width: 959.95px) {
+  .MultiToCLayout-toc { display: none; margin-top: 0px; margin-bottom: 0px; }
+}
+
+.MultiToCLayout-splashPageHeaderToc { margin-top: calc(-64px - 100vh); }
+
+.MultiToCLayout-commentToCMargin { margin-top: unset; }
+
+.MultiToCLayout-commentToCIntersection { top: -1px !important; }
+
+body:has(.headroom--pinned) .MultiToCLayoutStickyBlockScroller, body:has(.headroom--unfixed) .MultiToCLayoutStickyBlockScroller { top: var(--header-height); height: calc(100vh - var(--header-height) - var(--fixed-toc-footer-height, 50px)); }
+
+.MultiToCLayout-stickyBlockScroller { top: 0px; height: calc(100vh - var(--fixed-toc-footer-height, 50px)); position: sticky; font-size: 12px; max-height: calc(100vh - var(--fixed-toc-footer-height, 50px)); overflow-y: auto; text-align: left; transition: top 0.2s ease-in-out, height 0.2s ease-in-out; line-height: 1; margin-left: 1px; padding-left: 16px; scrollbar-width: none; }
+
+.MultiToCLayout-stickyBlockScroller::-webkit-scrollbar { width: 0px; }
+
+@media (max-width: 959.95px) {
+  .MultiToCLayout-stickyBlockScroller { display: none; }
+}
+
+.MultiToCLayout-stickyBlock { height: 100%; direction: ltr; }
+
+.MultiToCLayout-hideTocButton { gap: 10px; top: 0px; left: 0px; color: light-dark(rgb(117, 117, 117), rgb(198, 198, 198)); cursor: pointer; margin: 18px; display: flex; position: fixed; font-size: 14px; align-items: center; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 500; user-select: none; }
+
+@media (max-width: 959.95px) {
+  .MultiToCLayout-hideTocButton { display: none; }
+}
+
+.MultiToCLayout-hideTocButtonHidden { display: none; }
+
+.MultiToCLayout-tocFooter { left: 0px; width: 240px; bottom: 0px; height: var(--fixed-toc-footer-height, 50px); z-index: 1000; position: fixed; padding-top: 12px; padding-left: 12px; padding-bottom: 20px; background-color: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)); }
+
+@media (max-width: 959.95px) {
+  .MultiToCLayout-tocFooter { display: none; }
+}

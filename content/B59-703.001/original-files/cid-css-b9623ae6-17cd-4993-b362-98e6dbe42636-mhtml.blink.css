@@ -1,0 +1,3 @@
+@charset "utf-8";
+
+.PostsPageCrosspostComments-root { border: 1px solid light-dark(rgba(72, 94, 144, 0.16), rgba(255, 255, 255, 0.2)); margin: 0px auto 1.3em; display: flex; padding: 12px; align-items: center; border-radius: 3px; }

@@ -1,0 +1,21 @@
+@charset "utf-8";
+
+.TagsTooltip-tooltip { padding: 0px; background: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)); box-shadow: light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.2)) 0px 1px 3px 0px, light-dark(rgba(0, 0, 0, 0.14), rgba(255, 255, 255, 0.14)) 0px 1px 1px 0px, light-dark(rgba(0, 0, 0, 0.12), rgba(255, 255, 255, 0.12)) 0px 2px 1px -1px; }
+
+.TagsTooltip-tooltipTitle { max-width: unset; }
+
+.TagsTooltip-loading { padding-left: 16px; padding-right: 32px; padding-bottom: 24px; }
+
+.TagsTooltip-noTagOrPlaceholderMessage { padding: 0px 16px 8px; }
+
+.TagsTooltip-noTagOrPlaceholderMessage .ContentStyles-base.ContentStyles-tagBody { margin-bottom: 0px !important; }
+
+.TagsTooltip-redLinkTooltip { width: 500px; padding: 8px 16px 6px; }
+
+@media (max-width: 599.95px) {
+  .TagsTooltip-redLinkTooltip { width: 100%; }
+}
+
+.TagsTooltip-redLinkTooltip .ContentStyles-base.ContentStyles-tagBody { margin-bottom: 0px !important; }
+
+.TagsTooltip-redLinkTooltipTitle { color: light-dark(rgba(0, 0, 0, 0.54), rgba(255, 255, 255, 0.54)); font-size: 13px; margin-top: 8px; margin-bottom: 4px; }

@@ -1,0 +1,61 @@
+@charset "utf-8";
+
+.TableToolbarPanel-toolbar { gap: 2px; border: 1px solid light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.2)); display: flex; padding: 4px; z-index: 1001; position: fixed; box-shadow: light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.15)) 0px 2px 8px; align-items: center; border-radius: 4px; background-color: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)); }
+
+.TableToolbarPanel-toolbarButton { color: light-dark(rgba(0, 0, 0, 0.87), rgba(255, 255, 255, 0.87)); border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; cursor: pointer; height: 28px; display: flex; padding: 6px 8px; font-size: 14px; min-width: 28px; align-items: center; border-radius: 3px; justify-content: center; background-color: transparent; }
+
+.TableToolbarPanel-toolbarButton:hover { background-color: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.1)); }
+
+.TableToolbarPanel-toolbarButton:disabled { cursor: not-allowed; opacity: 0.4; }
+
+.TableToolbarPanel-toolbarButtonActive { background-color: light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.15)); }
+
+.TableToolbarPanel-toolbarButtonWithDropdown { gap: 2px; padding-right: 4px; }
+
+.TableToolbarPanel-splitButton { display: flex; align-items: center; border-radius: 3px; }
+
+.TableToolbarPanel-splitButton:hover { background-color: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.08)); }
+
+.TableToolbarPanel-splitButton:hover .TableToolbarPanel-splitButtonDivider { opacity: 1; }
+
+.TableToolbarPanel-splitButtonMain { color: light-dark(rgba(0, 0, 0, 0.87), rgba(255, 255, 255, 0.87)); border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; cursor: pointer; height: 28px; display: flex; padding: 6px 8px; font-size: 14px; align-items: center; justify-content: center; background-color: transparent; border-radius: 3px 0px 0px 3px; }
+
+.TableToolbarPanel-splitButtonMain:hover { background-color: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.08)); }
+
+.TableToolbarPanel-splitButtonMain:disabled { cursor: not-allowed; opacity: 0.4; }
+
+.TableToolbarPanel-splitButtonMain:disabled:hover { background-color: transparent; }
+
+.TableToolbarPanel-splitButtonDivider { width: 1px; height: 16px; opacity: 0; transition: opacity 0.15s; background-color: light-dark(rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.3)); }
+
+.TableToolbarPanel-splitButtonDropdown { color: light-dark(rgba(0, 0, 0, 0.87), rgba(255, 255, 255, 0.87)); border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; cursor: pointer; height: 28px; display: flex; padding: 6px 4px; font-size: 8px; align-items: center; justify-content: center; background-color: transparent; border-radius: 0px 3px 3px 0px; }
+
+.TableToolbarPanel-splitButtonDropdown:hover { background-color: light-dark(rgba(0, 0, 0, 0.08), rgba(255, 255, 255, 0.08)); }
+
+.TableToolbarPanel-splitButtonDropdownActive { background-color: light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.15)); }
+
+.TableToolbarPanel-dropdownArrow { font-size: 8px; margin-left: 2px; }
+
+.TableToolbarPanel-divider { width: 1px; height: 20px; margin: 0px 4px; background-color: light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.2)); }
+
+.TableToolbarPanel-dropdown { border: 1px solid light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.2)); padding: 4px; z-index: 1002; position: fixed; min-width: 160px; box-shadow: light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.2)) 0px 4px 12px; border-radius: 4px; background-color: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)); }
+
+.TableToolbarPanel-dropdownItem { gap: 8px; color: light-dark(rgba(0, 0, 0, 0.87), rgba(255, 255, 255, 0.87)); width: 100%; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; cursor: pointer; display: flex; padding: 8px 12px; font-size: 13px; text-align: left; align-items: center; border-radius: 3px; background-color: transparent; }
+
+.TableToolbarPanel-dropdownItem:hover { background-color: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.1)); }
+
+.TableToolbarPanel-dropdownItem:disabled { cursor: not-allowed; opacity: 0.4; }
+
+.TableToolbarPanel-dropdownItem:disabled:hover { background-color: transparent; }
+
+.TableToolbarPanel-dropdownItemDanger { color: rgb(191, 54, 12); }
+
+.TableToolbarPanel-dropdownDivider { height: 1px; margin: 4px 0px; background-color: light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.15)); }
+
+.TableToolbarPanel-icon { width: 16px; text-align: center; flex-shrink: 0; }
+
+.TableToolbarPanel-tableIcon { width: 16px; height: 16px; display: block; }
+
+.TableToolbarPanel-dropdownItemText { flex: 1 1 0%; }
+
+.TableToolbarPanel-dropdownToggle { margin-left: auto; }

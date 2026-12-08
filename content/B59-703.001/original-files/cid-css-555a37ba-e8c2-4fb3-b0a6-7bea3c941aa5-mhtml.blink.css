@@ -1,0 +1,11 @@
+@charset "utf-8";
+
+.LexicalContentEditable-root { border: 0px; height: 100%; display: block; outline: 0px; position: relative; min-height: 150px; }
+
+.LexicalContentEditable-root hr { height: auto; }
+
+.LexicalContentEditable-rootComment { min-height: var(--lexical-comment-min-height, 60px); }
+
+.LexicalContentEditable-placeholder { top: 0px; color: light-dark(rgb(153, 153, 153), rgb(168, 168, 168)); display: block; position: absolute; font-size: inherit; word-break: break-word; user-select: none; white-space: pre-wrap; pointer-events: none; }
+
+.LexicalContentEditable-placeholderComment { top: var(--lexical-comment-placeholder-top, 0px); left: var(--lexical-comment-placeholder-left, 0px); font-size: 14px; transform: var(--lexical-comment-placeholder-transform, none); white-space: normal; }

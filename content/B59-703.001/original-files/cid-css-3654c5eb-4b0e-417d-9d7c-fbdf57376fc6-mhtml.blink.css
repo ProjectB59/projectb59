@@ -1,0 +1,7 @@
+@charset "utf-8";
+
+.UserCommentMarkers-iconWrapper { margin: 0px 3px; }
+
+.UserCommentMarkers-postAuthorIcon { color: light-dark(rgb(158, 158, 158), rgb(163, 163, 163)); font-size: 16px; vertical-align: text-bottom; }
+
+.UserCommentMarkers-sproutIcon { color: rgb(105, 136, 110); bottom: -2px; position: relative; font-size: 16px; }

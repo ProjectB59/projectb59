@@ -1,0 +1,13 @@
+@charset "utf-8";
+
+.TableDimensionSelector-overlay { inset: 0px; z-index: 1000; position: fixed; }
+
+.TableDimensionSelector-panel { border: 1px solid light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.2)); padding: 12px; z-index: 1001; position: fixed; box-shadow: light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.2)) 0px 4px 12px; border-radius: 4px; background-color: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)); }
+
+.TableDimensionSelector-grid { gap: 2px; cursor: pointer; display: grid; }
+
+.TableDimensionSelector-cell { width: 18px; border: 1px solid light-dark(rgba(0, 0, 0, 0.3), rgba(255, 255, 255, 0.3)); height: 18px; transition: background-color 0.1s, border-color 0.1s; border-radius: 2px; background-color: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)); }
+
+.TableDimensionSelector-cellHighlighted { border-color: rgb(95, 155, 101); background-color: rgb(127, 175, 131); }
+
+.TableDimensionSelector-dimensionLabel { color: light-dark(rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.5)); font-size: 12px; margin-top: 8px; text-align: center; font-weight: 500; }

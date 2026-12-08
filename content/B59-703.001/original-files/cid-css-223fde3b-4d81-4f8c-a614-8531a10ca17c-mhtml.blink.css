@@ -1,0 +1,25 @@
+@charset "utf-8";
+
+.FooterTagList-root { gap: 4px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; }
+
+.FooterTagList-alignRight { justify-content: flex-end; }
+
+.FooterTagList-allowTruncate { display: inline-flex; overflow: hidden; max-height: 33px; }
+
+.FooterTagList-overrideMargins { margin-top: 0px; margin-bottom: 0px; }
+
+.FooterTagList-frontpageOrPersonal { color: light-dark(rgb(117, 117, 117), rgb(198, 198, 198)); border: 1px solid light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.15)); cursor: pointer; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; padding: 4.5px 6px; border-radius: 3px; background-color: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)); }
+
+.FooterTagList-frontpageOrPersonal b, .FooterTagList-frontpageOrPersonal strong { font-weight: 600; }
+
+.FooterTagList-neverCoreStyling { color: light-dark(rgba(0, 0, 0, 0.9), rgba(255, 255, 255, 0.9)); }
+
+.FooterTagList-noBackground.FooterTagList-noBackground.FooterTagList-noBackground { border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; background-color: transparent; }
+
+.FooterTagList-card { width: 450px; padding: 8px 16px 16px; }
+
+.FooterTagList-smallText { font-size: 12px; font-weight: 400; padding-top: 1px; margin-bottom: 0px; padding-bottom: 2px; }
+
+.FooterTagList-showAll { color: light-dark(rgb(158, 158, 158), rgb(163, 163, 163)); width: fit-content; cursor: pointer; font-size: 14px; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 600; }
+
+.FooterTagList-altAddTagButton { gap: 4px; border: 1px solid light-dark(rgb(238, 238, 238), rgb(54, 54, 54)); cursor: pointer; display: inline-block; font-weight: 700; padding: 4.5px 8px; border-radius: 3px; background-color: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)); }

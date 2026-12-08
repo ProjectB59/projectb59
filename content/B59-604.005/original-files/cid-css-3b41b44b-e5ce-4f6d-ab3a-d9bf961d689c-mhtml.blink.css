@@ -1,0 +1,13 @@
+@charset "utf-8";
+
+storefront-button button, .pxp-button button { display: flex; align-items: center; }
+
+storefront-button button a, .pxp-button button a { width: 100%; display: flex; justify-content: center; align-items: center; }
+
+storefront-button button a span, .pxp-button button a span { width: 100%; display: flex; justify-content: center; align-items: center; }
+
+storefront-button.has-icon-left button, storefront-button.has-icon-right button, .pxp-button.has-icon-left button, .pxp-button.has-icon-right button { gap: var(--menuItemIconGap); }
+
+storefront-button .button-icon, .pxp-button .button-icon { display: flex; align-items: center; }
+
+storefront-button .button-icon > img, .pxp-button .button-icon > img { height: var(--menuItemIconHeight); object-fit: contain; }

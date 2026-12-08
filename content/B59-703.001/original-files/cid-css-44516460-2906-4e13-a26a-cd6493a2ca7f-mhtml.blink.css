@@ -1,0 +1,17 @@
+@charset "utf-8";
+
+.LoadMore-root { color: rgb(105, 136, 110); display: inline-block; font-size: 15.08px; min-height: 20px; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; line-height: 19.8px; }
+
+.LoadMore-root b, .LoadMore-root strong { font-weight: 600; }
+
+.LoadMore-afterPostsListMarginTop { margin-top: 6px; }
+
+.LoadMore-loading { min-height: 20px; }
+
+.LoadMore-disabled { color: light-dark(rgb(189, 189, 189), rgb(129, 129, 129)); cursor: default; }
+
+.LoadMore-disabled:hover { opacity: 1; }
+
+.LoadMore-sectionFooterStyles { flex-grow: 1; text-align: left !important; margin-left: 0px !important; }
+
+.LoadMore-sectionFooterStyles::after { content: "" !important; margin-left: 0px !important; margin-right: 0px !important; }

@@ -1,0 +1,5 @@
+@charset "utf-8";
+
+.PostsAudioPlayerWrapper-embeddedPlayer { margin-bottom: 30px; }
+
+.PostsAudioPlayerWrapper-hideEmbeddedPlayer { display: none; }

@@ -1,0 +1,21 @@
+@charset "utf-8";
+
+.MathEditorPanel-overlay { inset: 0px; z-index: 1000; position: fixed; }
+
+.MathEditorPanel-panel { gap: 8px; display: flex; z-index: 1001; position: absolute; align-items: center; flex-direction: column; }
+
+.MathEditorPanel-inputContainer { display: flex; align-items: center; flex-direction: column; }
+
+.MathEditorPanel-input { border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; resize: none; outline: none; padding: 8px 12px; overflow: hidden; font-size: 14px; max-width: 500px; min-width: 200px; box-shadow: light-dark(rgba(0, 0, 0, 0.19), rgba(255, 255, 255, 0.19)) 0px 10px 20px, light-dark(rgba(0, 0, 0, 0.23), rgba(255, 255, 255, 0.23)) 0px 6px 6px; font-family: monospace; border-radius: 4px; background-color: light-dark(rgb(66, 66, 66), rgb(232, 232, 232)); }
+
+.MathEditorPanel-input.MathEditorPanel-input { color: light-dark(rgb(245, 245, 245), rgb(38, 38, 38)); }
+
+.MathEditorPanel-input:focus { outline: none; }
+
+.MathEditorPanel-input::placeholder { color: light-dark(rgba(255, 255, 255, 0.5), rgba(0, 0, 0, 0.5)); }
+
+.MathEditorPanel-preview { border: 1px solid light-dark(rgb(224, 224, 224), rgb(80, 80, 80)); display: flex; padding: 8px 16px; min-width: 50px; box-shadow: light-dark(rgba(0, 0, 0, 0.19), rgba(255, 255, 255, 0.19)) 0px 10px 20px, light-dark(rgba(0, 0, 0, 0.23), rgba(255, 255, 255, 0.23)) 0px 6px 6px; min-height: 24px; align-items: center; border-radius: 8px; justify-content: center; background-color: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)); }
+
+.MathEditorPanel-preview mjx-merror { color: rgb(203, 94, 60); font-size: 14px; background-color: transparent; }
+
+.MathEditorPanel-hint { color: light-dark(rgb(117, 117, 117), rgb(198, 198, 198)); font-size: 11px; margin-top: 4px; }

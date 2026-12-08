@@ -1,0 +1,11 @@
+@charset "utf-8";
+
+[type="page-break"] { width: calc(100% + var(--editor-input-padding,28px)*2); overflow: unset; margin-left: calc(var(--editor-input-padding,28px)*-1); margin-top: var(--editor-input-padding,28px); margin-bottom: var(--editor-input-padding,28px); border-right-width: medium; border-left-width: medium; border-right-style: none; border-left-style: none; border-right-color: currentcolor; border-left-color: currentcolor; border-image: initial; border-top: 1px dashed var(--editor-color-secondary,#eee); border-bottom: 1px dashed var(--editor-color-secondary,#eee); background-color: var(--editor-color-secondary,#eee); display: block; position: relative; }
+
+[type="page-break"]::before { content: ""; top: 50%; left: calc(var(--editor-input-padding,28px) + 12px); opacity: 0.5; background-image: url("/src/images/icons/scissors.svg"); background-size: cover; width: 16px; height: 16px; position: absolute; transform: translateY(-50%); }
+
+[type="page-break"]::after { content: "PAGE BREAK"; color: rgb(0, 0, 0); background-color: rgb(255, 255, 255); border: 1px solid rgb(204, 204, 204); padding: 2px 6px; font-size: 12px; font-weight: 600; display: block; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+
+.selected[type="page-break"] { border-color: var(--editor-color-primary,#4766cb); }
+
+.selected[type="page-break"]::before { opacity: 1; }

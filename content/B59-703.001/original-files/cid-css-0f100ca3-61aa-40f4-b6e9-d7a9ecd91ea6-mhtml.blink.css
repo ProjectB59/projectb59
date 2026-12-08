@@ -1,0 +1,15 @@
+@charset "utf-8";
+
+.VoteArrowIconHollow-disabled { cursor: not-allowed; }
+
+.VoteArrowIconHollow-smallArrow { fill: currentcolor; width: 1em; height: 1em; opacity: 0.6; font-size: 50%; pointer-events: none; }
+
+.VoteArrowIconHollow-right { transform: rotate(-270deg); }
+
+.VoteArrowIconHollow-down { transform: rotate(-180deg); }
+
+.VoteArrowIconHollow-left { transform: rotate(-90deg); }
+
+.VoteArrowIconHollow-bigArrow { top: -70%; fill: currentcolor; width: 1em; height: 1em; position: absolute; font-size: 82%; pointer-events: none; }
+
+.VoteArrowIconHollow-bigArrowCompleted { top: -75%; opacity: 1; font-size: 90%; }

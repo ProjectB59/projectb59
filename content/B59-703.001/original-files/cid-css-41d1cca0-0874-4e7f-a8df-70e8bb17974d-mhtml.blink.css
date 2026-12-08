@@ -1,0 +1,15 @@
+@charset "utf-8";
+
+.LWPostsPageTopHeaderVote-voteBlockHorizontal { display: flex; opacity: 0.76; align-items: center; border-radius: 4px; flex-direction: column; justify-content: flex-end; }
+
+.LWPostsPageTopHeaderVote-upvoteHorizontal { margin-bottom: 2px; }
+
+.LWPostsPageTopHeaderVote-upvoteHorizontal .VoteArrowIconSolid-root { color: light-dark(rgb(66, 66, 66), rgb(232, 232, 232)); }
+
+.LWPostsPageTopHeaderVote-downvoteHorizontal .VoteArrowIconSolid-root { color: light-dark(rgb(66, 66, 66), rgb(232, 232, 232)); }
+
+.LWPostsPageTopHeaderVote-voteScoresHorizontal { margin: -2px 8px; }
+
+.LWPostsPageTopHeaderVote-voteScore { color: light-dark(rgb(117, 117, 117), rgb(198, 198, 198)); z-index: 2; position: relative; font-size: 1rem; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; font-variant-numeric: lining-nums; }
+
+.LWPostsPageTopHeaderVote-tooltip { color: light-dark(rgb(158, 158, 158), rgb(163, 163, 163)); font-size: 1rem; transition: opacity 150ms cubic-bezier(0.4, 0, 1, 1); margin-left: 0px; background-color: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)); }

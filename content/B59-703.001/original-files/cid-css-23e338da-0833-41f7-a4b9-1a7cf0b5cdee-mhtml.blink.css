@@ -1,0 +1,5 @@
+@charset "utf-8";
+
+.CommentDiscussionIcon-icon { top: 3px; color: light-dark(rgb(158, 158, 158), rgb(163, 163, 163)); width: 20px; height: 20px; position: relative; margin-right: 8px; }
+
+.CommentDiscussionIcon-smallIcon { top: 2px; width: 15px; height: 15px; margin-right: 6px; }

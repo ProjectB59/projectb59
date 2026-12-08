@@ -1,0 +1,163 @@
+@charset "utf-8";
+
+.aspectRatioBase[_ngcontent-pxp-c1839238051] { position: relative; display: block; }
+
+.aspectRatioBase[_ngcontent-pxp-c1839238051]::before { content: ""; position: relative; display: block; }
+
+.aspectRatioBase[_ngcontent-pxp-c1839238051] > [_ngcontent-pxp-c1839238051] { position: absolute; }
+
+.ghost[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] h1.entry-title[_ngcontent-pxp-c1839238051] { height: 1em; animation: 2s linear 0s infinite normal none running ghost-opacity; background-color: var(--ghostColor); }
+
+.ghost[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] figure[_ngcontent-pxp-c1839238051] > img[_ngcontent-pxp-c1839238051] { width: 100%; aspect-ratio: 2 / 1; background-color: var(--ghostColor); }
+
+.ghost[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] figure[_ngcontent-pxp-c1839238051] > figcaption[_ngcontent-pxp-c1839238051] { height: 2em; animation: 2s linear 0s infinite normal none running ghost-opacity; background-color: var(--ghostColor); }
+
+.ghost[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] > div[_ngcontent-pxp-c1839238051] { height: 3em; animation: 2s linear 0s infinite normal none running ghost-opacity; background-color: var(--ghostColor); }
+
+article[_ngcontent-pxp-c1839238051] { height: 100%; width: 100%; overflow: auto; background-color: var(--contentBgColor); box-sizing: border-box; }
+
+article.open-linking-article[_ngcontent-pxp-c1839238051] { pointer-events: none; }
+
+article.open-linking-article[_ngcontent-pxp-c1839238051]::after { position: absolute; top: 0px; left: 0px; content: ""; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.2); background-image: var(--contentSpinner); background-size: 50%; background-repeat: no-repeat; background-position: center center; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] { padding: var(--contentPaddingVert) var(--contentPaddingHoriz); color: var(--contentTextColor); overflow: hidden auto; scrollbar-width: none; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] [_ngcontent-pxp-c1839238051] { font-family: var(--contentFont); font-size: 1em; font-weight: 400; font-style: normal; line-height: 1.4em; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] [_ngcontent-pxp-c1839238051]:not(input) { -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-drag: none; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] > [_ngcontent-pxp-c1839238051] { padding: 0px; margin: var(--contentElementMarginTop) 0 var(--contentElementMarginBottom) !important; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] > [_ngcontent-pxp-c1839238051]:first-child:not(header) { margin-top: 0px !important; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] > [_ngcontent-pxp-c1839238051]:last-child { margin-bottom: 0px !important; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] header[_ngcontent-pxp-c1839238051] { border-top: 1px solid var(--contentTextColor); border-bottom: 1px solid var(--contentTextColor); overflow: hidden; color: var(--contentTextColor); padding: var(--contentHeaderPaddingVert) 0 !important; margin: var(--contentHeaderMarginTop) 0 var(--contentHeaderMarginBottom) !important; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] header.article-section[_ngcontent-pxp-c1839238051] { font-weight: 600; text-transform: uppercase; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] header.article-section[_ngcontent-pxp-c1839238051] [_ngcontent-pxp-c1839238051] { font-weight: inherit; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] header[_ngcontent-pxp-c1839238051] div[_ngcontent-pxp-c1839238051] > [_ngcontent-pxp-c1839238051] { margin: var(--contentHeaderElementMarginTop) 0 var(--contentHeaderElementMarginBottom) !important; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] header[_ngcontent-pxp-c1839238051] div[_ngcontent-pxp-c1839238051] > [_ngcontent-pxp-c1839238051]:first-child { margin-top: 0px !important; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] header[_ngcontent-pxp-c1839238051] div[_ngcontent-pxp-c1839238051] > [_ngcontent-pxp-c1839238051]:last-child { margin-bottom: 0px !important; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] section.article-boxout[_ngcontent-pxp-c1839238051] { padding: var(--contentSectionPaddingVert) var(--contentSectionPaddingHoriz); border: 1px solid var(--contentTextColor); }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] section.article-boxout[_ngcontent-pxp-c1839238051] div[_ngcontent-pxp-c1839238051] > [_ngcontent-pxp-c1839238051]:first-child { margin-top: 0px !important; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] section.article-boxout[_ngcontent-pxp-c1839238051] div[_ngcontent-pxp-c1839238051] > [_ngcontent-pxp-c1839238051]:last-child { margin-bottom: 0px !important; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] h1[_ngcontent-pxp-c1839238051], article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] h2[_ngcontent-pxp-c1839238051], article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] h3[_ngcontent-pxp-c1839238051], article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] h4[_ngcontent-pxp-c1839238051], article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] h5[_ngcontent-pxp-c1839238051], article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] h6[_ngcontent-pxp-c1839238051] { font-family: var(--contentHeadlineFont); margin: var(--margin) !important; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] h1[_ngcontent-pxp-c1839238051] [_ngcontent-pxp-c1839238051], article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] h2[_ngcontent-pxp-c1839238051] [_ngcontent-pxp-c1839238051], article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] h3[_ngcontent-pxp-c1839238051] [_ngcontent-pxp-c1839238051], article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] h4[_ngcontent-pxp-c1839238051] [_ngcontent-pxp-c1839238051], article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] h5[_ngcontent-pxp-c1839238051] [_ngcontent-pxp-c1839238051], article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] h6[_ngcontent-pxp-c1839238051] [_ngcontent-pxp-c1839238051] { font-family: inherit; font-size: inherit; font-weight: inherit; line-height: inherit; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] h1[_ngcontent-pxp-c1839238051] { --margin: var(--contentHeadlineBigMarginTop) 0 var(--contentHeadlineBigMarginBottom); font-size: 1.4em; font-weight: 900; line-height: 1.6em; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] h2[_ngcontent-pxp-c1839238051] { --margin: var(--contentHeadlineBigMarginTop) 0 var(--contentHeadlineBigMarginBottom); font-size: 1.2em; font-weight: 700; line-height: 1.4em; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] h3[_ngcontent-pxp-c1839238051] { --margin: var(--contentHeadlineBigMarginTop) 0 var(--contentHeadlineBigMarginBottom); font-size: 1em; font-weight: 700; line-height: 1.4em; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] h4[_ngcontent-pxp-c1839238051] { --margin: var(--contentHeadlineBigMarginTop) 0 var(--contentHeadlineBigMarginBottom); font-size: 1em; font-weight: 700; line-height: 1.4em; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] h5[_ngcontent-pxp-c1839238051] { --margin: var(--contentHeadlineSmallMarginTop) 0 var(--contentHeadlineSmallMarginBottom); font-size: 1em; font-weight: 600; line-height: 1.4em; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] h6[_ngcontent-pxp-c1839238051] { --margin: var(--contentHeadlineSmallMarginTop) 0 var(--contentHeadlineSmallMarginBottom); font-size: 1em; font-weight: 600; line-height: 1.4em; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] p.has-drop-cap[_ngcontent-pxp-c1839238051]::first-letter { font-size: 4.8em; font-weight: 300; line-height: 0.8em; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] blockquote[_ngcontent-pxp-c1839238051] { padding: var(--contentElementPaddingVert) var(--contentElementPaddingHoriz); border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] blockquote[_ngcontent-pxp-c1839238051] p[_ngcontent-pxp-c1839238051] { font-family: var(--contentFont); font-style: italic; margin: 0px; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] blockquote.is-style-large[_ngcontent-pxp-c1839238051] p[_ngcontent-pxp-c1839238051] { font-size: 1.2em; line-height: 1.4em; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] blockquote.wp-block-pullquote[_ngcontent-pxp-c1839238051] { border-color: var(--contentTextColor); }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] a[_ngcontent-pxp-c1839238051] { text-decoration: none; color: var(--primaryColor); }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] a[_ngcontent-pxp-c1839238051]:hover { text-decoration: underline; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] ul[_ngcontent-pxp-c1839238051] { margin: 0px; padding-left: 1em; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] figure[_ngcontent-pxp-c1839238051] { display: flex; flex-direction: column; justify-content: center; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] figure[_ngcontent-pxp-c1839238051] img[_ngcontent-pxp-c1839238051] { margin: 0px auto; max-width: 100%; height: auto; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] figure[_ngcontent-pxp-c1839238051] figcaption[_ngcontent-pxp-c1839238051] { color: var(--contentTextColor); font-size: 0.8em; font-style: italic; margin: var(--contentElementMarginTop) 0 var(--contentElementMarginBottom); }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] strong[_ngcontent-pxp-c1839238051] { font-weight: 700; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] strong[_ngcontent-pxp-c1839238051] [_ngcontent-pxp-c1839238051] { font-weight: inherit; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] em[_ngcontent-pxp-c1839238051] { font-style: italic; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] em[_ngcontent-pxp-c1839238051] [_ngcontent-pxp-c1839238051] { font-style: inherit; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] .wp-block-blockgallery-carousel[_ngcontent-pxp-c1839238051] { height: fit-content; padding-left: 25px; padding-right: 25px; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] .bod-block-popup[_ngcontent-pxp-c1839238051] { --width: calc(100% - 50px); width: var(--width) !important; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] .wp-block-bod-modal-block[_ngcontent-pxp-c1839238051] { margin-left: auto; margin-right: auto; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] .wp-block-separator.is-style-dots[_ngcontent-pxp-c1839238051]::before { font-size: 12px; padding-left: 0px; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] figure.wp-block-gallery[_ngcontent-pxp-c1839238051] { padding-left: 25px; padding-right: 25px; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] .wp-block-embed-youtube[_ngcontent-pxp-c1839238051] { --aspectRatio: 56.25%; position: relative; padding: var(--aspectRatio) 0 0; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] .wp-block-embed-youtube[_ngcontent-pxp-c1839238051] iframe[_ngcontent-pxp-c1839238051] { position: absolute; top: 0px; width: 100%; height: 100%; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] .wp-block-embed-instagram[_ngcontent-pxp-c1839238051] iframe[_ngcontent-pxp-c1839238051] { min-width: 0px !important; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] .kt-accordion-header-wrap[_ngcontent-pxp-c1839238051] { overflow: hidden; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] .uagb-toc__wrap[_ngcontent-pxp-c1839238051] { width: 100%; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] .blocks-gallery-item[_ngcontent-pxp-c1839238051] { --maxHeight: 200px; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] .blocks-gallery-item[_ngcontent-pxp-c1839238051] figure[_ngcontent-pxp-c1839238051] { max-height: var(--maxHeight) !important; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] .blocks-gallery-item[_ngcontent-pxp-c1839238051] figure[_ngcontent-pxp-c1839238051] img[_ngcontent-pxp-c1839238051] { max-height: var(--maxHeight) !important; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] .lightSlider[_ngcontent-pxp-c1839238051] { padding: 0px; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] .lightSlider[_ngcontent-pxp-c1839238051] figure[_ngcontent-pxp-c1839238051] figcaption[_ngcontent-pxp-c1839238051] { color: rgb(255, 255, 255); margin: unset; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] .lSPager.lSpg[_ngcontent-pxp-c1839238051] > li.active[_ngcontent-pxp-c1839238051] a[_ngcontent-pxp-c1839238051] { background-color: var(--primaryColor); }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] .hype-animation[_ngcontent-pxp-c1839238051] { max-width: 100%; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] .full-bleed[_ngcontent-pxp-c1839238051] { padding-left: 0px; padding-right: 0px; }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051] .purple-inner-container[_ngcontent-pxp-c1839238051] .ub-star-rating[_ngcontent-pxp-c1839238051] svg[_ngcontent-pxp-c1839238051] path[_ngcontent-pxp-c1839238051] { fill: var(--contentTextColor); }
+
+article[_ngcontent-pxp-c1839238051] .entry-content[_ngcontent-pxp-c1839238051]::-webkit-scrollbar { display: none; }
+
+article[_ngcontent-pxp-c1839238051] .content-button-navigate[_ngcontent-pxp-c1839238051] { font-size: 18px; }
+
+article[_ngcontent-pxp-c1839238051] .content-button-navigate[_ngcontent-pxp-c1839238051] span[_ngcontent-pxp-c1839238051] { position: absolute; top: 50vh; z-index: 10; display: block; width: var(--contentNavigateButtonSize); height: var(--contentNavigateButtonSize); mask-size: calc(var(--contentNavigateButtonSize) - var(--contentNavigateButtonGap)); mask-repeat: no-repeat; mask-position: center center; background-color: var(--contentNavigateButtonColor); }
+
+article[_ngcontent-pxp-c1839238051] .content-button-navigate[_ngcontent-pxp-c1839238051] span#content-button-navigate-back[_ngcontent-pxp-c1839238051] { mask-image: var(--contentIconNavigateBack); left: calc(var(--contentPaddingHoriz) / 2 - var(--contentNavigateButtonSize) / 2); }
+
+article[_ngcontent-pxp-c1839238051] .content-button-navigate[_ngcontent-pxp-c1839238051] span#content-button-navigate-forward[_ngcontent-pxp-c1839238051] { mask-image: var(--contentIconNavigateForward); right: calc(var(--contentPaddingHoriz) / 2 - var(--contentNavigateButtonSize) / 2); }
+
+article[_ngcontent-pxp-c1839238051] .content-button-navigate.disabled[_ngcontent-pxp-c1839238051] { pointer-events: none; opacity: 0.5; }
+
+article[_ngcontent-pxp-c1839238051] .content-button-navigate.hidden[_ngcontent-pxp-c1839238051] { display: none; }
+
+.night-mode[_ngcontent-pxp-c1839238051] article[_ngcontent-pxp-c1839238051] { --contentBgColor: var(--contentBgColorNightMode); --contentTextColor: var(--contentTextColorNightMode); --contentNavigateButtonColor: var(--contentNavigateButtonColorNightMode); }
+
+.swiper-actions[_ngcontent-pxp-c1839238051] .bundle-button[_ngcontent-pxp-c1839238051] { background: transparent; position: fixed; top: 50%; display: flex; justify-content: center; align-items: center; width: 50px; height: 50px; }
+
+.swiper-actions[_ngcontent-pxp-c1839238051] .bundle-button.bundle-button-prev[_ngcontent-pxp-c1839238051] { left: 0px; right: auto; }
+
+.swiper-actions[_ngcontent-pxp-c1839238051] .bundle-button.bundle-button-next[_ngcontent-pxp-c1839238051] { right: 0px; left: auto; }
+
+.swiper-actions[_ngcontent-pxp-c1839238051] .bundle-button[_ngcontent-pxp-c1839238051] .bundle-button-prev[_ngcontent-pxp-c1839238051], .swiper-actions[_ngcontent-pxp-c1839238051] .bundle-button[_ngcontent-pxp-c1839238051] .bundle-button-next[_ngcontent-pxp-c1839238051] { position: absolute; top: 50%; width: 27px; height: 44px; margin-top: -22px; z-index: 10; cursor: pointer; background-size: 27px 44px; background-position: center center; background-repeat: no-repeat; }
+
+@media (min-width: 200px) {
+  .has-no-alignment[_ngcontent-pxp-c1839238051] .has-grid-lrg[_ngcontent-pxp-c1839238051] .blockgallery--item[_ngcontent-pxp-c1839238051] { width: 50%; }
+}

@@ -1,0 +1,19 @@
+@charset "utf-8";
+
+.SettingsButton-icon { color: light-dark(rgb(117, 117, 117), rgb(198, 198, 198)); cursor: pointer; font-size: 18px; }
+
+.SettingsButton-iconWithLabelGroup { cursor: pointer; display: flex; align-items: center; }
+
+.SettingsButton-iconWithLabel { margin-left: 4px; margin-right: 4px; }
+
+.SettingsButton-label { color: light-dark(rgb(117, 117, 117), rgb(198, 198, 198)); font-size: 14px; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; line-height: 19.8px; }
+
+.SettingsButton-blackLabel { color: light-dark(rgba(0, 0, 0, 0.87), rgba(255, 255, 255, 0.87)); }
+
+@media (min-width: 1280px) {
+  .SettingsButton-whiteLabel { color: rgb(255, 255, 255); }
+}
+
+.SettingsButton-textShadow { color: light-dark(rgba(0, 0, 0, 0.87), rgba(255, 255, 255, 0.87)); text-shadow: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)) 0px 0px 2px; }
+
+.SettingsButton-rotate180 { transform: rotate(180deg); }

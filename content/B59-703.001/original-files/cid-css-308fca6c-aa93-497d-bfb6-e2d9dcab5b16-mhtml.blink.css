@@ -1,0 +1,27 @@
+@charset "utf-8";
+
+.SearchBar-root { display: flex; align-items: center; }
+
+.SearchBar-rootChild { height: fit-content; }
+
+.SearchBar-searchInputArea { height: 48px; display: block; position: relative; min-width: 48px; }
+
+.SearchBar-searchInputArea .ais-SearchBox { width: 100%; height: 46px; display: inline-block; position: relative; font-size: 14px; max-width: 300px; box-sizing: border-box; white-space: nowrap; }
+
+.SearchBar-searchInputArea .ais-SearchBox-form { height: 100%; }
+
+.SearchBar-searchInputArea .ais-SearchBox-submit { display: none; }
+
+.SearchBar-searchInputArea .ais-SearchBox-input { width: 100%; cursor: text; height: 100%; display: none; font-size: inherit; box-shadow: none; border-style: none; padding-left: 48px; border-radius: 5px; padding-right: 0px; vertical-align: bottom; background-color: transparent; appearance: none; }
+
+.SearchBar-searchInputArea.open .ais-SearchBox-input { display: inline-block; }
+
+.SearchBar-searchInputArea.open .SearchBar-searchIconButton { position: fixed; }
+
+.SearchBar-searchIcon { --icon-size: 24px; }
+
+.SearchBar-searchIconButton { color: light-dark(rgba(0, 0, 0, 0.87), rgba(255, 255, 255, 0.87)); }
+
+.SearchBar-closeSearchIcon { font-size: 14px; }
+
+.SearchBar-searchBarClose { top: 15px; right: 5px; cursor: pointer; display: inline-block; position: absolute; }

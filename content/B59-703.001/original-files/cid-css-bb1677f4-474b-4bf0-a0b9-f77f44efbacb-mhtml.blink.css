@@ -1,0 +1,7 @@
+@charset "utf-8";
+
+.LexicalTableCellResizer-resizer { position: absolute; touch-action: none; }
+
+@media (pointer: coarse) {
+  .LexicalTableCellResizer-resizer { mix-blend-mode: color; background-color: rgb(170, 221, 255); }
+}

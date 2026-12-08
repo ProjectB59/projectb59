@@ -1,0 +1,7 @@
+@charset "utf-8";
+
+.PostsAuthors-root { display: inline; font-size: inherit; text-align: left; }
+
+.PostsAuthors-authorName { font-weight: 600; margin-left: 0px; }
+
+.PostsAuthors-authorMarkers { display: inline-block; margin-left: 3px; margin-right: -3px; }

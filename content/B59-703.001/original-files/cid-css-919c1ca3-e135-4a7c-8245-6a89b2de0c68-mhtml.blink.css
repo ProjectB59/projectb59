@@ -1,0 +1,23 @@
+@charset "utf-8";
+
+.Typography-root { margin: 0px; display: block; }
+
+.Typography-display4 { color: light-dark(rgb(66, 66, 66), rgb(232, 232, 232)); font-size: 7rem; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 300; line-height: 1.14286em; margin-left: -0.04em; letter-spacing: -0.04em; }
+
+.Typography-display3 { color: light-dark(rgb(66, 66, 66), rgb(232, 232, 232)); font-size: 39px; margin-top: 1.2em; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; line-height: 1.30357em; margin-left: -0.02em; letter-spacing: -0.02em; }
+
+.Typography-display2 { color: light-dark(rgb(66, 66, 66), rgb(232, 232, 232)); font-size: 36.4px; margin-top: 1em; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; line-height: 1.13333em; margin-left: -0.02em; }
+
+.Typography-display1 { color: light-dark(rgb(66, 66, 66), rgb(232, 232, 232)); font-size: 26px; margin-top: 1em; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; line-height: 1.20588em; }
+
+.Typography-headline { color: light-dark(rgba(0, 0, 0, 0.87), rgba(255, 255, 255, 0.87)); font-size: 1.5rem; font-family: warnock-pro, Palatino, "Palatino Linotype", "Palatino LT STD", "Book Antiqua", Georgia, serif; font-weight: 400; line-height: 1.35417em; }
+
+.Typography-title { color: light-dark(rgba(0, 0, 0, 0.87), rgba(255, 255, 255, 0.87)); font-size: 18px; font-family: ETBookRoman, warnock-pro, Palatino, "Palatino Linotype", "Palatino LT STD", "Book Antiqua", Georgia, serif; font-weight: 500; line-height: 1.16667em; margin-bottom: 3px; }
+
+.Typography-subheading { color: light-dark(rgb(117, 117, 117), rgb(198, 198, 198)); font-size: 15px; font-family: warnock-pro, Palatino, "Palatino Linotype", "Palatino LT STD", "Book Antiqua", Georgia, serif; font-weight: 400; line-height: 1.5em; }
+
+.Typography-body2 { color: light-dark(rgba(0, 0, 0, 0.87), rgba(255, 255, 255, 0.87)); font-size: 15.08px; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; line-height: 19.8px; }
+
+.Typography-body1 { color: light-dark(rgba(0, 0, 0, 0.87), rgba(255, 255, 255, 0.87)); font-size: 18.2px; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; line-height: 26px; }
+
+.Typography-gutterBottom { margin-bottom: 0.35em; }

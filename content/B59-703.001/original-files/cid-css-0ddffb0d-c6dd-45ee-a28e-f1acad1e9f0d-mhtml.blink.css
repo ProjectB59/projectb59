@@ -1,0 +1,5 @@
+@charset "utf-8";
+
+.HeaderSubtitle-subtitleContainer { overflow: hidden; flex-shrink: 1; white-space: nowrap; }
+
+.HeaderSubtitle-subtitle { color: light-dark(rgba(0, 0, 0, 0.87), rgba(255, 255, 255, 0.87)); border-left: 1px solid light-dark(rgb(189, 189, 189), rgb(129, 129, 129)); margin-left: 1em; padding-left: 1em; text-transform: uppercase; }

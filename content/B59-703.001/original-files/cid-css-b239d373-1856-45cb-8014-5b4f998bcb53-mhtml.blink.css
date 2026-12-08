@@ -1,0 +1,7 @@
+@charset "utf-8";
+
+.ForumIcon-root { width: var(--icon-size, 1em); height: var(--icon-size, 1em); display: inline-block; font-size: var(--icon-size, 24px); flex-shrink: 0; user-select: none; }
+
+.ForumIcon-linkRotation { transform: rotate(-45deg); }
+
+.ForumIcon-linkRotation.MuiListItemIcon-root { margin-right: 12px; }

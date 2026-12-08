@@ -1,0 +1,21 @@
+@charset "utf-8";
+
+.PostsItemDate-postedAt.PostsItemDate-postedAt { color: light-dark(rgba(0, 0, 0, 0.9), rgba(255, 255, 255, 0.9)); width: 38px; cursor: pointer; font-size: 1rem; font-weight: 300; }
+
+@media (max-width: 599.95px) {
+  .PostsItemDate-postedAt.PostsItemDate-postedAt { width: auto; }
+}
+
+.PostsItemDate-isNew.PostsItemDate-isNew { font-weight: 400; }
+
+.PostsItemDate-startTime.PostsItemDate-startTime { color: light-dark(rgba(0, 0, 0, 0.9), rgba(255, 255, 255, 0.9)); width: 72px; cursor: pointer; font-size: 1rem; font-weight: 300; }
+
+@media (max-width: 599.95px) {
+  .PostsItemDate-startTime.PostsItemDate-startTime { width: auto; }
+}
+
+.PostsItemDate-tooltipSmallText { font-size: 9.75px; font-style: italic; font-weight: 400; line-height: 18.2px; }
+
+@media (max-width: 599.95px) {
+  .PostsItemDate-xsHide { display: none; }
+}

@@ -1,0 +1,13 @@
+@charset "utf-8";
+
+.PingbacksList-root { margin-top: 16px; margin-bottom: 32px; }
+
+.PingbacksList-title { display: inline-block; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1rem; margin-bottom: -4px; }
+
+.PingbacksList-title b, .PingbacksList-title strong { font-weight: 600; }
+
+.PingbacksList-loadMore { color: rgb(105, 136, 110); display: inline-block; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; line-height: 1rem; margin-bottom: -4px; }
+
+.PingbacksList-loadMore b, .PingbacksList-loadMore strong { font-weight: 600; }
+
+.PingbacksList-list { margin-top: 8px; }

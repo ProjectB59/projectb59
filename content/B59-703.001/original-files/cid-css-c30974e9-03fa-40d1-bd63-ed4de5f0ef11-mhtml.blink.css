@@ -1,0 +1,46 @@
+@charset "utf-8";
+
+.CommentFrame-node { border: 1px solid light-dark(rgba(72, 94, 144, 0.16), rgba(255, 255, 255, 0.2)); cursor: default; }
+
+.CommentFrame-node.CommentFrame-deleted { opacity: 0.6; }
+
+.CommentFrame-commentsNodeRoot { border-radius: 3px; }
+
+.CommentFrame-child { border-width: 1px medium 1px 1px; border-style: solid none solid solid; border-color: light-dark(rgba(72, 94, 144, 0.16), rgba(255, 255, 255, 0.2)) currentcolor light-dark(rgba(72, 94, 144, 0.16), rgba(255, 255, 255, 0.2)) light-dark(rgba(72, 94, 144, 0.16), rgba(255, 255, 255, 0.2)); margin-left: 8px; border-radius: 2px 0px 0px 2px; margin-bottom: 6px; }
+
+.CommentFrame-new.CommentFrame-new { border-left: 5px solid rgba(127, 175, 131, 0.55); }
+
+.CommentFrame-new.CommentFrame-new:hover { border-left: 5px solid rgba(95, 155, 101, 0.55); }
+
+.CommentFrame-isAnswer { border: 2px solid light-dark(rgba(72, 94, 144, 0.16), rgba(255, 255, 255, 0.2)); }
+
+.CommentFrame-answerChildComment { border: 1px solid light-dark(rgba(72, 94, 144, 0.16), rgba(255, 255, 255, 0.2)); margin-bottom: 8px; }
+
+.CommentFrame-childAnswerComment { border-right-width: medium; border-right-style: none; border-right-color: currentcolor; }
+
+.CommentFrame-oddAnswerComment { background-color: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)); }
+
+.CommentFrame-answerLeafComment { padding-bottom: 0px; }
+
+.CommentFrame-isSingleLine { border-top: 1px solid light-dark(rgba(72, 94, 144, 0.16), rgba(255, 255, 255, 0.2)); border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor; margin-bottom: 0px; }
+
+.CommentFrame-isSingleLine.comments-node-root { border-bottom: 1px solid light-dark(rgba(72, 94, 144, 0.16), rgba(255, 255, 255, 0.2)); margin-bottom: 4px; }
+
+.CommentFrame-condensed.comments-node-root { margin-bottom: 4px; }
+
+.CommentFrame-shortformTop.CommentFrame-shortformTop { margin-top: 32px; margin-bottom: 0px; }
+
+.CommentFrame-hoverPreview.CommentFrame-hoverPreview { margin-bottom: 0px; }
+
+.CommentFrame-moderatorHat.comments-node-even { background: light-dark(rgb(236, 242, 237), rgb(32, 39, 25)); }
+
+.CommentFrame-moderatorHat.comments-node-odd { background: light-dark(rgb(236, 242, 237), rgb(32, 39, 25)); }
+
+@keyframes higlight-animation { 
+  0% { border: 1px solid light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); background-color: light-dark(rgb(224, 224, 224), rgb(80, 80, 80)); }
+  100% { border: 1px solid light-dark(rgba(72, 94, 144, 0.16), rgba(255, 255, 255, 0.2)); }
+}
+
+.CommentFrame-highlightAnimation { animation: 3s ease-in-out 0s 1 normal none running higlight-animation; }
+
+.CommentFrame-promoted { border: 1px solid rgb(105, 136, 110); }

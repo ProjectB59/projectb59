@@ -1,0 +1,33 @@
+@charset "utf-8";
+
+.LexicalDropDown-chevronDown { width: 8px; height: 8px; display: flex; user-select: none; background-size: contain; background-color: transparent; }
+
+.LexicalDropDown-dropdown { display: block; z-index: 100; position: fixed; box-shadow: light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.2)) 0px 12px 28px 0px, light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.1)) 0px 2px 4px 0px, light-dark(rgba(255, 255, 255, 0.5), rgba(0, 0, 0, 0.5)) 0px 0px 0px 1px inset; min-height: 40px; border-radius: 8px; background-color: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)); }
+
+.LexicalDropDown-item { color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)); border: 0px; cursor: pointer; margin: 0px 8px; display: flex; padding: 8px; font-size: 15px; max-width: 264px; min-width: 100px; flex-shrink: 0; line-height: 16px; place-content: center space-between; border-radius: 8px; flex-direction: row; background-color: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)); }
+
+.LexicalDropDown-item:first-child { margin-top: 8px; }
+
+.LexicalDropDown-item:last-child { margin-bottom: 8px; }
+
+.LexicalDropDown-item:hover { background-color: light-dark(rgb(238, 238, 238), rgb(54, 54, 54)); }
+
+.LexicalDropDown-itemWide { width: 260px; align-items: center; }
+
+.LexicalDropDown-iconTextContainer { display: flex; }
+
+.LexicalDropDown-iconTextContainer .text { min-width: 120px; }
+
+.LexicalDropDown-shortcut { color: light-dark(rgb(158, 158, 158), rgb(163, 163, 163)); align-self: flex-end; }
+
+.LexicalDropDown-active { width: 20px; height: 20px; display: flex; background-size: contain; }
+
+.LexicalDropDown-text { display: flex; flex-grow: 1; min-width: 150px; line-height: 20px; }
+
+.LexicalDropDown-icon { width: 20px; height: 20px; display: flex; line-height: 16px; user-select: none; margin-right: 12px; background-size: contain; background-repeat: no-repeat; background-position: center center; }
+
+.LexicalDropDown-divider { width: auto; height: 1px; margin: 4px 8px; background-color: light-dark(rgb(238, 238, 238), rgb(54, 54, 54)); }
+
+.LexicalDropDown-dropdownItemActive { background-color: light-dark(rgba(0, 0, 0, 0.05), rgba(255, 255, 255, 0.05)); }
+
+.LexicalDropDown-dropdownItemActive i { opacity: 1; }

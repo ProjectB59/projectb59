@@ -1,0 +1,157 @@
+@charset "utf-8";
+
+.EditorFormComponent-root { position: relative; }
+
+.EditorFormComponent-editor { position: relative; }
+
+.EditorFormComponent-label { display: block; font-size: 10px; margin-bottom: 6px; }
+
+.EditorFormComponent-sectionTitle { font-size: 12px; }
+
+.EditorFormComponent-plainEditorContentStyles { margin-top: 0px; }
+
+.EditorFormComponent-markdownEditor { font-size: inherit; font-family: inherit; }
+
+.EditorFormComponent-postBodyStyles { cursor: text; padding: 0px; }
+
+.EditorFormComponent-postBodyStyles .spoiler:not(:hover) * { background-color: light-dark(rgb(0, 0, 0), rgb(27, 27, 27)) !important; }
+
+.EditorFormComponent-answerStyles { cursor: text; max-width: 620px; }
+
+.EditorFormComponent-answerStyles .spoiler:not(:hover) * { background-color: light-dark(rgb(0, 0, 0), rgb(27, 27, 27)) !important; }
+
+.EditorFormComponent-commentBodyStyles { cursor: text; padding: 0px; margin-top: 0px; margin-bottom: 0px; pointer-events: auto; }
+
+.EditorFormComponent-commentBodyStyles .spoiler:not(:hover) * { background-color: light-dark(rgb(0, 0, 0), rgb(27, 27, 27)) !important; }
+
+.EditorFormComponent-commentBodyStylesMinimalist { cursor: text; padding: 0px; margin-top: 0px; line-height: 1em; margin-bottom: 0px; pointer-events: auto; }
+
+.EditorFormComponent-commentBodyStylesMinimalist .spoiler:not(:hover) * { background-color: light-dark(rgb(0, 0, 0), rgb(27, 27, 27)) !important; }
+
+.EditorFormComponent-commentBodyStylesMinimalist textarea { margin-top: 0px; max-height: 28px; }
+
+.EditorFormComponent-commentBodyStylesMinimalist textarea:focus { max-height: 128px; }
+
+.EditorFormComponent-ckEditorStyles .ck { --ck-spacing-standard: 8px; --ck-color-comment-marker: light-dark(rgba(255,241,82,.5),#80792e); --ck-color-base-background: #ffffff; --ck-color-comment-background: #f3f7fb; --ck-comment-content-font-color: light-dark(rgba(0,0,0,1),rgba(255,255,255,1)); --ck-color-comment-marker-active: light-dark(#fdf05d,#cbc14f); --ck-color-annotation-wrapper-background: #ffffff; --ck-color-widget-editable-focus-background: light-dark(#fff,#000000); }
+
+.EditorFormComponent-ckEditorStyles .ck blockquote { margin: 0px; font-style: unset; border-left: 3px solid light-dark(rgb(224, 224, 224), rgb(80, 80, 80)); font-weight: 400; padding: 16px; }
+
+.EditorFormComponent-ckEditorStyles .ck.ck-content { margin-left: -8px; --ck-focus-ring: 1px solid light-dark(rgba(0,0,0,0),rgba(255,255,255,0)); --ck-inner-shadow: none; --ck-content-font-size: initial; --ck-content-font-color: initial; --ck-content-word-break: initial; --ck-focus-outer-shadow: none; --ck-content-font-family: initial; --ck-content-line-height: initial; --ck-focus-outer-shadow-geometry: none; }
+
+.EditorFormComponent-ckEditorStyles .ck .ck-placeholder::before { white-space: break-spaces; }
+
+.EditorFormComponent-ckEditorStyles .ck.ck-sidebar, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list { --ck-color-comment-count: #5f9b65; }
+
+.EditorFormComponent-ckEditorStyles .ck.ck-sidebar li, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list li { font-size: unset; font-family: unset; font-weight: unset; line-height: unset; margin-bottom: unset; }
+
+.EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-comment::after, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-comment::after { display: none; }
+
+.EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-annotation__info-name, .EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-annotation__info-time, .EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-comment__input, .EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-thread__comment-count, .EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-annotation__main p, .EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-annotation__info-name, .EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-annotation__info-time, .EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-presence-list__counter, .EditorFormComponent-ckEditorStyles .ck.ck-sidebar.ck-presence-list, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-annotation__info-name, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-annotation__info-time, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-comment__input, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-thread__comment-count, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-annotation__main p, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-annotation__info-name, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-annotation__info-time, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-presence-list__counter, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list.ck-presence-list { color: light-dark(rgba(0, 0, 0, 0.87), rgba(255, 255, 255, 0.87)); font-size: 15.08px; margin-top: 0px; align-items: flex-start; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; line-height: 19.8px; margin-bottom: 12px; }
+
+.EditorFormComponent-ckEditorStyles .ck.ck-sidebar.ck-presence-list, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list.ck-presence-list { margin-bottom: 32px; --ck-user-avatar-size: 20px; }
+
+.EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-thread__comment-count, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-thread__comment-count { color: light-dark(rgb(117, 117, 117), rgb(198, 198, 198)); margin: 0px; padding-left: 16px; padding-bottom: 0.5em; }
+
+.EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-comment__input, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-comment__input { padding-left: 16px; }
+
+.EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-annotation__main, .EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-comment__input, .EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-thread__input, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-annotation__main, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-comment__input, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-thread__input { width: 100%; }
+
+.EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-comment__wrapper, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-comment__wrapper { border-top: 1px solid light-dark(rgba(0, 0, 0, 0.15), rgba(255, 255, 255, 0.15)); }
+
+.EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-annotation__info-name, .EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-annotation__info-time, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-annotation__info-name, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-annotation__info-time { color: light-dark(rgb(117, 117, 117), rgb(198, 198, 198)); font-size: 13px; }
+
+.EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-annotation__user, .EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-thread__user, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-annotation__user, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-thread__user { display: none; }
+
+.EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-thread__comment-count::before, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-thread__comment-count::before { content: "▶"; }
+
+.EditorFormComponent-ckEditorStyles .ck.ck-sidebar.ck-presence-list .ck-user, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list.ck-presence-list .ck-user { margin-top: 0px; }
+
+.EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-annotation__info-name b, .EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-annotation__info-name strong, .EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-annotation__info-time b, .EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-annotation__info-time strong, .EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-comment__input b, .EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-comment__input strong, .EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-thread__comment-count b, .EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-thread__comment-count strong, .EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-annotation__main p b, .EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-annotation__main p strong, .EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-annotation__info-name b, .EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-annotation__info-name strong, .EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-annotation__info-time b, .EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-annotation__info-time strong, .EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-presence-list__counter b, .EditorFormComponent-ckEditorStyles .ck.ck-sidebar .ck-presence-list__counter strong, .EditorFormComponent-ckEditorStyles .ck.ck-sidebar.ck-presence-list b, .EditorFormComponent-ckEditorStyles .ck.ck-sidebar.ck-presence-list strong, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-annotation__info-name b, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-annotation__info-name strong, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-annotation__info-time b, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-annotation__info-time strong, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-comment__input b, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-comment__input strong, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-thread__comment-count b, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-thread__comment-count strong, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-annotation__main p b, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-annotation__main p strong, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-annotation__info-name b, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-annotation__info-name strong, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-annotation__info-time b, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-annotation__info-time strong, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-presence-list__counter b, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list .ck-presence-list__counter strong, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list.ck-presence-list b, .EditorFormComponent-ckEditorStyles .ck.ck-presence-list.ck-presence-list strong { font-weight: 600; }
+
+.EditorFormComponent-ckEditorStyles .ck.ck-content p { margin-top: 1em; margin-bottom: 1em; }
+
+.EditorFormComponent-ckEditorStyles .ck.ck-content .table table { width: 100%; border: 1px double light-dark(rgb(179, 179, 179), rgb(141, 141, 141)); height: 100%; margin: auto; text-align: left; border-spacing: 0px; border-collapse: collapse; }
+
+.EditorFormComponent-ckEditorStyles .ck.ck-content .table table td, .EditorFormComponent-ckEditorStyles .ck.ck-content .table table th { border: 1px double light-dark(rgb(217, 217, 217), rgb(91, 91, 91)); padding: 0.4em; min-width: 2em; word-break: normal; }
+
+.EditorFormComponent-ckEditorStyles .ck.ck-content .table table th { background: light-dark(rgb(250, 250, 250), rgb(24, 24, 24)); font-weight: 700; }
+
+.EditorFormComponent-ckEditorStyles .ck.ck-content .ck-editor__editable.ck-blurred .ck-widget.ck-widget_selected, .EditorFormComponent-ckEditorStyles .ck.ck-content .ck-editor__editable.ck-blurred .ck-widget.ck-widget_selected { outline: none; }
+
+.EditorFormComponent-ckEditorStyles .ck.ck-content .image > figcaption { color: light-dark(rgba(0, 0, 0, 0.54), rgba(255, 255, 255, 0.54)); font-size: 0.85em; font-family: unset; font-weight: 400; line-height: 1.375em; background-color: unset; }
+
+.EditorFormComponent-ckEditorStyles .ck.ck-content hr { width: 100%; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; height: 100%; margin: 32px 0px; display: flex; background: transparent; text-align: center; align-items: center; justify-content: center; }
+
+.EditorFormComponent-ckEditorStyles .ck.ck-content .footnote-reference { scroll-margin-top: 100px; }
+
+.EditorFormComponent-ckEditorStyles .ck.ck-content hr::after { color: light-dark(rgba(0, 0, 0, 0.26), rgba(255, 255, 255, 0.26)); content: "•••"; font-size: 13px; margin-left: 12px; letter-spacing: 12px; }
+
+.EditorFormComponent-ckEditorStyles .ck.ck-content .table table td p, .EditorFormComponent-ckEditorStyles .ck.ck-content .table table th p { margin-top: 0.5em; margin-bottom: 0.5em; }
+
+.EditorFormComponent-ckEditorStyles .ck.ck-content .table table td p:first-of-type, .EditorFormComponent-ckEditorStyles .ck.ck-content .table table th p:first-of-type { margin-top: 0px; }
+
+.EditorFormComponent-ckEditorStyles .ck.ck-content p:first-child { margin-top: 0px; }
+
+.EditorFormComponent-ckEditorStyles .ck blockquote p { margin-top: 1em; margin-bottom: 1em; }
+
+.EditorFormComponent-ckEditorStyles .ck blockquote p:first-child { margin-top: 0px; }
+
+style ~ .EditorFormComponent-ckEditorStyles .ck blockquote p { margin-top: 0px; }
+
+.EditorFormComponent-ckEditorStyles .ck blockquote p:last-child { margin-bottom: 0px; }
+
+.EditorFormComponent-ckEditorGrey { width: 100%; border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; resize: none; padding: 16px; font-size: 14px; background: rgb(239, 239, 239); font-weight: 500; border-radius: 0px; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255)) !important; }
+
+.EditorFormComponent-ckEditorGrey::placeholder { color: light-dark(rgb(117, 117, 117), rgb(198, 198, 198)); }
+
+.EditorFormComponent-ckEditorGrey:hover, .EditorFormComponent-ckEditorGrey:focus { background: rgb(228, 228, 228); }
+
+.EditorFormComponent-questionWidth { width: 640px; }
+
+@media (max-width: 959.95px) {
+  .EditorFormComponent-questionWidth { width: 100%; }
+}
+
+.EditorFormComponent-postEditorHeight { min-height: 400px; }
+
+.EditorFormComponent-postEditorHeight .ck.ck-content { min-height: 400px; }
+
+.EditorFormComponent-postEditorHeight .ck-sidebar .ck-content { min-height: unset; }
+
+.EditorFormComponent-commentEditorHeight { min-height: 100px; }
+
+.EditorFormComponent-commentEditorHeight .ck.ck-content { min-height: 100px; }
+
+.EditorFormComponent-quickTakesEditorHeight { min-height: 100px; }
+
+.EditorFormComponent-quickTakesEditorHeight .ck.ck-content { min-height: 100px; }
+
+.EditorFormComponent-commentMinimalistEditorHeight .ck-editor__editable { max-height: 300px; }
+
+.EditorFormComponent-commentMinimalistEditorHeight .ck.ck-editor__editable_inline > :last-child { margin-bottom: 0px; }
+
+.EditorFormComponent-questionEditorHeight { min-height: 400px; }
+
+.EditorFormComponent-questionEditorHeight .ck.ck-content { min-height: 400px; }
+
+.EditorFormComponent-maxHeight { max-height: calc(-450px + 100vh); overflow-y: scroll; }
+
+.EditorFormComponent-select { margin-right: 12px; }
+
+.EditorFormComponent-placeholder { top: 0px; color: light-dark(rgb(158, 158, 158), rgb(163, 163, 163)); position: absolute; white-space: pre-wrap; pointer-events: none; }
+
+.EditorFormComponent-placeholder * { pointer-events: none; }
+
+.EditorFormComponent-placeholderCollaborationSpacing { top: 60px; }
+
+.EditorFormComponent-changeDescriptionRow { display: flex; align-items: center; }
+
+.EditorFormComponent-changeDescriptionLabel { color: light-dark(rgba(0, 0, 0, 0.87), rgba(255, 255, 255, 0.87)); font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; margin-left: 8px; margin-right: 8px; }
+
+.EditorFormComponent-changeDescriptionLabel b, .EditorFormComponent-changeDescriptionLabel strong { font-weight: 600; }
+
+.EditorFormComponent-changeDescriptionInput { flex-grow: 1; }
+
+.EditorFormComponent-markdownImgErrText { color: rgb(191, 54, 12); margin: 24px 0px; }
+
+.EditorFormComponent-enteredBotTips { opacity: 1; }

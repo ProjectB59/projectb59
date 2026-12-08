@@ -1,0 +1,27 @@
+@charset "utf-8";
+
+body.whiteBackground.theme-default { --lightningcss-light: initial; --lightningcss-dark: ; color-scheme: light only; background: rgb(255, 255, 255); }
+
+body.greyBackground.theme-default { --lightningcss-light: initial; --lightningcss-dark: ; color-scheme: light only; background: rgb(248, 244, 238); }
+
+body.creamBackground.theme-default { --lightningcss-light: initial; --lightningcss-dark: ; color-scheme: light only; background: rgb(252, 251, 248); }
+
+body.creamBackground.theme-default header { background-color: rgba(252, 251, 248, 0.65) !important; }
+
+body.whiteBackground.theme-dark { --lightningcss-light: ; --lightningcss-dark: initial; color-scheme: dark only; background: rgb(0, 0, 0); }
+
+body.greyBackground.theme-dark, body.creamBackground.theme-dark { --lightningcss-light: ; --lightningcss-dark: initial; color-scheme: dark only; background: rgb(38, 38, 38); }
+
+@media (prefers-color-scheme: light) {
+  body.theme-auto { --lightningcss-light: initial; --lightningcss-dark: ; color-scheme: light only; }
+  body.whiteBackground.theme-auto { background: rgb(255, 255, 255); }
+  body.greyBackground.theme-auto { background: rgb(248, 244, 238); }
+  body.creamBackground.theme-auto { background: rgb(252, 251, 248); }
+  body.creamBackground.theme-auto header { background-color: rgba(252, 251, 248, 0.65) !important; }
+}
+
+@media (prefers-color-scheme: dark) {
+  body.theme-auto { --lightningcss-light: ; --lightningcss-dark: initial; color-scheme: dark only; }
+  body.whiteBackground.theme-auto { background: rgb(0, 0, 0); }
+  body.greyBackground.theme-auto, body.creamBackground.theme-auto { background: rgb(38, 38, 38); }
+}

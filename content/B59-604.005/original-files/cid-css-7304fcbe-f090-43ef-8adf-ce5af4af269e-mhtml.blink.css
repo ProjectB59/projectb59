@@ -1,0 +1,17 @@
+@charset "utf-8";
+
+storefront-ad, .pxp-ad { display: block; overflow: hidden; }
+
+storefront-ad a, .pxp-ad a { display: block; }
+
+storefront-ad a.ad-sticky, .pxp-ad a.ad-sticky { display: none; }
+
+storefront-ad storefront-image img.error, storefront-ad .pxp-image img.error, .pxp-ad storefront-image img.error, .pxp-ad .pxp-image img.error { position: relative; width: 100vw; height: 25vw; background-image: url("/assets/banner/banner_not_found.jpg"); background-size: contain; opacity: 1; }
+
+storefront-ad[ad-type="HTML"] > iframe, storefront-ad[data-pxp-ad-type="HTML"] > iframe, .pxp-ad[ad-type="HTML"] > iframe, .pxp-ad[data-pxp-ad-type="HTML"] > iframe { width: 100%; height: 100%; }
+
+.sticky-elements storefront-ad a, .sticky-elements .pxp-ad a { display: none; }
+
+.sticky-elements storefront-ad a.ad-sticky, .sticky-elements .pxp-ad a.ad-sticky { display: block; }
+
+.no-display { display: none; }

@@ -1,0 +1,7 @@
+@charset "utf-8";
+
+.MetaInfo-root { color: light-dark(rgb(117, 117, 117), rgb(198, 198, 198)); display: inline; font-size: 1rem; margin-right: 8px; }
+
+.MetaInfo-button { cursor: pointer; }
+
+.MetaInfo-button:hover, .MetaInfo-button:active, .MetaInfo-button:focus { color: light-dark(rgb(189, 189, 189), rgb(129, 129, 129)); }

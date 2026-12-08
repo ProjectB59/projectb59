@@ -1,0 +1,35 @@
+@charset "utf-8";
+
+.CommentsListSection-root { margin: 0px auto 15px; position: relative; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; }
+
+.CommentsListSection-root b, .CommentsListSection-root strong { font-weight: 600; }
+
+.CommentsListSection-maxWidthRoot { max-width: 720px; }
+
+.CommentsListSection-commentCount { color: light-dark(rgb(117, 117, 117), rgb(198, 198, 198)); margin-left: 10px; }
+
+.CommentsListSection-commentSorting { color: light-dark(rgba(0, 0, 0, 0.54), rgba(255, 255, 255, 0.54)); display: inline; margin-right: 12px; }
+
+.CommentsListSection-clickToHighlightNewSince { color: light-dark(rgba(0, 0, 0, 0.54), rgba(255, 255, 255, 0.54)); display: inline; }
+
+@media print {
+  .CommentsListSection-clickToHighlightNewSince { display: none; }
+}
+
+.CommentsListSection-button { color: rgb(105, 136, 110); }
+
+.CommentsListSection-newComment { border: 1px solid light-dark(rgba(72, 94, 144, 0.16), rgba(255, 255, 255, 0.2)); position: relative; border-radius: 3px; margin-bottom: 1.3em; }
+
+@media print {
+  .CommentsListSection-newComment { display: none; }
+}
+
+.CommentsListSection-newQuickTake { border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; }
+
+.CommentsListSection-newCommentLabel { color: light-dark(rgba(0, 0, 0, 0.87), rgba(255, 255, 255, 0.87)); font-size: 15.08px; margin-top: 12px; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 600; line-height: 19.8px; padding-left: 12px; }
+
+.CommentsListSection-newCommentLabel b, .CommentsListSection-newCommentLabel strong { font-weight: 600; }
+
+.CommentsListSection-newCommentSublabel { color: light-dark(rgb(117, 117, 117), rgb(198, 198, 198)); font-style: italic; margin-top: 4px; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; padding-left: 12px; }
+
+.CommentsListSection-newCommentSublabel b, .CommentsListSection-newCommentSublabel strong { font-weight: 600; }

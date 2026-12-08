@@ -1,0 +1,29 @@
+@charset "utf-8";
+
+html body { --primaryFont: "Trasandina"; --secondaryFont: "open-sans"; --bodyFont: "open-sans"; }
+
+@font-face { font-family: icons; src: url("icomoon.ttf") format("truetype"); font-weight: normal; font-style: normal; font-display: block; }
+
+[class^="icon-"], [class*=" icon-"] { font-style: normal; font-weight: normal; font-variant: normal; text-transform: none; line-height: 1; -webkit-font-smoothing: antialiased; }
+
+@font-face { font-family: open-sans; src: url("open-sans-400.woff2") format("woff2"); font-display: auto; font-style: normal; font-weight: 400; font-stretch: normal; }
+
+@font-face { font-family: open-sans; src: url("open-sans-700.woff2") format("woff2"); font-display: auto; font-style: normal; font-weight: 700; font-stretch: normal; }
+
+@font-face { font-family: open-sans; src: url("open-sans-italic-400.woff2") format("woff2"); font-display: auto; font-style: italic; font-weight: 400; font-stretch: normal; }
+
+@font-face { font-family: open-sans; src: url("open-sans-italic-700.woff2") format("woff2"); font-display: auto; font-style: italic; font-weight: 700; font-stretch: normal; }
+
+@font-face { font-family: Trasandina; src: url("transandia-400.woff2") format("woff2"); font-display: auto; font-style: normal; font-weight: 400; font-stretch: normal; }
+
+@font-face { font-family: Trasandina; src: url("transandia-700.woff2") format("woff2"); font-display: auto; font-style: normal; font-weight: 700; font-stretch: normal; }
+
+@font-face { font-family: Trasandina; src: url("file.webpdelivery/web/dynamicResources/6ab86ca8-b028-4715-93c8-27c92ae62f2a/storefront/assets/fonts/otransandia-italic-400.woff2?version=1780490980676") format("woff2"); font-display: auto; font-style: italic; font-weight: 400; font-stretch: normal; }
+
+@font-face { font-family: Trasandina; src: url("transandia-italic-700.woff2") format("woff2"); font-display: auto; font-style: italic; font-weight: 700; font-stretch: normal; }
+
+.tk-open-sans { font-family: open-sans, sans-serif; }
+
+.tk-open-sans-condensed { font-family: open-sans-condensed, sans-serif; }
+
+.tk-trasandina { font-family: trasandina, sans-serif; }

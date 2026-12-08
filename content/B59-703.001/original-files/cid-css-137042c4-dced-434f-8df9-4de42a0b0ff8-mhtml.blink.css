@@ -1,0 +1,7 @@
+@charset "utf-8";
+
+.LinkPostMessage-root { color: light-dark(rgb(117, 117, 117), rgb(198, 198, 198)); font-size: 0.9em; font-style: italic; word-break: break-word; font-family: warnock-pro, Palatino, "Palatino Linotype", "Palatino LT STD", "Book Antiqua", Georgia, serif; margin-bottom: 20px; }
+
+.LinkPostMessage-link { color: rgb(95, 155, 101); }
+
+.LinkPostMessage-negativeTopMargin { margin-top: -14px; }

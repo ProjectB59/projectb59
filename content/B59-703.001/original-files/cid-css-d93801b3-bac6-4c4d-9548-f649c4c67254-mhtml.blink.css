@@ -1,0 +1,29 @@
+@charset "utf-8";
+
+.PostsVoteDefault-voteBlock { width: 50px; }
+
+.PostsVoteDefault-voteBlockHorizontal { display: flex; align-items: center; flex-direction: row-reverse; justify-content: flex-end; }
+
+.PostsVoteDefault-upvote { margin-bottom: -21px; }
+
+.PostsVoteDefault-upvoteHorizontal { margin-top: -8px; }
+
+.PostsVoteDefault-downvote { margin-top: -28px; }
+
+.PostsVoteDefault-downvoteHorizontal { margin-top: -6px; }
+
+.PostsVoteDefault-voteScores { margin: 25% 15% 15%; }
+
+.PostsVoteDefault-voteScoresHorizontal { margin: 0px 12px; }
+
+.PostsVoteDefault-voteScore { color: light-dark(rgb(158, 158, 158), rgb(163, 163, 163)); z-index: 2; position: relative; font-size: 55%; }
+
+.PostsVoteDefault-voteScoreFooter { font-size: 18px; font-weight: 500; }
+
+.PostsVoteDefault-voteScoreGoodHeart { color: light-dark(rgb(97, 97, 97), rgb(213, 213, 213)); font-size: 45%; text-align: center; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; }
+
+.PostsVoteDefault-voteScoreGoodHeart b, .PostsVoteDefault-voteScoreGoodHeart strong { font-weight: 600; }
+
+.PostsVoteDefault-secondaryVoteScore { font-size: 35%; margin-bottom: 2px; }
+
+.PostsVoteDefault-tooltip { color: light-dark(rgb(158, 158, 158), rgb(163, 163, 163)); font-size: 1rem; transition: opacity 150ms cubic-bezier(0.4, 0, 1, 1); margin-left: 0px; padding-top: 0px; background-color: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)); }

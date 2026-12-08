@@ -1,0 +1,45 @@
+@charset "utf-8";
+
+.PostsBottomBar-headroom .headroom { inset: auto 0px 0px; z-index: 1700; }
+
+.PostsBottomBar-headroom .headroom--unfixed { position: relative; transform: translateY(0px); }
+
+.PostsBottomBar-headroom .headroom--scrolled { transition: transform 200ms ease-in-out; }
+
+.PostsBottomBar-headroom .headroom--unpinned { position: fixed; transform: translateY(100%); }
+
+.PostsBottomBar-headroom .headroom--pinned { position: fixed; transform: translateY(0%); }
+
+body.t3a-sticky-player-visible .PostsBottomBar-headroom .headroom { bottom: var(--header-height); }
+
+.PostsBottomBar-root { height: var(--header-height); display: flex; opacity: 0.95; box-shadow: light-dark(rgba(0, 0, 0, 0.1), rgba(255, 255, 255, 0.1)) 0px -2px 8px; align-items: center; justify-content: space-around; background-color: light-dark(rgb(255, 255, 255), rgb(0, 0, 0)); }
+
+@media (min-width: 600px) {
+  .PostsBottomBar-root { display: none; }
+}
+
+@media print {
+  .PostsBottomBar-root { display: none; }
+}
+
+.PostsBottomBar-button { cursor: pointer; display: flex; padding: 4px 10px; transition: background-color 0.2s ease-in-out; align-items: center; border-radius: 4px; flex-direction: column; justify-content: center; }
+
+.PostsBottomBar-button:hover { background-color: light-dark(rgb(238, 238, 238), rgb(54, 54, 54)); }
+
+.PostsBottomBar-icon { color: light-dark(rgb(189, 189, 189), rgb(129, 129, 129)); width: 28px; height: 28px; }
+
+.PostsBottomBar-backArrow { transform: rotate(180deg); }
+
+.PostsBottomBar-upArrow { transform: rotate(-90deg); }
+
+.PostsBottomBar-commentsButton { top: 2px; display: flex; position: relative; align-items: center; justify-content: center; }
+
+.PostsBottomBar-commentIcon { color: light-dark(rgb(189, 189, 189), rgb(129, 129, 129)); width: 34px; height: 34px; }
+
+.PostsBottomBar-commentCount { top: 40%; color: rgb(255, 255, 255); right: 50%; position: absolute; font-size: 16px; transform: translate(50%, -50%); font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; font-variant-numeric: lining-nums; }
+
+.PostsBottomBar-commentCount b, .PostsBottomBar-commentCount strong { font-weight: 600; }
+
+.PostsBottomBar-actionsButton { display: flex; align-items: center; justify-content: center; }
+
+.PostsBottomBar-actionsIcon { color: light-dark(rgb(189, 189, 189), rgb(129, 129, 129)); font-size: 36px; }

@@ -1,0 +1,37 @@
+@charset "utf-8";
+
+.table-selection ::selection { background-color: rgba(0, 0, 0, 0); }
+
+.table-selected { outline: rgb(60, 132, 244) solid 2px; }
+
+.table-cell { vertical-align: top; text-align: start; border: 1px solid rgb(187, 187, 187); outline: none; width: 75px; padding: 6px 8px; position: relative; }
+
+.table-cell > * { overflow: inherit; }
+
+.table-cell-resizer { cursor: ew-resize; z-index: 10; width: 8px; height: 100%; position: absolute; top: 0px; right: -4px; }
+
+.table-cell-header { text-align: start; background-color: rgb(242, 243, 245); }
+
+.table-cell-selected { caret-color: rgba(0, 0, 0, 0); }
+
+.table-cell-selected::after { mix-blend-mode: multiply; content: ""; pointer-events: none; background-color: highlight; position: absolute; inset: 0px; }
+
+.text-bold { font-weight: 700; }
+
+.text-italic { font-style: italic; }
+
+.text-strikethrough { text-decoration: line-through; }
+
+.text-underline { text-decoration: underline; }
+
+.text-underline-strikethrough { text-decoration: underline line-through; }
+
+.text-code { background-color: var(--lightningcss-light,#f0f2f5)var(--lightningcss-dark,#282828); border-radius: 2px; padding: 1px 0.25rem; font-family: Menlo, Consolas, Monaco, monospace; font-size: 94%; }
+
+.text-highlight { background-color: rgb(255, 212, 0); }
+
+.text-capitalize { text-transform: capitalize; }
+
+.text-lowercase { text-transform: lowercase; }
+
+.text-uppercase { text-transform: uppercase; }

@@ -1,0 +1,15 @@
+@charset "utf-8";
+
+storefront-image, .pxp-image { display: flex; justify-content: center; align-items: center; position: relative; background-color: var(--imageLoadingColor); transition: background-color 0.2s ease-in; }
+
+storefront-image[height-strategy="FIXED"] > img, storefront-image[data-pxp-height-strategy="FIXED"] > img, storefront-image[height-strategy="AUTO"] > img, storefront-image[data-pxp-height-strategy="AUTO"] > img, .pxp-image[height-strategy="FIXED"] > img, .pxp-image[data-pxp-height-strategy="FIXED"] > img, .pxp-image[height-strategy="AUTO"] > img, .pxp-image[data-pxp-height-strategy="AUTO"] > img { position: absolute; width: auto; max-width: 100%; top: 0px; object-fit: contain; }
+
+storefront-image[height-strategy="DEFAULT"] > img, storefront-image[data-pxp-height-strategy="DEFAULT"] > img, .pxp-image[height-strategy="DEFAULT"] > img, .pxp-image[data-pxp-height-strategy="DEFAULT"] > img { position: static !important; }
+
+storefront-image.img-with-hidden-alt, .pxp-image.img-with-hidden-alt { content: attr(data-alt); display: none; }
+
+storefront-image > img, .pxp-image > img { display: block; transition: opacity 0.2s ease-in, background-color 0.2s ease-in; background-color: rgba(255, 255, 255, 0); max-width: 100%; max-height: 100%; opacity: 0; }
+
+storefront-image > img.loaded, .pxp-image > img.loaded { opacity: 1; background-color: var(--imageBackgroundColor); }
+
+storefront-image.loaded, .pxp-image.loaded { background: rgba(255, 255, 255, 0); }

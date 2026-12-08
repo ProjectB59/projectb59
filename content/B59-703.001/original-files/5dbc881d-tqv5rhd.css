@@ -1,0 +1,31 @@
+@charset "utf-8";
+
+@import url("p.css");
+
+@font-face { font-family: cronos-pro; src: none format("woff2"), none format("woff"), none format("opentype"); font-display: auto; font-style: normal; font-weight: 400; font-stretch: normal; }
+
+@font-face { font-family: cronos-pro; src: none format("woff2"), none format("woff"), none format("opentype"); font-display: auto; font-style: italic; font-weight: 400; font-stretch: normal; }
+
+@font-face { font-family: cronos-pro; src: none format("woff2"), none format("woff"), none format("opentype"); font-display: auto; font-style: normal; font-weight: 600; font-stretch: normal; }
+
+@font-face { font-family: cronos-pro; src: none format("woff2"), none format("woff"), none format("opentype"); font-display: auto; font-style: italic; font-weight: 600; font-stretch: normal; }
+
+@font-face { font-family: gill-sans-nova; src: none format("woff2"), none format("woff"), none format("opentype"); font-display: auto; font-style: normal; font-weight: 700; font-stretch: normal; }
+
+@font-face { font-family: gill-sans-nova; src: none format("woff2"), none format("woff"), none format("opentype"); font-display: auto; font-style: italic; font-weight: 700; font-stretch: normal; }
+
+@font-face { font-family: gill-sans-nova; src: none format("woff2"), none format("woff"), none format("opentype"); font-display: auto; font-style: normal; font-weight: 300; font-stretch: normal; }
+
+@font-face { font-family: gill-sans-nova; src: none format("woff2"), none format("woff"), none format("opentype"); font-display: auto; font-style: italic; font-weight: 300; font-stretch: normal; }
+
+@font-face { font-family: gill-sans-nova; src: none format("woff2"), none format("woff"), none format("opentype"); font-display: auto; font-style: normal; font-weight: 500; font-stretch: normal; }
+
+@font-face { font-family: gill-sans-nova; src: none format("woff2"), none format("woff"), none format("opentype"); font-display: auto; font-style: italic; font-weight: 500; font-stretch: normal; }
+
+@font-face { font-family: gill-sans-nova; src: none format("woff2"), none format("woff"), none format("opentype"); font-display: auto; font-style: normal; font-weight: 600; font-stretch: normal; }
+
+@font-face { font-family: gill-sans-nova; src: none format("woff2"), none format("woff"), none format("opentype"); font-display: auto; font-style: italic; font-weight: 600; font-stretch: normal; }
+
+.tk-cronos-pro { font-family: cronos-pro, sans-serif; }
+
+.tk-gill-sans-nova { font-family: gill-sans-nova, sans-serif; }

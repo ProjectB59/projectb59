@@ -1,0 +1,11 @@
+@charset "utf-8";
+
+.CommentBottom-bottom { display: flex; font-size: 12px; min-height: 12px; align-items: center; padding-bottom: 5px; }
+
+.CommentBottom-leftSection { display: flex; flex-wrap: wrap; column-gap: 8px; align-items: center; }
+
+.CommentBottom-rightSection { display: flex; column-gap: 8px; align-items: center; margin-left: auto; }
+
+.CommentBottom-answer { display: flex; align-items: baseline; }
+
+.CommentBottom-editInContext { color: rgb(105, 136, 110); font-size: 15.08px; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 450; line-height: 19.8px; margin-left: 8px; }

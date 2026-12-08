@@ -1,0 +1,43 @@
+@charset "utf-8";
+
+.PostsTitle-root { color: light-dark(rgba(0, 0, 0, 0.87), rgba(255, 255, 255, 0.87)); z-index: 3; overflow: hidden; position: relative; font-size: 16.9px; align-items: center; font-family: warnock-pro, Palatino, "Palatino Linotype", "Palatino LT STD", "Book Antiqua", Georgia, serif; line-height: 1.7rem; white-space: nowrap; margin-right: 8px; text-overflow: ellipsis; }
+
+@media (max-width: 599.95px) {
+  .PostsTitle-root { line-height: 1.8rem; white-space: unset; }
+}
+
+.PostsTitle-wrap { white-space: normal; }
+
+.PostsTitle-sticky { top: 2px; color: light-dark(rgb(158, 158, 158), rgb(163, 163, 163)); position: relative; padding-right: 10px; }
+
+.PostsTitle-stickyIcon { --icon-size: 1.2rem; }
+
+.PostsTitle-primaryIcon { top: -2px; color: light-dark(rgba(0, 0, 0, 0.55), rgba(255, 255, 255, 0.55)); width: auto; position: relative; padding-right: 8px; vertical-align: middle; }
+
+.PostsTitle-read { color: light-dark(rgba(0, 0, 0, 0.55), rgba(255, 255, 255, 0.55)); }
+
+.PostsTitle-read:hover { color: light-dark(rgba(0, 0, 0, 0.87), rgba(255, 255, 255, 0.87)); }
+
+@media (max-width: 599.95px) {
+  .PostsTitle-hideXsDown { display: none; }
+}
+
+.PostsTitle-tag { margin-right: 8px; }
+
+.PostsTitle-popper { opacity: 1; }
+
+.PostsTitle-leftCurated { top: -1px; position: relative; margin-right: 4px; }
+
+.PostsTitle-interactionWrapper { display: inline-block; }
+
+.PostsTitle-strikethroughTitle { text-decoration: line-through; }
+
+.PostsTitle-eventTagLink:hover { opacity: 0.8; }
+
+.PostsTitle-eventTag { color: var(--post-title-tag-foreground); border-width: medium; border-style: none; border-color: currentcolor; border-image: initial; cursor: pointer; height: 20px; display: flex; font-size: 12px; align-items: center; font-family: GreekFallback, Calibri, gill-sans-nova, "Gill Sans", "Gill Sans MT", "Myriad Pro", Myriad, "Liberation Sans", "Nimbus Sans L", Tahoma, Geneva, "Helvetica Neue", Helvetica, Arial, sans-serif; font-weight: 400; margin-left: 10px; padding: 1px 6px 2px; border-radius: 3px; margin-bottom: 0px; background-color: var(--post-title-tag-background); }
+
+.PostsTitle-eventTag b, .PostsTitle-eventTag strong { font-weight: 600; }
+
+.PostsTitle-eventTagBordered { border: 1px solid light-dark(rgba(0, 0, 0, 0.2), rgba(255, 255, 255, 0.2)); border-radius: 2px; }
+
+.PostsTitle-highlightedTagTooltip { margin-top: -2px; }

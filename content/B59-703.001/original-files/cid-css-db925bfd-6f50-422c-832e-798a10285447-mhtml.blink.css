@@ -1,0 +1,19 @@
+@charset "utf-8";
+
+@supports (grid-template-areas: "title") {
+  .LeftAndRightSidebarsWrapper-spacedGridActivated { display: grid; grid-template-areas: "navSidebar . main imageGap rightSidebar"; grid-template-columns: minmax(0px, min-content) minmax(0px, 1fr) minmax(0px, min-content) minmax(0px, 7fr) minmax(0px, min-content); }
+}
+
+@media (max-width: 1279.95px) {
+  .LeftAndRightSidebarsWrapper-gridBreakpointMd { display: block; }
+}
+
+@media (max-width: 959.95px) {
+  .LeftAndRightSidebarsWrapper-gridBreakpointSm { display: block; }
+}
+
+.LeftAndRightSidebarsWrapper-fullscreenBodyWrapper { overflow: auto; flex-grow: 1; flex-basis: 0px; }
+
+@media (max-width: 599.95px) {
+  .LeftAndRightSidebarsWrapper-fullscreenBodyWrapper { overflow: visible; }
+}

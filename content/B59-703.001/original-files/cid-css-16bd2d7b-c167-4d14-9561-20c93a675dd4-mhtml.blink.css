@@ -1,0 +1,7 @@
+@charset "utf-8";
+
+.Footer-root { height: 165px; }
+
+@media print {
+  .Footer-root { height: 0px; }
+}
