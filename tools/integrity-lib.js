@@ -399,7 +399,20 @@ function changesFor(record, accession) {
       });
     }
   }
-  return byTime(squashSafeChanges(record, out));
+  return withPendingLast(squashSafeChanges(record, out));
+}
+
+// The commit-less entry is this branch's diff. A squash commit appends that
+// diff after every ancestor, so the entry stays last instead of being sorted
+// by a date that can fall before those ancestors.
+function withPendingLast(entries) {
+  const pending = [];
+  const committed = [];
+  entries.forEach(function (entry) {
+    if (entry.commit) committed.push(entry);
+    else pending.push(entry);
+  });
+  return byTime(committed).concat(pending);
 }
 
 function ancestorOf(commit, rev) {
@@ -416,7 +429,9 @@ function blobExists(commit, rel) {
 // Commits that are already on origin/main stay in the log with those SHAs.
 // Everything this branch adds is one entry with no commit SHA, described from
 // the merge-base tree to HEAD, which is the same diff a squash commit has
-// against main.
+// against main. Its date is the HEAD commit date. original_page.date is when
+// the page was grabbed, and dating the entry from that put it before later
+// ancestor commits until the squash commit landed and sorted it back.
 function squashSafeChanges(record, entries) {
   let origin = 'origin/main';
   try { gitText(['rev-parse', '--verify', 'origin/main']); }
@@ -457,9 +472,10 @@ function squashSafeChanges(record, entries) {
     if (prev && part.what === 'restored original grab' && prev.what === part.what && prev.why === part.why) return;
     specifics.push(part);
   });
-  const dated = (record.original_page && record.original_page.date) || '';
+  const headDate = gitText(['log', '-1', '--pretty=%aI', 'HEAD']).trim().slice(0, 10)
+    || new Date().toISOString().slice(0, 10);
   kept.push({
-    date: dated || gitText(['log', '-1', '--pretty=%cs', 'HEAD']).trim(),
+    date: headDate,
     commit: null,
     what: specifics.map(function (p) { return p.what; }).join('; '),
     why: specifics.map(function (p) { return p.why; }).join('; ')
