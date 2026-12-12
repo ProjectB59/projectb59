@@ -1,0 +1,37 @@
+@charset "utf-8";
+
+@font-face { font-family: Apercu; font-weight: 700; font-style: normal; font-display: swap; src: url("Apercu-Bold-Pro.woff2") format("woff2"); }
+
+@font-face { font-family: Apercu; font-weight: 400; font-style: normal; font-display: swap; src: url("Apercu-Regular-Pro.woff2") format("woff2"); }
+
+@font-face { font-family: BreveText; font-weight: 700; font-style: normal; font-display: swap; src: url("BreveText-Bold.woff2") format("woff2"); }
+
+@font-face { font-family: BreveText; font-weight: 700; font-style: italic; font-display: swap; src: url("BreveText-BoldItalic.woff2") format("woff2"); }
+
+@font-face { font-family: BreveText; font-weight: 300; font-style: normal; font-display: swap; src: url("BreveText-Book.woff2") format("woff2"); }
+
+@font-face { font-family: BreveText; font-weight: 300; font-style: italic; font-display: swap; src: url("BreveText-BookItalic.woff2") format("woff2"); }
+
+@font-face { font-family: LabGrotesque; font-weight: 900; font-style: normal; font-display: swap; src: url("LabGrotesque-Black.woff2") format("woff2"); }
+
+@font-face { font-family: LabGrotesque; font-weight: 700; font-style: normal; font-display: swap; src: url("LabGrotesque-Bold.woff2") format("woff2"); }
+
+@font-face { font-family: LabGrotesque; font-weight: 500; font-style: normal; font-display: swap; src: url("LabGrotesque-Medium.woff2") format("woff2"); }
+
+@font-face { font-family: ProximaNova; font-weight: 700; font-style: normal; font-display: swap; src: url("ProximaNova-Bold.woff2") format("woff2"); }
+
+@font-face { font-family: ProximaNova; font-weight: 400; font-style: normal; font-display: swap; src: url("ProximaNova-Regular.woff2") format("woff2"); }
+
+@font-face { font-family: ProximaNova; font-weight: 400; font-style: italic; font-display: swap; src: url("ProximaNova-RegularItalic.woff2") format("woff2"); }
+
+@font-face { font-family: WiredDisplay; font-weight: 700; font-style: normal; font-display: swap; src: url("WiredDisplay-BoldCondensed.woff2") format("woff2"); }
+
+@font-face { font-family: WiredDisplay; font-weight: 700; font-style: italic; font-display: swap; src: url("WiredDisplay-BoldCondensedItalic.woff2") format("woff2"); }
+
+@font-face { font-family: WiredDisplaySlab; font-weight: 400; font-style: normal; font-display: swap; src: url("WiredDisplay-BoldCondensedSlab.woff2") format("woff2"); }
+
+@font-face { font-family: WiredMono; font-weight: 700; font-style: normal; font-display: swap; src: url("WiredMono-Bold.woff2") format("woff2"); }
+
+@font-face { font-family: WiredMono; font-weight: 300; font-style: normal; font-display: swap; src: url("WiredMono-Light.woff2") format("woff2"); }
+
+@font-face { font-family: WiredMono; font-weight: 400; font-style: normal; font-display: swap; src: url("WiredMono-Regular.woff2") format("woff2"); }
