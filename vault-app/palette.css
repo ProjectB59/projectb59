@@ -1,0 +1,27 @@
+/* Palette A: softer dark. Charcoal/slate instead of near-black, brighter text. */
+:root{
+  --navy:#1f2329; --navy2:#252a31; --panel:#2c323a; --panel2:#333a43;
+  --lime:#cfe57c; --lime-dim:#a3b85c; --lime-ink:#161a0b;
+  --cyan:#6fdcf0; --magenta:#ff5aa8;
+  --amber:#e9bf62; --amber-hot:#f3ca6c; --amber-ink:#1a1408;
+  --paper:#f2efe7; --paper-dim:#c9c4b7; --paper-mute:#a8a397;
+  --hair:rgba(242,239,231,.14); --hair-strong:rgba(242,239,231,.26);
+}
+.scanlines{opacity:.03}
+/* Readability: bigger body and meta text, same fonts and layout */
+body{font-size:17px}
+nav.links{font-size:13px;gap:20px}
+.desc{font-size:17px}
+.title{font-size:23px}
+.meta,.call,.call .era{font-size:13px}
+.facet li{font-size:14.5px}.facet li .n{font-size:12.5px}.facet h3{font-size:12.5px}
+.search-ops{font-size:13.5px}
+.room-card p{font-size:15.5px}.room-card .id,.room-card .by{font-size:12.5px}
+.entry-door p{font-size:16.5px}.entry-door .eyebrow,.entry-door .enter{font-size:12.5px}
+.section-head p{font-size:18px}
+.d-desc{font-size:17px}.d-meta{font-size:13.5px}.d-meta dt{font-size:12px}.d-byline,.d-call{font-size:13.5px}
+.d-tags span{font-size:12px}.d-actions button{font-size:13.5px}
+.ex-tab,.ex-toolbar{font-size:12.5px}
+.search-drop .hit .c,.search-drop .hit .a{font-size:12.5px}.search-drop .hit .snip{font-size:15px}.search-drop .hit .h{font-size:16.5px}
+.hero-cap,.thread-hero .short,.thread-pill{font-size:12.5px}
+.foot-b,.foot-census{font-size:13.5px}
