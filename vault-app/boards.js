@@ -148,9 +148,9 @@ function paintLists(){
 }
 
 var CSS = `
-#irc-nicks .irc-nick-label{ padding:10px 14px 4px; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:#5a6172; }
+#irc-nicks .irc-nick-label{ padding:10px 14px 4px; font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--paper-mute); }
 #irc-nicks .irc-nick-label:first-child{ padding-top:2px; }
-#irc-nicks .irc-nick-empty{ padding:4px 14px 2px; font-size:11px; color:#5a6172; font-style:italic; }
+#irc-nicks .irc-nick-empty{ padding:4px 14px 2px; font-size:11px; color:var(--paper-mute); font-style:italic; }
 .irc-line.post{ display:block; padding:8px 0 10px; }
 .irc-line.post .ts, .irc-line.post .nick{ display:inline; }
 .irc-line.post .txt{ display:block; margin-top:4px; }

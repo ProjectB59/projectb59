@@ -120,7 +120,7 @@ function counts(){
 function renderFacets(){
   var n = counts();
   var el = document.getElementById('facets');
-  var html = '<div class="facet"><h3>Class <span style="text-transform:none;letter-spacing:0;color:#5a6172">B59 Decimal</span></h3><ul>';
+  var html = '<div class="facet"><h3>Class <span style="text-transform:none;letter-spacing:0;color:var(--paper-mute)">B59 Decimal</span></h3><ul>';
   html += '<li data-cls="" class="'+(!state.cls?'act':'')+'">All records <span class="n">'+R.length+'</span></li>';
   CLASSES.forEach(function(c){
     if(!n.classes[c.id]) return;
@@ -629,7 +629,7 @@ function paintDrop(){
     html += '<div class="grp">Catalogue: title, author, tags</div>';
     html += metaHits.map(function(r){
       return '<div class="hit" data-id="'+r.id+'">'+
-        '<div class="c">'+r.id+'<br><span style="color:#5a6172">'+esc((r.date||'').slice(0,4))+'</span></div>'+
+        '<div class="c">'+r.id+'<br><span style="color:var(--paper-mute)">'+esc((r.date||'').slice(0,4))+'</span></div>'+
         '<div><div class="h">'+esc(r.title)+'</div><div class="a">'+esc(r.author||'')+'</div></div></div>';
     }).join('');
   }
@@ -639,7 +639,7 @@ function paintDrop(){
       var r = R.filter(function(x){return x.id===h.id;})[0];
       if(!r) return '';
       return '<div class="hit" data-id="'+r.id+'">'+
-        '<div class="c">'+r.id+'<br><span style="color:#5a6172">'+esc((r.date||'').slice(0,4))+'</span></div>'+
+        '<div class="c">'+r.id+'<br><span style="color:var(--paper-mute)">'+esc((r.date||'').slice(0,4))+'</span></div>'+
         '<div><div class="h">'+esc(r.title)+'</div><div class="snip">'+snippetFor(h.text, term)+'</div></div></div>';
     }).join('');
   }
