@@ -1,14 +1,19 @@
 /**
  * BUCKAZOIDS RADIO
  * Persistent GTA/Fallout-style radio bar. Survives page navigation.
- * State (station, volume, playing) is saved to localStorage.
- * Drop one line at the bottom of any HTML page:
- *   <script src="assets/buckazoids-radio.js"></script>
+ * Station, volume and panel visibility are saved. A fresh visit starts silent.
+ * Keep the internal page list below in sync with pages that load this script.
  *
  * Station list: mix of NodeB59 originals + space-vibe internet radio.
  */
 (function () {
   'use strict';
+
+  // The outer window owns the sole audio element and its controls.
+  if (window.frameElement?.attachRadio) {
+    window.frameElement.attachRadio(document);
+    return;
+  }
 
   // ── Stations ─────────────────────────────────────────────────────────────
   const STATIONS = [
@@ -60,6 +65,13 @@
   // the same document as index.html, so var(--lime) etc. resolve normally).
   // Collapsed to a small pill by default; opens into the transport bar on click.
   let openState = LS.get('open', false);
+  const hostStyle = document.createElement('style');
+  hostStyle.textContent = `
+    html.bz-radio-host { overflow: hidden !important; }
+    html.bz-radio-host body > :not(#bz-radio-page):not(#bz-radio) { display: none !important; }
+    #bz-radio-page { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; z-index: 99998; }
+  `;
+  document.head.appendChild(hostStyle);
   const css = `
     #bz-radio {
       position: fixed;
@@ -233,7 +245,7 @@
     openState = v;
     LS.set('open', v);
     root.classList.toggle('open', v);
-    document.body.style.paddingBottom = v ? '42px' : '';
+    root.ownerDocument.body.style.paddingBottom = v ? '42px' : '';
   }
   pill.addEventListener('click', () => setOpen(true));
   setOpen(openState);
@@ -372,5 +384,113 @@
     },
     setVolume: (v) => { audio.volume = v; volEl.value = Math.round(v * 100); },
   };
+
+  // Hash routes already keep this document alive. For a full page link while
+  // listening, keep the audio in its original window and load the destination
+  // in a same-origin frame. Move the existing controls there before donate.js
+  // measures them. Page-specific scripts, styles and relative URLs stay local.
+  const pages = new Set([
+    '/', '/index.html', '/gaming/', '/gaming/playable/', '/sierra/',
+    '/sierra/buckazoids/', '/node.html', '/privacy.html', '/rights.html',
+  ]);
+  const original = new URL(location.href);
+  const originalTitle = document.title;
+  const pageKey = url => url.pathname + url.search;
+  let current = original;
+  let frame = null;
+
+  function mountControls(doc) {
+    doc.head.appendChild(styleEl);
+    doc.body.appendChild(root);
+    doc.body.style.paddingBottom = openState ? '42px' : '';
+    doc.addEventListener('click', followLink);
+  }
+
+  function followLink(event) {
+    if (event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
+        event.metaKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest?.('a[href]');
+    if (typeof link?.href !== 'string' || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
+    const url = new URL(link.href, link.baseURI);
+    if (!/^https?:$/.test(url.protocol)) return;
+    const here = link.ownerDocument.location;
+    if (url.origin === here.origin && pageKey(url) === pageKey(here) && url.href.includes('#')) {
+      if (link.ownerDocument === document || url.href === here.href) return;
+      // Keep Back/Forward entries in the outer tab, even after this frame is gone.
+      event.preventDefault();
+      history.pushState(null, '', url.href);
+      here.replace(url.href);
+      return;
+    }
+    if (url.origin !== location.origin || !pages.has(url.pathname) || audio.paused) {
+      // Ordinary links leaving a framed page must still navigate the whole tab.
+      if (link.ownerDocument !== document) {
+        event.preventDefault();
+        location.assign(url.href);
+      }
+      return;
+    }
+    event.preventDefault();
+    history.pushState(null, '', url.href);
+    showPage(url);
+  }
+
+  function showPage(url) {
+    current = url;
+    if (frame) {
+      mountControls(document);
+      frame.remove();
+      frame = null;
+    }
+    if (pageKey(url) === pageKey(original)) {
+      document.documentElement.classList.remove('bz-radio-host');
+      document.title = originalTitle;
+      // pushState doesn't notify the vault's hash router on return.
+      if (window.B59) window.dispatchEvent(new HashChangeEvent('hashchange'));
+      window.scrollTo(0, 0);
+      if (url.hash) document.getElementById(url.hash.slice(1))?.scrollIntoView();
+      return;
+    }
+
+    window.B59Timeline?.stop();
+    const next = document.createElement('iframe');
+    frame = next;
+    next.id = 'bz-radio-page';
+    next.title = 'Project B59';
+    next.allowFullscreen = true;
+    next.attachRadio = doc => {
+      if (frame !== next) return;
+      mountControls(doc);
+      document.title = next.title = doc.title;
+      doc.defaultView.bzRadio = window.bzRadio;
+      // Some vault controls set location.hash directly instead of following a link.
+      doc.defaultView.addEventListener('hashchange', () => {
+        if (frame === next && location.href !== doc.location.href) {
+          history.replaceState(null, '', doc.location.href);
+        }
+      });
+    };
+    next.addEventListener('load', () => {
+      if (frame !== next) return;
+      if (root.ownerDocument !== next.contentDocument) {
+        // A missing page or an older cached script should not trap the visitor.
+        location.replace(url.href);
+        return;
+      }
+      next.focus();
+    });
+    next.src = url.href;
+    document.documentElement.classList.add('bz-radio-host');
+    document.body.appendChild(next);
+  }
+
+  document.addEventListener('click', followLink);
+  window.addEventListener('popstate', () => {
+    if (pageKey(location) !== pageKey(current)) {
+      showPage(new URL(location.href));
+    } else if (frame?.contentDocument && frame.contentDocument.location.href !== location.href) {
+      frame.contentWindow.location.replace(location.href);
+    }
+  });
 
 })();
