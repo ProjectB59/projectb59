@@ -499,54 +499,110 @@ document.getElementById('detail-overlay').addEventListener('click', function(e){
 
 // ── Extropian Vault : month links to the public archive ────
 var EXI = window.B59_EXTROPY_INDEX || {base:'https://lists.extropy.org/pipermail/extropy-chat/', months:[]};
-var exState = { selMonth:null, monthQ:'' };
+var exState = { monthQ:'' };
+var EX_ERAS = [
+  {y:'1988', t:'Extropy journal', d:'Max More launches Extropy: The Journal of Transhumanist Thought, bringing together work on AI, nanotechnology, and transhumanist politics and economics.'},
+  {y:'1990', t:'Transhumanism named', d:'More publishes Transhumanism: Toward a Futurist Philosophy in Extropy #6, the essay that introduced the word in its modern sense.'},
+  {y:'1995', t:'Lists and cypherpunks', d:'The Extropian Principles 2.6 appear while the Extropy Institute lists overlap heavily with the cypherpunks.'},
+  {y:'2003', t:'This index begins', d:'Principles of Extropy 3.11 is dated September. The public Extropy-Chat months linked on this page start in October.'},
+  {y:'2008', t:'Bitcoin, and after', d:'The Bitcoin whitepaper is posted. Hal Finney, who wrote on the Extropy lists across his career, received the first Bitcoin transaction in January 2009.'}
+];
+var EX_YEAR_NOTES = {
+  '2003': 'Public archive on this page begins in October.',
+  '2008': 'Bitcoin whitepaper.',
+  '2009': 'Genesis block. First Bitcoin transaction to Hal Finney.'
+};
 
 function renderExtropy(){
-  paintMonths(); paintExDetail();
+  paintExCensus();
+  paintExEras();
+  paintExRecords();
+  paintMonths();
 }
 
 function monthUrl(label, view){ return EXI.base + label + '/' + view + '.html'; }
 
+function paintExCensus(){
+  var el = document.getElementById('ex-census');
+  if(!el) return;
+  var months = EXI.months||[];
+  var first = months[0], last = months[months.length-1];
+  var span = (first && last) ? (first.mon + ' ' + first.y + ' to ' + last.mon + ' ' + last.y) : '';
+  el.innerHTML =
+    '<div><dt>Months linked</dt><dd>'+months.length+' months of Extropy-Chat</dd></div>'+
+    '<div><dt>Span</dt><dd>'+esc(span)+'</dd></div>'+
+    '<div><dt>Public archive</dt><dd><a href="'+esc(EXI.base)+'" target="_blank" rel="noopener">lists.extropy.org</a></dd></div>';
+}
+
+function paintExEras(){
+  var el = document.getElementById('ex-eras');
+  if(!el) return;
+  el.innerHTML = EX_ERAS.map(function(e){
+    return '<li class="ex-era"><div class="y">'+esc(e.y)+'</div><div><h3>'+esc(e.t)+'</h3><p>'+esc(e.d)+'</p></div></li>';
+  }).join('');
+}
+
+function paintExRecords(){
+  var host = document.getElementById('ex-records');
+  var count = document.getElementById('ex-rec-count');
+  if(!host) return;
+  var recs = R.filter(function(r){ return r._colls.indexOf('extropy')>=0; });
+  recs.sort(function(a,b){ return String(a.date||'').localeCompare(String(b.date||'')); });
+  if(count) count.textContent = recs.length + ' records';
+  host.innerHTML = recs.map(function(r){
+    return '<a class="ex-rec" href="#/record/'+esc(r.id)+'"><span class="call">'+esc(r.id)+'</span>'+
+      '<span class="t">'+esc(r.title)+'</span>'+
+      '<span class="a">'+esc(r.author||'')+'</span></a>';
+  }).join('');
+}
+
 function paintMonths(){
   var el = document.getElementById('ex-months');
+  var jump = document.getElementById('ex-yearjump');
+  if(!el) return;
   var months = EXI.months||[];
-  var q = exState.monthQ.trim();
-  var shown = q ? months.filter(function(m){ return m.label.indexOf(q)>=0; }) : months;
-  document.getElementById('ex-month-count').textContent = shown.length + ' months';
-  // group by year, newest first
+  var q = exState.monthQ.trim().toLowerCase();
+  var shown = q ? months.filter(function(m){
+    return m.label.toLowerCase().indexOf(q)>=0 || String(m.y).indexOf(q)>=0 || m.mon.toLowerCase().indexOf(q)>=0;
+  }) : months;
+  var countEl = document.getElementById('ex-month-count');
+  if(countEl) countEl.textContent = shown.length + ' months';
   var years = {};
   shown.forEach(function(m){ (years[m.y]=years[m.y]||[]).push(m); });
   var order = Object.keys(years).sort(function(a,b){ return b-a; });
+  if(jump){
+    jump.innerHTML = order.map(function(y){
+      return '<button type="button" data-year="'+y+'">'+y+'</button>';
+    }).join('');
+    jump.querySelectorAll('button').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var target = document.getElementById('ex-year-'+btn.getAttribute('data-year'));
+        if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    });
+  }
+  if(!order.length){
+    el.innerHTML = '<p class="ex-empty">No months match that year or name.</p>';
+    return;
+  }
   el.innerHTML = order.map(function(y){
-    return '<div class="ex-yeargrp"><h4>'+y+'</h4><div class="ex-monrow">'+
+    var note = EX_YEAR_NOTES[y] ? '<p class="ex-yearnote">'+esc(EX_YEAR_NOTES[y])+'</p>' : '';
+    return '<section class="ex-yeargrp" id="ex-year-'+y+'"><div><h4>'+y+'</h4>'+note+'</div><div class="ex-monrow">'+
       years[y].map(function(m){
-        return '<span class="ex-mon'+(exState.selMonth===m.label?' act':'')+'" data-m="'+m.label+'">'+m.mon.slice(0,3)+'</span>';
-      }).join('')+'</div></div>';
+        var thread = monthUrl(m.label,'thread');
+        return '<article class="ex-mon">'+
+          '<a class="ex-monname" href="'+thread+'" target="_blank" rel="noopener">'+esc(m.mon)+'</a>'+
+          '<div class="ex-views">'+
+            '<a href="'+thread+'" target="_blank" rel="noopener">Thread</a>'+
+            '<a href="'+monthUrl(m.label,'subject')+'" target="_blank" rel="noopener">Subject</a>'+
+            '<a href="'+monthUrl(m.label,'author')+'" target="_blank" rel="noopener">Author</a>'+
+            '<a href="'+monthUrl(m.label,'date')+'" target="_blank" rel="noopener">Date</a>'+
+          '</div></article>';
+      }).join('')+'</div></section>';
   }).join('');
-  el.querySelectorAll('.ex-mon').forEach(function(s){
-    s.addEventListener('click', function(){ exState.selMonth = s.getAttribute('data-m'); paintMonths(); paintExDetail(); });
-  });
 }
 var exMonthSearch = document.getElementById('ex-month-search');
 if(exMonthSearch) exMonthSearch.addEventListener('input', function(){ exState.monthQ = this.value; paintMonths(); });
-
-function paintExDetail(){
-  var pane = document.getElementById('ex-messages');
-  if(exState.selMonth){
-    pane.innerHTML =
-      '<div class="ex-mbyline">Extropy-Chat · monthly archive</div>'+
-      '<h3 class="ex-mt">'+esc(exState.selMonth)+'</h3>'+
-      '<p style="color:var(--paper-dim);font-size:15.5px;margin-bottom:20px">Month links go to the public archive at lists.extropy.org.</p>'+
-      '<div class="ex-views">'+
-        '<a href="'+monthUrl(exState.selMonth,'thread')+'" target="_blank" rel="noopener">Thread view ↗</a>'+
-        '<a href="'+monthUrl(exState.selMonth,'subject')+'" target="_blank" rel="noopener">Subject ↗</a>'+
-        '<a href="'+monthUrl(exState.selMonth,'author')+'" target="_blank" rel="noopener">Author ↗</a>'+
-        '<a href="'+monthUrl(exState.selMonth,'date')+'" target="_blank" rel="noopener">Date ↗</a>'+
-      '</div>';
-    return;
-  }
-  pane.innerHTML = '<div class="ex-hint">Month links go to the public archive at lists.extropy.org.</div>';
-}
 
 // ── Crypto Wars exhibit ────────────────────────────────────
 var CW_EVENTS = [
