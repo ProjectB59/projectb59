@@ -12,6 +12,7 @@
 
   // ── Stations ─────────────────────────────────────────────────────────────
   const STATIONS = [
+    { id: 'resonance',  name: 'Resonance Key',         dj: 'RESONANCE KEY',    url: 'https://nodeb59.com/radio/resonance-key.mp3',         loop: true  },
     { id: 'nb59',       name: 'NodeB59 Radio',        dj: 'BOT_ADMIN',        url: 'https://nodeb59.com/bg_music.mp3',                               loop: true  },
     { id: 'defcon',     name: 'DEF CON Radio',         dj: 'SOMA FM',          url: 'https://ice1.somafm.com/defcon-128-mp3'                   },
     { id: 'spacestation', name: 'Space Station Soma',  dj: 'SOMA FM',          url: 'https://ice1.somafm.com/spacestation-128-mp3'             },
@@ -20,8 +21,9 @@
     { id: 'deepspace',  name: 'Deep Space One',        dj: 'SOMA FM',          url: 'https://ice1.somafm.com/deepspaceone-128-mp3'             },
     { id: 'vgm',        name: 'VGM Radio',             dj: 'RAINWAVE',         url: 'https://rainwave.cc/tune_in/1.ogg'                        },
     { id: 'chiptune',   name: 'Chiptune Radio',        dj: '8BIT FM',          url: 'https://8bitsfm.ru/live/8bitsofm.mp3'                    },
-    { id: 'resonance',  name: 'Resonance Key',         dj: 'RESONANCE KEY',    url: 'https://nodeb59.com/radio/resonance-key.mp3',         loop: true  },
   ];
+  // Order used when the radio saved the station by list position.
+  const OLD_STATION_IDS = ['nb59', 'defcon', 'spacestation', 'groove', 'lush', 'deepspace', 'vgm', 'chiptune', 'resonance'];
 
   // ── State ─────────────────────────────────────────────────────────────────
   const LS = {
@@ -29,7 +31,21 @@
     set: (k, v) => { try { localStorage.setItem('bz_radio_' + k, JSON.stringify(v)); } catch {} },
   };
 
-  let curIdx   = LS.get('idx', 0);
+  function stationIndexById(id) {
+    const i = STATIONS.findIndex(s => s.id === id);
+    return i >= 0 ? i : 0;
+  }
+  function savedStationIndex() {
+    const savedId = LS.get('id', null);
+    if (typeof savedId === 'string' && savedId) return stationIndexById(savedId);
+    const savedIdx = LS.get('idx', null);
+    if (typeof savedIdx === 'number' && Number.isInteger(savedIdx) && savedIdx >= 0 && savedIdx < OLD_STATION_IDS.length) {
+      return stationIndexById(OLD_STATION_IDS[savedIdx]);
+    }
+    return 0;
+  }
+
+  let curIdx   = savedStationIndex();
   let vol      = LS.get('vol', 0.75);
   let playing  = false;          // always start silent on page load (autoplay blocked)
   let vizTimer = null;
@@ -270,7 +286,8 @@
   // ── Core playback ─────────────────────────────────────────────────────────
   function loadStation(idx, autoplay) {
     curIdx = ((idx % STATIONS.length) + STATIONS.length) % STATIONS.length;
-    LS.set('idx', curIdx);
+    LS.set('id', STATIONS[curIdx].id);
+    try { localStorage.removeItem('bz_radio_idx'); } catch {}
     const s = STATIONS[curIdx];
     audio.src = s.url;
     audio.loop = !!s.loop;
