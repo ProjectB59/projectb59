@@ -21,6 +21,7 @@
     { id: 'deepspace',  name: 'Deep Space One',        dj: 'SOMA FM',          url: 'https://ice1.somafm.com/deepspaceone-128-mp3'             },
     { id: 'vgm',        name: 'VGM Radio',             dj: 'RAINWAVE',         url: 'https://rainwave.cc/tune_in/1.ogg'                        },
     { id: 'chiptune',   name: 'Chiptune Radio',        dj: '8BIT FM',          url: 'https://8bitsfm.ru/live/8bitsofm.mp3'                    },
+    { id: 'resonance',  name: 'Resonance Key',         dj: 'RESONANCE KEY',    url: 'https://nodeb59.com/radio/resonance-key.mp3',         loop: true  },
   ];
 
   // Spotify playlist embed (set to a NodeB59 / Buckazoids curated playlist)
@@ -190,6 +191,11 @@
       color: var(--paper-dim, #9AA0AE);
       flex-shrink: 0;
     }
+    @media (max-width: 560px) {
+      #bz-radio-viz, #bz-radio-status { display: none; }
+      #bz-radio-bar { gap: 6px; padding: 8px 10px; }
+      #bz-radio-vol { width: 48px; }
+    }
   `;
 
   const styleEl = document.createElement('style');
@@ -225,7 +231,7 @@
   pill.id = 'bz-radio-pill';
   pill.type = 'button';
   pill.innerHTML = '<span class="g"></span>♪ Radio';
-  document.body.appendChild(pill);
+  root.appendChild(pill);
 
   function setOpen(v) {
     openState = v;
