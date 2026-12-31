@@ -6,7 +6,6 @@
  *   <script src="assets/buckazoids-radio.js"></script>
  *
  * Station list: mix of NodeB59 originals + space-vibe internet radio.
- * Spotify playlist embed pops up via the [SP] button.
  */
 (function () {
   'use strict';
@@ -24,9 +23,6 @@
     { id: 'resonance',  name: 'Resonance Key',         dj: 'RESONANCE KEY',    url: 'https://nodeb59.com/radio/resonance-key.mp3',         loop: true  },
   ];
 
-  // Spotify playlist embed (set to a NodeB59 / Buckazoids curated playlist)
-  const SPOTIFY_URI = 'https://open.spotify.com/embed/playlist/37i9dQZF1DXdEhT0i6YJAw?utm_source=generator&theme=0';
-
   // ── State ─────────────────────────────────────────────────────────────────
   const LS = {
     get: (k, def) => { try { const v = localStorage.getItem('bz_radio_' + k); return v !== null ? JSON.parse(v) : def; } catch { return def; } },
@@ -36,7 +32,6 @@
   let curIdx   = LS.get('idx', 0);
   let vol      = LS.get('vol', 0.75);
   let playing  = false;          // always start silent on page load (autoplay blocked)
-  let spOpen   = false;
   let vizTimer = null;
 
   // ── Audio element ─────────────────────────────────────────────────────────
@@ -69,8 +64,7 @@
     #bz-radio-pill.on .g { background: var(--lime, #AEC44E); }
     #bz-radio.open #bz-radio-pill { display: none; }
     #bz-radio:not(.open) #bz-radio-bar,
-    #bz-radio:not(.open) #bz-radio-station-list,
-    #bz-radio:not(.open) #bz-spotify-panel { display: none !important; }
+    #bz-radio:not(.open) #bz-radio-station-list { display: none !important; }
     #bz-radio.open { bottom: 0; left: 0; right: 0; background: var(--navy2, #0E1426); border-top: 1px solid var(--hair, rgba(237,234,224,.14)); }
     #bz-radio-bar {
       display: flex;
@@ -174,18 +168,6 @@
     .bz-station-row .bz-s-num { color: var(--paper-dim, #9AA0AE); font-size: 11px; width: 18px; text-align: right; flex-shrink:0; }
     .bz-station-row .bz-s-name { font-size: 12.5px; flex: 1; }
     .bz-station-row .bz-s-dj { font-size: 11px; color: var(--paper-dim, #9AA0AE); }
-    #bz-spotify-panel {
-      display: none;
-      border-top: 1px solid var(--hair, rgba(237,234,224,.14));
-      background: var(--navy, #0A0E1A);
-    }
-    #bz-spotify-panel.open { display: block; }
-    #bz-spotify-panel iframe {
-      display: block;
-      width: 100%;
-      height: 152px;
-      border: none;
-    }
     #bz-radio-status {
       font-size: 11px;
       color: var(--paper-dim, #9AA0AE);
@@ -220,10 +202,8 @@
       <span id="bz-radio-status">STOPPED</span>
       <input id="bz-radio-vol" type="range" min="0" max="100" value="${Math.round(vol * 100)}" title="Volume">
       <button class="bz-btn" id="bz-list-btn" title="Stations">☰</button>
-      <button class="bz-btn" id="bz-sp-btn" title="Spotify">SP</button>
     </div>
     <div id="bz-radio-station-list"></div>
-    <div id="bz-spotify-panel"></div>
   `;
   document.body.appendChild(root);
 
@@ -253,8 +233,6 @@
   const vizEl     = document.getElementById('bz-radio-viz');
   const listEl    = document.getElementById('bz-radio-station-list');
   const listBtn   = document.getElementById('bz-list-btn');
-  const spBtn     = document.getElementById('bz-sp-btn');
-  const spPanel   = document.getElementById('bz-spotify-panel');
 
   // ── Spectrum visualizer ───────────────────────────────────────────────────
   const BAR_COUNT = 20;
@@ -356,28 +334,9 @@
     const open = force !== undefined ? force : !listEl.classList.contains('open');
     listEl.classList.toggle('open', open);
     listBtn.classList.toggle('active', open);
-    if (open) {
-      spPanel.classList.remove('open');
-      spOpen = false;
-      spBtn.classList.remove('active');
-    }
-  }
-
-  function toggleSpotify() {
-    spOpen = !spOpen;
-    spPanel.classList.toggle('open', spOpen);
-    spBtn.classList.toggle('active', spOpen);
-    if (spOpen) {
-      listEl.classList.remove('open');
-      listBtn.classList.remove('active');
-      if (!spPanel.innerHTML.trim()) {
-        spPanel.innerHTML = `<iframe src="${SPOTIFY_URI}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`;
-      }
-    }
   }
 
   listBtn.addEventListener('click', () => toggleList());
-  spBtn.addEventListener('click', toggleSpotify);
   document.getElementById('bz-collapse').addEventListener('click', () => setOpen(false));
 
   // ── Init ──────────────────────────────────────────────────────────────────
